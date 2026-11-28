@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Phụ lục: Case Study — Quản trị dữ liệu cho dự án DrMayDay (mày đay, Bệnh viện Da liễu Trung ương) – Quản lý dữ liệu nghiên cứu y sinh</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../docs/appendices/fhir-omop-lab-notes.html" rel="next">
+<link href="../../docs/chapters/ch09_integration_and_synthesis.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/appendices/case-study-drmayday.html"><span class="chapter-title">Phụ lục: Case Study — Quản trị dữ liệu cho dự án DrMayDay (mày đay, Bệnh viện Da liễu Trung ương)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Quản lý dữ liệu nghiên cứu y sinh</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quản lý dữ liệu nghiên cứu y sinh</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../PREVIEW-STATUS.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PREVIEW-STATUS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch01_overview_and_dmp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch02_collection_and_redcap.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch03_standards_cdisc_fhir_omop.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chuẩn hóa dữ liệu y tế quốc tế: CDISC, HL7 FHIR và OMOP CDM (OHDSI)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch04_quality_and_imputation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chất lượng dữ liệu và xử lý dữ liệu khuyết</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch05_privacy_and_deidentification.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Bảo mật dữ liệu y tế và khử định danh (De-identification)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch06_fair_and_ai_ready.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nguyên tắc FAIR, kho lưu trữ và dữ liệu sẵn sàng cho AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch07_reproducibility_and_software.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tái lập tính toán và phần mềm nghiên cứu</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch08_vietnam_governance_and_law.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quản trị, đạo đức và khung pháp lý dữ liệu y tế tại Việt Nam</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch09_integration_and_synthesis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tích hợp kiến trúc quản lý dữ liệu y sinh đầu-cuối, lập kế hoạch DMSP và đồ án tổng hợp</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/case-study-drmayday.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Phụ lục: Case Study — Quản trị dữ liệu cho dự án DrMayDay (mày đay, Bệnh viện Da liễu Trung ương)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/fhir-omop-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú lab FHIR–OMOP cho chương 3</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/funder-templates.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Yêu cầu và mẫu nhà tài trợ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/legal.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Pháp lý và định hướng chính sách</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/privacy-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú Lab 5: khử định danh minh họa</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/quality-ai-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú Lab 4 và Lab 6: chất lượng, FAIR và AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/redcap-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú lab REDCap</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/retention.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Thời hạn lưu trữ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/standards.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Chuẩn, công cụ và kho</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#bối-cảnh-dự-án-thật" id="toc-bối-cảnh-dự-án-thật" class="nav-link active" data-scroll-target="#bối-cảnh-dự-án-thật">1. Bối cảnh dự án thật</a></li>
+  <li><a href="#vòng-đời-7-giai-đoạn-áp-vào-một-dự-án-thật" id="toc-vòng-đời-7-giai-đoạn-áp-vào-một-dự-án-thật" class="nav-link" data-scroll-target="#vòng-đời-7-giai-đoạn-áp-vào-một-dự-án-thật">2. Vòng đời 7 giai đoạn, áp vào một dự án thật</a></li>
+  <li><a href="#sơ-đồ-workflow-8-chặng-từ-trang-pipeline-dữ-liệu-drmayday" id="toc-sơ-đồ-workflow-8-chặng-từ-trang-pipeline-dữ-liệu-drmayday" class="nav-link" data-scroll-target="#sơ-đồ-workflow-8-chặng-từ-trang-pipeline-dữ-liệu-drmayday">3. Sơ đồ workflow 8 chặng (từ trang Pipeline dữ liệu DrMayDay)</a></li>
+  <li><a href="#thu-thập-4-luồng-sop-chụp-ảnh-gán-nhãn-mù-đôi" id="toc-thu-thập-4-luồng-sop-chụp-ảnh-gán-nhãn-mù-đôi" class="nav-link" data-scroll-target="#thu-thập-4-luồng-sop-chụp-ảnh-gán-nhãn-mù-đôi">4. Thu thập: 4 luồng, SOP chụp ảnh, gán nhãn mù đôi</a>
+  <ul class="collapse">
+  <li><a href="#thu-thập-theo-4-luồng-data-dictionary-v2.0" id="toc-thu-thập-theo-4-luồng-data-dictionary-v2.0" class="nav-link" data-scroll-target="#thu-thập-theo-4-luồng-data-dictionary-v2.0">4.1. Thu thập theo 4 luồng (Data Dictionary v2.0)</a></li>
+  <li><a href="#sop-chụp-ảnh-từng-bước" id="toc-sop-chụp-ảnh-từng-bước" class="nav-link" data-scroll-target="#sop-chụp-ảnh-từng-bước">4.2. SOP chụp ảnh — từng bước</a></li>
+  <li><a href="#gán-nhãn-mù-đôi-từng-bước" id="toc-gán-nhãn-mù-đôi-từng-bước" class="nav-link" data-scroll-target="#gán-nhãn-mù-đôi-từng-bước">4.3. Gán nhãn mù đôi — từng bước</a></li>
+  <li><a href="#proms-thang-đo-tần-suất-xử-lý-thiếu" id="toc-proms-thang-đo-tần-suất-xử-lý-thiếu" class="nav-link" data-scroll-target="#proms-thang-đo-tần-suất-xử-lý-thiếu">4.4. PROMs: thang đo, tần suất, xử lý thiếu</a></li>
+  </ul></li>
+  <li><a href="#xây-dựng-dataset-huấn-luyện-ai-theo-từng-mô-hình" id="toc-xây-dựng-dataset-huấn-luyện-ai-theo-từng-mô-hình" class="nav-link" data-scroll-target="#xây-dựng-dataset-huấn-luyện-ai-theo-từng-mô-hình">5. Xây dựng dataset huấn luyện AI theo từng mô hình</a>
+  <ul class="collapse">
+  <li><a href="#dataset-ảnh-d-vision-p3-dataset-p4-visionuas7" id="toc-dataset-ảnh-d-vision-p3-dataset-p4-visionuas7" class="nav-link" data-scroll-target="#dataset-ảnh-d-vision-p3-dataset-p4-visionuas7">5.1. Dataset ảnh — D-vision (P3 dataset, P4 vision/UAS7)</a></li>
+  <li><a href="#dataset-bảng-d-tabular-p2a-proms-validation-p2b-biomarkers-p7-endotype" id="toc-dataset-bảng-d-tabular-p2a-proms-validation-p2b-biomarkers-p7-endotype" class="nav-link" data-scroll-target="#dataset-bảng-d-tabular-p2a-proms-validation-p2b-biomarkers-p7-endotype">5.2. Dataset bảng — D-tabular (P2A PROMs validation, P2B biomarkers, P7 endotype)</a></li>
+  <li><a href="#dataset-ngôn-ngữ-d-nlp-trích-xuất-yếu-tố-khởi-phát-từ-bệnh-sử-tự-do" id="toc-dataset-ngôn-ngữ-d-nlp-trích-xuất-yếu-tố-khởi-phát-từ-bệnh-sử-tự-do" class="nav-link" data-scroll-target="#dataset-ngôn-ngữ-d-nlp-trích-xuất-yếu-tố-khởi-phát-từ-bệnh-sử-tự-do">5.3. Dataset ngôn ngữ — D-nlp (trích xuất yếu tố khởi phát từ bệnh sử tự do)</a></li>
+  <li><a href="#dataset-cdss-d-cdss-p5-rule-engine-lõi-gợi-ý-p8-phân-biệt-sốc-phản-vệ" id="toc-dataset-cdss-d-cdss-p5-rule-engine-lõi-gợi-ý-p8-phân-biệt-sốc-phản-vệ" class="nav-link" data-scroll-target="#dataset-cdss-d-cdss-p5-rule-engine-lõi-gợi-ý-p8-phân-biệt-sốc-phản-vệ">5.4. Dataset CDSS — D-cdss (P5 rule engine + lõi gợi ý, P8 phân biệt sốc phản vệ)</a></li>
+  <li><a href="#dataset-thử-nghiệm-d-trial-p6-200-ca-đối-đầu" id="toc-dataset-thử-nghiệm-d-trial-p6-200-ca-đối-đầu" class="nav-link" data-scroll-target="#dataset-thử-nghiệm-d-trial-p6-200-ca-đối-đầu">5.5. Dataset thử nghiệm — D-trial (P6, 200 ca đối đầu)</a></li>
+  <li><a href="#dữ-liệu-tổng-hợp-synthetic-chỉ-cho-kiểm-thử-không-cho-huấn-luyện" id="toc-dữ-liệu-tổng-hợp-synthetic-chỉ-cho-kiểm-thử-không-cho-huấn-luyện" class="nav-link" data-scroll-target="#dữ-liệu-tổng-hợp-synthetic-chỉ-cho-kiểm-thử-không-cho-huấn-luyện">5.6. Dữ liệu tổng hợp (synthetic) — chỉ cho kiểm thử, không cho huấn luyện</a></li>
+  <li><a href="#qc-dataset-chạy-trước-mỗi-lần-huấn-luyệnđánh-giá" id="toc-qc-dataset-chạy-trước-mỗi-lần-huấn-luyệnđánh-giá" class="nav-link" data-scroll-target="#qc-dataset-chạy-trước-mỗi-lần-huấn-luyệnđánh-giá">5.7. QC dataset — chạy trước mỗi lần huấn luyện/đánh giá</a></li>
+  </ul></li>
+  <li><a href="#lộ-trình-theo-cổng-kiểm-soát-thuyết-minh-11" id="toc-lộ-trình-theo-cổng-kiểm-soát-thuyết-minh-11" class="nav-link" data-scroll-target="#lộ-trình-theo-cổng-kiểm-soát-thuyết-minh-11">6. Lộ trình theo cổng kiểm soát (thuyết minh §11)</a></li>
+  <li><a href="#ba-lỗi-thật-làm-bài-tập-đã-sửa-ở-v2-đọc-kỹ-trước-khi-làm-bài-tập-9" id="toc-ba-lỗi-thật-làm-bài-tập-đã-sửa-ở-v2-đọc-kỹ-trước-khi-làm-bài-tập-9" class="nav-link" data-scroll-target="#ba-lỗi-thật-làm-bài-tập-đã-sửa-ở-v2-đọc-kỹ-trước-khi-làm-bài-tập-9">7. Ba lỗi thật làm bài tập (đã sửa ở v2 — đọc kỹ trước khi làm bài tập §9)</a></li>
+  <li><a href="#hai-trường-hợp-đối-chiếu-từ-mẫu-dmp" id="toc-hai-trường-hợp-đối-chiếu-từ-mẫu-dmp" class="nav-link" data-scroll-target="#hai-trường-hợp-đối-chiếu-từ-mẫu-dmp">8. Hai trường hợp đối chiếu từ mẫu DMP</a>
+  <ul class="collapse">
+  <li><a href="#trường-hợp-a-mẫu-chính-thức-của-nih-dữ-liệu-lâm-sàng-người-genomics" id="toc-trường-hợp-a-mẫu-chính-thức-của-nih-dữ-liệu-lâm-sàng-người-genomics" class="nav-link" data-scroll-target="#trường-hợp-a-mẫu-chính-thức-của-nih-dữ-liệu-lâm-sàng-người-genomics">8.1. Trường hợp A — mẫu chính thức của NIH: dữ liệu lâm sàng người + genomics</a></li>
+  <li><a href="#trường-hợp-b-dmp-thật-trên-dmptool-nghiên-cứu-persist" id="toc-trường-hợp-b-dmp-thật-trên-dmptool-nghiên-cứu-persist" class="nav-link" data-scroll-target="#trường-hợp-b-dmp-thật-trên-dmptool-nghiên-cứu-persist">8.2. Trường hợp B — DMP thật trên DMPTool: nghiên cứu PERSIST</a></li>
+  <li><a href="#bảng-đối-chiếu-nhanh-3-dmp-cùng-khung-nih-cũ" id="toc-bảng-đối-chiếu-nhanh-3-dmp-cùng-khung-nih-cũ" class="nav-link" data-scroll-target="#bảng-đối-chiếu-nhanh-3-dmp-cùng-khung-nih-cũ">8.3. Bảng đối chiếu nhanh (3 DMP, cùng khung NIH cũ)</a></li>
+  </ul></li>
+  <li><a href="#bài-tập-và-thảo-luận" id="toc-bài-tập-và-thảo-luận" class="nav-link" data-scroll-target="#bài-tập-và-thảo-luận">9. Bài tập và thảo luận</a></li>
+  <li><a href="#ghi-chú-cho-người-đưa-case-study-vào-sách-và-khóa-học" id="toc-ghi-chú-cho-người-đưa-case-study-vào-sách-và-khóa-học" class="nav-link" data-scroll-target="#ghi-chú-cho-người-đưa-case-study-vào-sách-và-khóa-học">10. Ghi chú cho người đưa case study vào sách và khóa học</a></li>
+  <li><a href="#nguồn-mức-trangmục-theo-quy-tắc-verified-của-sách" id="toc-nguồn-mức-trangmục-theo-quy-tắc-verified-của-sách" class="nav-link" data-scroll-target="#nguồn-mức-trangmục-theo-quy-tắc-verified-của-sách">11. Nguồn (mức trang/mục — theo quy tắc verified của sách)</a></li>
+  <li><a href="#lịch-sử-phiên-bản" id="toc-lịch-sử-phiên-bản" class="nav-link" data-scroll-target="#lịch-sử-phiên-bản">Lịch sử phiên bản</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<div class="preview-banner" role="status">BẢN NHÁP ĐỂ REVIEW</div>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Phụ lục: Case Study — Quản trị dữ liệu cho dự án DrMayDay (mày đay, Bệnh viện Da liễu Trung ương)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Loại tài liệu:</strong> phụ lục case study cho sách RDM y sinh (repo <code>fossbk-spec/biomedical-rdm</code>). <strong>Vị trí đề xuất trong repo:</strong> <code>docs/appendices/case-study-drmayday.md</code> (phụ lục riêng, không đổi số chương). <strong>Phiên bản:</strong> v2 — ngày 25/11/2026 (v1 ngày 21/11/2026 là file <code>rdm-case-study-drmayday-workflow.md</code>, chỉ nằm local). <strong>Ngày chốt nội dung (content freeze):</strong> 25/11/2026. Rà soát 6 tháng/lần theo quy tắc của sách. <strong>Trạng thái:</strong> Bản v2 đã nằm trên <code>main</code>; chưa qua reviewer ngoài (pháp lý, nghiên cứu lâm sàng); liên kết chéo từ các chương chưa thêm. <strong>Quyết định liên quan:</strong> Ben chốt 25/11/2026 — phụ lục riêng, case study thật (không ẩn danh); các chương ch02–ch07 và capstone ch07 vẫn giữ tình huống giả định theo quyết định 22/11/2026. <strong>Đồng ý công khai: đã có</strong> (Ben xác nhận 25/11/2026 — chủ nhiệm đề tài / bệnh viện đã đồng ý đăng case study dùng tên dự án và bệnh viện thật). Phạm vi số liệu: bản v2 này dùng phạm vi chi tiết (số liệu vận hành từ DMP v1.1 và trang Pipeline); Ben có thể yêu cầu gọn lại thành khung 7 giai đoạn.</p>
+<blockquote class="blockquote">
+<p><strong>Nguyên tắc an toàn của case study này:</strong> chỉ dùng tài liệu và số liệu tổng hợp đã công bố trong kế hoạch/thuyết minh/DMP của dự án. <strong>Không có dữ liệu bệnh nhân thật nào</strong> trong case study; mọi ví dụ bản ghi đều là giả lập và ghi rõ như vậy. Học viên làm việc với case study này không bao giờ chạm vào dữ liệu thật của dự án. Repo <code>fossbk-spec/drmayday</code> là private — case study phải <strong>tự chứa đầy đủ</strong> nội dung cần thiết, không yêu cầu học viên truy cập repo đó.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong>Quy tắc tách nội dung cố định / cập nhật (theo sách):</strong> thân phụ lục chỉ giữ khái niệm và phương pháp ổn định. Mọi con số, ngày tháng, phiên bản chuẩn, tên công cụ và trạng thái dự án nằm trong các bảng có ghi “Ngày chốt: 25/11/2026” — khi dự án sang giai đoạn mới, chỉ cập nhật các bảng đó (một PR riêng cho mỗi lần cập nhật), không viết lại thân chương.</p>
+</blockquote>
+<section id="bối-cảnh-dự-án-thật" class="level2">
+<h2 class="anchored" data-anchor-id="bối-cảnh-dự-án-thật">1. Bối cảnh dự án thật</h2>
+<p><strong>Dự án là gì:</strong> đề tài ứng dụng trí tuệ nhân tạo hỗ trợ khám và chữa bệnh mày đay tại Bệnh viện Da liễu Trung ương, triển khai theo 5 giai đoạn. Hệ thống hoạt động ở mức hỗ trợ giám sát L1–L2: gợi ý, bác sĩ quyết định cuối cùng; không tự chẩn đoán, không tự kê đơn, không tự ghi kết luận vào bệnh án điện tử.</p>
+<p><strong>Dữ liệu của dự án (Ngày chốt: 25/11/2026 — các con số là mục tiêu theo thuyết minh và kế hoạch, trừ khi ghi rõ là thực tế):</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Loại dữ liệu</th>
+<th>Quy mô</th>
+<th>Dùng cho</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hồ sơ bệnh án mày đay (183 biến, Data Dictionary v2.0, 16 phân nhóm)</td>
+<td>Mục tiêu ≥ 1.000 hồ sơ</td>
+<td>P2A, P2B, P7, P2</td>
+</tr>
+<tr class="even">
+<td>Hình ảnh thương tổn sẩn phù, gán nhãn kép</td>
+<td>Mục tiêu 10.240 ảnh đạt chuẩn (thực tế: chưa chụp ca nào tính tới 17/11/2026)</td>
+<td>P3 (data descriptor), P4</td>
+</tr>
+<tr class="odd">
+<td>PROMs bệnh nhân tự báo cáo qua app (UAS7, UCT, AAS7, ACT)</td>
+<td>Theo dõi dọc 6 tháng</td>
+<td>P2A, P5</td>
+</tr>
+<tr class="even">
+<td>Biomarker (IgE, anti-TPO, BAT, ASST; ứng viên mới C5a, MRGPRX2, PAF, CRP, D-dimer)</td>
+<td>Cùng cohort 1.000 ca</td>
+<td>P2B, P7</td>
+</tr>
+<tr class="odd">
+<td>Thử nghiệm đối đầu AI vs bác sĩ</td>
+<td>200 ca (GĐ4)</td>
+<td>P6</td>
+</tr>
+<tr class="even">
+<td>Rule engine WAO/EAACI (cảnh báo phản vệ &lt; 30 giây, logic máy chủ &lt; 100 ms)</td>
+<td>Code thật, 52/52 tests pass (thực tế, đã kiểm chứng)</td>
+<td>P5, P8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Điểm mạnh về RDM (đã có, kiểm chứng 21–22/11/2026):</strong> - <strong>Data Dictionary v2.0</strong> (ban hành 04/09/2026): 183 biến chuẩn hóa, kiểu dữ liệu, danh mục đóng, nguồn thu thập; phân luồng 4 nguồn (HIS 30 biến, app bệnh nhân 44 biến, hệ thống tự sinh 2 biến, bác sĩ nhập 107 biến). - <strong>Kiến trúc giả danh hóa (pseudonymisation):</strong> giả danh bằng <code>patient_uuid</code> (UUIDv4); bảng ánh xạ mã hóa AES-256, lưu độc quyền trên máy chủ cục bộ tại bệnh viện; dữ liệu huấn luyện AI loại bỏ hoàn toàn trường định danh cấp 1; mọi sự kiện có <code>encounter_id</code> + timestamp ISO 8601 UTC. <em>(Sửa ở v2: bản v1 gọi đây là “Zero-PII” — gọi như vậy là sai. Dùng mã giả danh + bảng ánh xạ chính là giả danh hóa, không phải zero-PII. Xem §7, lỗi 3.)</em> - <strong>Rule engine thật:</strong> 52/52 tests pass — dữ liệu kiểm thử có thật, không phải Projected. - <strong>Kế hoạch xuất bản rõ ràng:</strong> 10 bài (P1, P2, P2A, P2B, P3, P4, P5, P6, P7, P8), thứ tự nộp đề xuất P8 → P1 → P2A/P2B → P3 → P7 → P2 → P5 → P4 → P6. - <strong>DMP v1.1 (mới ở v2):</strong> bản thảo DMP theo mẫu NIH 2026 (7 yếu tố), bổ sung Phần III vận hành chi tiết — thu thập 4 luồng, SOP chụp ảnh + gán nhãn, PROMs, dataset theo từng mô hình, QC trước huấn luyện. Bản thảo, chờ duyệt trước khi khép GĐ1.</p>
+<p><strong>Điểm yếu về RDM (Ngày chốt: 25/11/2026 — đây chính là nội dung case study):</strong> - <strong>Chưa chốt CSDL/ERD và docker-compose</strong>; <code>data/raw</code> và <code>data/processed</code> chưa có dữ liệu; <code>docs/reports</code> (BC-01–BC-12) và <code>docs/sop</code> còn trống. - <strong>App/Web v1.0 chưa có code trong repo</strong> — kênh thu thập dữ liệu chính chưa tồn tại. - <strong>Số quyết định IRB chưa có</strong> — IRB đã duyệt nhưng số quyết định vẫn [TODO]; bài báo P1 không nộp được nếu thiếu. <strong>Không tuyển bệnh nhân GĐ2 khi chưa có số này.</strong> - <strong>Ngưỡng Tier 1/2 và Bảng 7 WAO chưa được Hội đồng lâm sàng xác nhận</strong> — cổng an toàn lâm sàng chưa khóa. - <strong>Căn cứ pháp lý lỗi thời trong chính tài liệu của dự án:</strong> README §4 và Data Dictionary v2.0 đều trích <strong>Nghị định 13/2023/NĐ-CP</strong> — nghị định này hết hiệu lực từ 01/01/2026 (Nghị định 356/2025, Điều 42 khoản 2), thay bằng Luật 91/2025 + Nghị định 356/2025. Data Dictionary còn trích EAACI 2021 / WAO 2020 làm chuẩn kỹ thuật trong khi một bản cập nhật quốc tế năm 2026 đã công bố (phần nội dung điều trị cần đối chiếu toàn văn — xem §11) <code>[CẦN KIỂM CHỨNG]</code>. - <strong>Chưa có DPIA, chưa có quy trình hủy dữ liệu, chưa có data availability statement cho các bài báo.</strong> (SOP chụp ảnh/gán nhãn đã có bản thảo trong DMP v1.1 — mới ở v2.) - <strong>Rủi ro PII trong SOP chụp ảnh:</strong> README mô tả bệnh nhân chụp ảnh sẩn phù “có vật đối chuẩn kích thước (thước kẻ/thẻ CCCD)” — chụp thẻ CCCD làm vật đối chuẩn là <strong>rủi ro lộ PII nghiêm trọng</strong> (số CCCD, ảnh chân dung trên thẻ). SOP phải quy định chỉ dùng thước kẻ/thẻ màu chuẩn, <strong>tuyệt đối không dùng CCCD</strong>. (Xem §4.)</p>
+</section>
+<section id="vòng-đời-7-giai-đoạn-áp-vào-một-dự-án-thật" class="level2">
+<h2 class="anchored" data-anchor-id="vòng-đời-7-giai-đoạn-áp-vào-một-dự-án-thật">2. Vòng đời 7 giai đoạn, áp vào một dự án thật</h2>
+<p>Bảng dưới đây là khung 7 giai đoạn của khóa học, áp vào DrMayDay. Cột “Bằng chứng vận hành” là phần mới ở v2 — lấy từ DMP v1.1 Phần III, tức là những thứ đội dự án có thể làm ngay, không chỉ nguyên tắc chung.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Giai đoạn (khung khóa học)</th>
+<th>Nội dung cho DrMayDay</th>
+<th>Bằng chứng vận hành (DMP v1.1)</th>
+<th>Hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Thiết kế &amp; DMP</strong></td>
+<td>Viết DMP theo mẫu NIH 2026 (7 yếu tố); loại dữ liệu (183 biến lâm sàng, 10.240 ảnh, PROMs, biomarker, log rule engine), kho lưu trữ (Zenodo cho dataset P3; dữ liệu lâm sàng truy cập có kiểm soát tại bệnh viện, không đưa lên kho mở), ngân sách quản lý dữ liệu, thời hạn lưu trữ theo TT33/2025</td>
+<td>DMP v1.1 (Yếu tố 4: 209 từ ≤ 300; Yếu tố 6: 93 từ ≤ 100); checklist nghiệm thu 14 mục</td>
+<td>Trước khi tuyển GĐ2</td>
+</tr>
+<tr class="even">
+<td><strong>2. Thu thập</strong></td>
+<td>Vận hành 4 luồng theo DD v2.0 (HIS 30 / app 44 / hệ thống 2 / bác sĩ 107); eCRF từ DD v2.0 với ràng buộc kiểu dữ liệu + danh mục đóng ngay tại nhập liệu; SOP chụp ảnh (chỉ thước kẻ, không CCCD); gán nhãn kép + đồng thuận liên-đánh giá (Fleiss κ mục tiêu 0,842); ICF + đồng thuận chia sẻ dữ liệu</td>
+<td>Phụ lục D (checklist 10 mục trước khi mở thu thập GĐ2); Phụ lục E (SOP chụp ảnh từng bước + gán nhãn mù đôi)</td>
+<td>GĐ2–GĐ3</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Làm sạch &amp; kiểm tra</strong></td>
+<td>Khung Kahn 3×2 (Conformance/Completeness/Plausibility × Verification/Validation); kiểm tra khoảng sinh lý (UAS7 0–42, tuổi ≥ 18, IgE &gt; 0); tỷ lệ khuyết PROMs theo cơ chế Rubin (bệnh nhân nặng bỏ đo = MNAR → phân tích độ nhạy, không xóa dòng); DQD chạy trên bản OMOP sau khi ánh xạ; nhật ký kiểm toán AES-256</td>
+<td>Phụ lục G.7 (bảng QC 7 kiểm tra chạy trước mỗi lần huấn luyện: rò rỉ, đầy đủ, phù hợp, hợp lý, nhãn, phiên bản, PII)</td>
+<td>Liên tục, chốt trước mỗi lần phân tích</td>
+</tr>
+<tr class="even">
+<td><strong>4. Chuẩn hóa (CDISC/FHIR/OMOP)</strong></td>
+<td>Ánh xạ 183 biến DD v2.0 sang: <strong>SDTM</strong> cho thử nghiệm 200 ca (miền DM/VS/QS/LB/AE/CM; UAS7 là biến QS — miền Questionnaires — vì UAS7 là thang đo do bệnh nhân báo cáo, không phải xét nghiệm; xem §7, lỗi 3); <strong>FHIR R4/R5</strong> để trao đổi với HIS/LIS/PACS qua api-gateway; <strong>OMOP CDM v5.4</strong> cho phân tích dịch tễ (person/condition_occurrence/measurement; chẩn đoán → SNOMED CT, thuốc → RxNorm, đo lường → LOINC; điểm UAS7 vào bảng OBSERVATION hay MEASUREMENT tùy domain của concept chuẩn được chọn, xem §9 bài 3, <code>[CẦN KIỂM CHỨNG]</code> vì chưa xác định concept); UAS7 đăng ký làm CDE. Phiên bản chuẩn ghi vào Phụ lục D</td>
+<td>DD v2.0 dạng máy đọc được (CSV/JSON); khung ánh xạ GĐ2, chạy ETL GĐ3</td>
+<td>GĐ2 (khung ánh xạ), GĐ3 (chạy ETL)</td>
+</tr>
+<tr class="odd">
+<td><strong>5. FAIR &amp; chia sẻ</strong></td>
+<td>Dataset 10.240 ảnh + metadata → data descriptor P3 (Sci Data, đường lui Data in Brief); siêu dữ liệu công khai + dữ liệu gốc truy cập có kiểm soát + DUA (không CC0 cho dữ liệu sức khỏe); DOI qua Zenodo; RO-Crate đóng gói dataset + Data Dictionary + script; 7 tiêu chí Bridge2AI cho AI-ready (ghi rõ preprint)</td>
+<td>Giấy phép dataset P3 [CHƯA CHỐT]; tuyên bố chia sẻ dữ liệu cho từng bài P1–P8 (tạo cùng đợt nộp bài đầu tiên)</td>
+<td>GĐ3 (P3), GĐ5 (đóng gói cuối)</td>
+</tr>
+<tr class="even">
+<td><strong>6. Bảo mật &amp; pháp lý</strong></td>
+<td>Sửa căn cứ pháp lý: Luật 91/2025 + Nghị định 356/2025 (thay 13/2023) trong README §4 và DD v2.0; lập <strong>hồ sơ đánh giá tác động (DPIA) và gửi 01 bản chính cho cơ quan chuyên trách bảo vệ dữ liệu cá nhân trong 60 ngày</strong> kể từ ngày đầu tiên xử lý dữ liệu (Luật 91/2025, Điều 21 khoản 1; cơ quan chuyên trách là đơn vị thuộc Bộ Công an theo Nghị định 356/2025, Điều 39 khoản 1; tên đơn vị cụ thể như “A05” không có trong hai văn bản này); cập nhật định kỳ 06 tháng khi có thay đổi (Điều 22 khoản 1); thông báo vi phạm chậm nhất 72 giờ (Điều 23 khoản 1). Điều 21 khoản 6 miễn “cơ quan nhà nước có thẩm quyền”: bệnh viện công có thuộc diện này hay không là câu hỏi diễn giải <code>[CẦN REVIEWER PHÁP LÝ]</code>; bổ sung số quyết định IRB; giả danh hóa <code>patient_uuid</code> + bảng ánh xạ AES-256 tại bệnh viện (đã có — giữ nguyên); dữ liệu chia sẻ ngoài bệnh viện phải qua lộ trình Expert Determination (không gọi là Safe Harbor nếu còn ngày tháng đã dịch chuyển); áp dụng tiêu chuẩn an ninh mạng quốc gia liên quan <code>[CẦN KIỂM CHỨNG: tên, năm và phạm vi chính xác của TCVN 14423; các nguồn tra cứu ngày 26/11 mô tả đây là tiêu chuẩn chung về an ninh mạng cho hệ thống thông tin, chưa thấy nguồn nào gắn với "y tế số"]</code></td>
+<td>DPIA là file riêng (<code>docs/DATA_PROTECTION_IMPACT_ASSESSMENT.md</code>); DMP không thay thế DPIA</td>
+<td>Ngay (sửa trích dẫn), GĐ1 (DPIA + IRB)</td>
+</tr>
+<tr class="odd">
+<td><strong>7. Kết thúc: lưu trữ / hủy</strong></td>
+<td>Lưu trữ theo TT33/2025 (Phụ lục: hồ sơ bệnh án tử vong 30 năm; bệnh án tâm thần/tai nạn lao động/tai nạn giao thông 20 năm; SOP hoạt động thử nghiệm lâm sàng 20 năm; <strong>hồ sơ bệnh án nội trú, ngoại trú 10 năm</strong> là mức chung; Điều 1 khoản 2 điểm b: mức áp dụng không thấp hơn Phụ lục); hồ sơ chính thử nghiệm lâm sàng tối thiểu 25 năm theo EU 536/2014 Điều 58); dữ liệu NIH-style giữ 3 năm sau đóng grant (nếu áp dụng); hủy an toàn theo NIST SP 800-88 Rev.&nbsp;2 (Clear/Purge/Destroy) + ghi lại việc hủy; hoàn thiện BC-01–BC-12; data availability statement cho từng bài P1–P8</td>
+<td>Bảng thời hạn lưu trữ theo từng loại hồ sơ (DMP v1.1 §6.4); biên bản hủy</td>
+<td>GĐ5 (10–12/2027)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sơ-đồ-workflow-8-chặng-từ-trang-pipeline-dữ-liệu-drmayday" class="level2">
+<h2 class="anchored" data-anchor-id="sơ-đồ-workflow-8-chặng-từ-trang-pipeline-dữ-liệu-drmayday">3. Sơ đồ workflow 8 chặng (từ trang Pipeline dữ liệu DrMayDay)</h2>
+<p>Sơ đồ Mermaid dưới đây vẽ lại pipeline 8 chặng của dự án. Nhãn ngắn, không nhét dữ kiện hết hạn vào nhãn (theo <code>docs/guides/diagrams-math-quiz-web.md</code>); các con số nằm trong bảng ở §1 và §2, kèm ngày chốt.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    A[Thu thập&lt;br/&gt;4 luồng] --&gt; B[Chụp ảnh&lt;br/&gt;+ kiểm tra PII]
+    B --&gt; C[Gán nhãn&lt;br/&gt;mù đôi]
+    C --&gt; D[QC&lt;br/&gt;7 kiểm tra]
+    D --&gt; E[Dataset&lt;br/&gt;theo mô hình]
+    E --&gt; F[Huấn luyện&lt;br/&gt;AI]
+    F --&gt; G[CDSS&lt;br/&gt;shadow mode]
+    G --&gt; H[Thử nghiệm&lt;br/&gt;200 ca]
+    D -.-&gt;|không đạt| B
+    G -.-&gt;|vi phạm&lt;br/&gt;chống chỉ định| F
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Hai vòng lặp phản hồi trong sơ đồ là điểm dạy chính của case study: (1) ảnh/QC không đạt thì quay lại bước chụp ảnh, không “chữa” bằng cách sửa ảnh gốc; (2) chạy ngầm phát hiện gợi ý vi phạm chống chỉ định cứng thì quay lại huấn luyện/thuật toán, không chuyển sang thử nghiệm đối đầu. Cổng kiểm soát GĐ1–GĐ5 (18 mục, DMP v1.1 Phụ lục I) là phiên bản quản trị của hai vòng lặp này: cổng không đạt thì giai đoạn sau không tự động bắt đầu.</p>
+</section>
+<section id="thu-thập-4-luồng-sop-chụp-ảnh-gán-nhãn-mù-đôi" class="level2">
+<h2 class="anchored" data-anchor-id="thu-thập-4-luồng-sop-chụp-ảnh-gán-nhãn-mù-đôi">4. Thu thập: 4 luồng, SOP chụp ảnh, gán nhãn mù đôi</h2>
+<section id="thu-thập-theo-4-luồng-data-dictionary-v2.0" class="level3">
+<h3 class="anchored" data-anchor-id="thu-thập-theo-4-luồng-data-dictionary-v2.0">4.1. Thu thập theo 4 luồng (Data Dictionary v2.0)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Luồng</th>
+<th>Số biến</th>
+<th>Ai thu</th>
+<th>Thu bằng gì, thu khi nào</th>
+<th>Kiểm tra ngay tại nhập liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HIS</td>
+<td>30</td>
+<td>Hệ thống thông tin bệnh viện → trích xuất sang eCRF</td>
+<td>Trích xuất có cấu trúc theo DD v2.0, tại mỗi lần khám; không nhập tay lại dữ liệu đã có trong HIS. Lộ trình FHIR: nhập liệu có cấu trúc trước, kết nối FHIR <strong>đọc</strong> khi bệnh viện sẵn sàng kỹ thuật + pháp lý, <strong>không ghi tự động vào bệnh án ở mọi giai đoạn</strong></td>
+<td>Khớp <code>patient_uuid</code> với bảng ánh xạ; kiểm tra khoảng giá trị theo DD v2.0; biến bắt buộc thiếu thì báo ngay</td>
+</tr>
+<tr class="even">
+<td>App bệnh nhân</td>
+<td>44</td>
+<td>Bệnh nhân tự nhập qua app</td>
+<td>Nhật ký sẩn phù + ngứa hằng ngày <strong>dưới 1 phút/ngày</strong>; UAS7 hằng ngày (7 ngày liên tiếp); UCT mỗi 4 tuần; AAS7 cùng đợt UAS7 khi có phù mạch; ACT chỉ khi có hen đồng mắc và có chỉ định; chụp ảnh theo SOP §4.2; nhắc tuân thủ; xem điểm của bản thân; nhận cảnh báo khẩn cấp</td>
+<td>UAS7 mỗi ngày 0–6 (sẩn 0–3 + ngứa 0–3), tổng 7 ngày 0–42; UCT mỗi câu 0–4, tổng 0–16; không nhập ngày tương lai; một ngày chỉ một bộ UAS7</td>
+</tr>
+<tr class="odd">
+<td>Hệ thống tự sinh</td>
+<td>2</td>
+<td>Hệ thống tự sinh</td>
+<td>Định danh phiên làm việc + dấu thời gian theo DD v2.0 (kiểm chứng lại tên biến chính xác khi xuất DD dạng CSV/JSON)</td>
+<td>Mọi bản ghi phải có <code>encounter_id</code> + timestamp ISO 8601 UTC</td>
+</tr>
+<tr class="even">
+<td>Bác sĩ nhập</td>
+<td>107</td>
+<td>Bác sĩ điều trị trên dashboard</td>
+<td>Tại mỗi lần khám và mỗi lần chuyển bậc điều trị (tăng liều, chuyển bậc, giảm bậc, tái khám); dashboard hiển thị xu hướng UAS7/UCT/AAS7, tuân thủ, ảnh theo thời gian, biomarker, gợi ý bước điều trị (đặc biệt đối chiếu omalizumab vs ciclosporin ở ca kháng trị) kèm giải thích nêu căn cứ hướng dẫn, dữ liệu đầu vào và chống chỉ định đã kiểm tra</td>
+<td>Danh mục đóng theo DD v2.0 (không nhập tự do); thuốc + liều khớp danh mục và chống chỉ định; bác sĩ ghi nhận <strong>đồng ý / bác bỏ gợi ý kèm lý do</strong> — lý do bác bỏ là dữ liệu nghiên cứu, không được bỏ trống</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Checklist trước khi mở thu thập đợt 1 (GĐ2) — tất cả phải tick mới được tuyển:</strong> số quyết định IRB đã có; DPIA đã lập; DMP v1.1 đã duyệt; CSDL/ERD đã chốt, docker-compose chạy được, sao lưu + phục hồi đã kiểm thử; DD v2.0 dạng máy đọc được đã xuất; SOP chụp ảnh + gán nhãn đã duyệt, người gán nhãn đã tập huấn; mẫu đồng thuận ICF có đủ 3 điều khoản (tham gia / chụp ảnh / chia sẻ dữ liệu); lớp an toàn rule-engine kiểm thử bao phủ 100% và đã khoá phiên bản; phân quyền theo vai trò đã cấp, audit trail đã bật; kế hoạch theo dõi tuyển theo tháng đã có (mục tiêu 1.000 ca).</p>
+</section>
+<section id="sop-chụp-ảnh-từng-bước" class="level3">
+<h3 class="anchored" data-anchor-id="sop-chụp-ảnh-từng-bước">4.2. SOP chụp ảnh — từng bước</h3>
+<ol type="1">
+<li><strong>Chuẩn bị:</strong> giải thích cho bệnh nhân, lấy đồng thuận chụp ảnh (điều khoản riêng trong ICF); kiểm tra ánh sáng (tự nhiên hoặc đèn trắng, không đèn vàng, không bóng đổ lên tổn thương); nền sạch, không vật dụng cá nhân trong khung hình.</li>
+<li><strong>Vật đối chuẩn:</strong> chỉ dùng <strong>thước kẻ / thẻ màu chuẩn</strong>. <strong>Tuyệt đối không dùng thẻ CCCD, thẻ BHYT, giấy tờ tùy thân, hay bất kỳ vật nào có chữ/số định danh.</strong> Ảnh tự chụp ở nhà vô tình kèm giấy tờ thì bị loại ngay ở bước kiểm tra PII, không lưu bản gốc vào kho nghiên cứu.</li>
+<li><strong>Khung hình:</strong> chụp tổn thương rõ nét, lấy đủ vùng tổn thương + vùng da lành xung quanh để đối chiếu; thước kẻ đặt cạnh tổn thương, cùng mặt phẳng, không che tổn thương; chụp thêm một ảnh toàn cảnh vị trí tổn thương để ghi vị trí giải phẫu.</li>
+<li><strong>Thiết bị và metadata:</strong> ghi thiết bị chụp, điều kiện ánh sáng, ngày giờ chụp (tự động từ app, không nhập tay); ảnh lưu JPEG gốc + metadata; không chỉnh sửa ảnh (không crop làm mất thước kẻ, không filter, không tăng sáng sau chụp — mọi xử lý ảnh cho mô hình ghi lại riêng trong pipeline, không sửa file gốc).</li>
+<li><strong>Đặt tên file:</strong> <code>patient_uuid</code> + <code>encounter_id</code> + số thứ tự ảnh + ngày chụp (ISO 8601) — <strong>không</strong> dùng tên bệnh nhân, mã bệnh nhân thật, hay ngày sinh trong tên file.</li>
+<li><strong>Kiểm tra PII trước khi nhập kho (bắt buộc):</strong> quét từng ảnh xem có CCCD, số điện thoại, tên, khuôn mặt không liên quan, biển số, hay chữ viết tay chứa thông tin định danh không; quét cả text tự do kèm ảnh. Ảnh vi phạm → loại, ghi lý do vào log, không lưu bản gốc vào kho nghiên cứu. Người kiểm tra PII không phải là người gán nhãn (tách nhiệm vụ).</li>
+</ol>
+<p><strong>Tiêu chuẩn loại ảnh:</strong> mờ/nhòe không thấy rõ tổn thương; thiếu vật đối chuẩn hoặc vật đối chuẩn che tổn thương; ánh sáng quá tối/quá chói; có PII; trùng lặp; không khớp <code>encounter_id</code> / ngày chụp. <strong>Mục tiêu 10.240 ảnh là số ảnh <em>đạt chuẩn chất lượng</em>, không phải số ảnh đã chụp</strong> — con số cuối cùng báo cáo ở nghiệm thu theo số đạt thực tế, không theo số cam kết.</p>
+</section>
+<section id="gán-nhãn-mù-đôi-từng-bước" class="level3">
+<h3 class="anchored" data-anchor-id="gán-nhãn-mù-đôi-từng-bước">4.3. Gán nhãn mù đôi — từng bước</h3>
+<ol type="1">
+<li><strong>Người gán nhãn:</strong> hai chuyên gia gán nhãn độc lập (mù đôi — không thấy nhãn của nhau, không thấy thông tin bệnh nhân ngoài ảnh + metadata chụp).</li>
+<li><strong>Nhãn:</strong> theo trường nhãn trong DD v2.0 (kiểm chứng lại danh mục nhãn chính xác trong DD v2.0 khi xuất bản CSV/JSON — case study này không tự đặt ra danh mục nhãn mới).</li>
+<li><strong>Bất đồng:</strong> hai người gán khác nhau thì chuyên gia thứ ba phân xử; quyết định phân xử ghi lại cùng lý do.</li>
+<li><strong>Báo cáo:</strong> tỉ lệ đồng thuận và hệ số thống nhất giữa các người gán nhãn (Fleiss κ, <strong>mục tiêu 0,842</strong>) được báo cáo công khai. Nếu κ thực tế thấp hơn mục tiêu thì không giấu — báo cáo kèm phân tích nguyên nhân (nhóm tổn thương nào gây bất đồng nhiều nhất) và biện pháp (tập huấn lại, làm rõ định nghĩa nhãn, hay loại nhóm ảnh đó khỏi tập huấn luyện).</li>
+<li><strong>Cổng GĐ2:</strong> chất lượng gán nhãn phải đạt ngưỡng mới qua cổng sang GĐ3. Ngưỡng κ tối thiểu do Hội đồng lâm sàng chốt trước khi gán nhãn đợt 1 <strong>[CHƯA CHỐT — cần Hội đồng lâm sàng chốt]</strong>.</li>
+</ol>
+</section>
+<section id="proms-thang-đo-tần-suất-xử-lý-thiếu" class="level3">
+<h3 class="anchored" data-anchor-id="proms-thang-đo-tần-suất-xử-lý-thiếu">4.4. PROMs: thang đo, tần suất, xử lý thiếu</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Thang đo</th>
+<th>Cách tính</th>
+<th>Diễn giải</th>
+<th>Tần suất</th>
+<th>Xử lý khi thiếu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UAS7</td>
+<td>Tổng sẩn (0–3) + ngứa (0–3) mỗi ngày, cộng 7 ngày; 0–42</td>
+<td>0 sạch; 1–6 kiểm soát tốt; 7–15 nhẹ; 16–27 trung bình; 28–42 nặng</td>
+<td>Hằng ngày, 7 ngày liên tiếp</td>
+<td>Thiếu 1–2 ngày: tính theo quy tắc chốt trong đề cương [CHƯA CHỐT]; thiếu ≥3 ngày: UAS7 tuần đó không tính, ghi rõ lý do</td>
+</tr>
+<tr class="even">
+<td>UCT</td>
+<td>4 câu, mỗi câu 0–4; 0–16; hỏi 4 tuần gần nhất</td>
+<td>≥12 kiểm soát tốt; 16 kiểm soát hoàn toàn; &lt;12 chưa kiểm soát, cân nhắc chuyển bậc</td>
+<td>Mỗi 4 tuần</td>
+<td>Thiếu 1 câu: không tính UCT kỳ đó; không tự điền câu thiếu</td>
+</tr>
+<tr class="odd">
+<td>AAS / AAS7</td>
+<td>Điểm phù mạch mỗi ngày / tổng 7 ngày</td>
+<td>Dùng cho bệnh nhân có phù mạch; theo dõi cùng đợt với UAS7</td>
+<td>Cùng đợt UAS7 khi có phù mạch</td>
+<td>Như UAS7</td>
+</tr>
+<tr class="even">
+<td>ACT</td>
+<td>5 câu; 5–25</td>
+<td>Chỉ khi bệnh nhân có hen đồng mắc và có chỉ định của bác sĩ</td>
+<td>Theo chỉ định</td>
+<td>Không thu khi không có chỉ định — không ghi 0</td>
+</tr>
+<tr class="odd">
+<td>DLQI / CU-Q2oL</td>
+<td>Bảng hỏi chất lượng sống (da / chuyên biệt mày đay mạn tính)</td>
+<td>Đánh giá theo mốc nghiên cứu, không thu hằng ngày</td>
+<td>Tần suất: [chốt trong đề cương]</td>
+<td>Ghi rõ mốc nào thiếu và lý do</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nguyên tắc chung:</strong> bác sĩ phải thấy rõ <strong>mức đầy đủ của dữ liệu</strong> (bao nhiêu ngày đã nhập trên 7 ngày, UCT có đủ 4 câu không) trước khi tin vào thang đo — hệ thống hiển thị mức đầy đủ cùng với điểm số, không hiển thị điểm số đơn độc. <strong>Không tự điền giá trị thiếu.</strong> Mọi giá trị khuyết ghi rõ cơ chế theo Rubin (MCAR/MAR/MNAR); bệnh nhân nặng bỏ đo là dấu hiệu MNAR → phân tích độ nhạy, không xóa dòng. <strong>Bản dịch tiếng Việt của thang đo:</strong> dùng bản dịch đã được kiểm chứng, hoặc kiểm chứng ngôn ngữ theo quy trình trước khi đưa vào thử nghiệm [trạng thái bản dịch: cần xác nhận].</p>
+</section>
+</section>
+<section id="xây-dựng-dataset-huấn-luyện-ai-theo-từng-mô-hình" class="level2">
+<h2 class="anchored" data-anchor-id="xây-dựng-dataset-huấn-luyện-ai-theo-từng-mô-hình">5. Xây dựng dataset huấn luyện AI theo từng mô hình</h2>
+<p><em>Nguyên tắc chung cho mọi dataset: chia tập theo <strong>bệnh nhân</strong> (patient-level split) — cùng một bệnh nhân không bao giờ xuất hiện ở hai tập khác nhau, kể cả khi bệnh nhân đó có nhiều ảnh, nhiều lần khám, hay nhiều bản ghi. Chia theo bản ghi/ảnh là rò rỉ (leakage) và làm số đo hiệu năng bị thổi phồng. Mọi dataset đều có manifest (danh sách file + checksum + phiên bản DD + phiên bản code + ngày xuất + số ca) và được khoá trước khi huấn luyện/đánh giá.</em></p>
+<section id="dataset-ảnh-d-vision-p3-dataset-p4-visionuas7" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-ảnh-d-vision-p3-dataset-p4-visionuas7">5.1. Dataset ảnh — D-vision (P3 dataset, P4 vision/UAS7)</h3>
+<ul>
+<li><strong>Nguồn:</strong> 10.240 ảnh đạt chuẩn (§4.2–4.3) + nhãn kép + metadata chụp.</li>
+<li><strong>Tỉ lệ chia:</strong> <strong>80/10/10</strong> (Train/Val/Test) theo README dự án — chia theo bệnh nhân, không theo ảnh. Test set được <strong>khoá</strong> (frozen) trước khi huấn luyện mô hình đầu tiên; không dùng test để chọn mô hình, không huấn luyện lại trên test.</li>
+<li><strong>Phân tầng (stratification):</strong> giữ tỉ lệ các nhóm sau giống nhau ở 3 tập: dải UAS7 (0 / 1–6 / 7–15 / 16–27 / 28–42), loại mày đay (cấp / mạn tính tự phát / mạn tính do kích phát), nhóm tuổi. Nhóm quá nhỏ thì ghi rõ và xử lý theo quyết định của Hội đồng lâm sàng, không tự ý gộp nhóm.</li>
+<li><strong>Nhiệm vụ mô hình (P4):</strong> phân vùng sẩn phù (segmentation) + đếm/ước lượng UAS từ ảnh; đánh giá trên test set đã khoá. <strong>P4 chỉ viết tiếp khi có benchmark thật</strong> (JBHI không có loại Study Protocol; nộp khi chưa có benchmark thật có nguy cơ desk-reject 50–60%).</li>
+<li><strong>Tiền xử lý ảnh:</strong> mọi bước (resize, chuẩn hoá, augmentation) ghi lại trong pipeline có phiên bản; file gốc không bao giờ bị sửa; augmentation chỉ áp dụng trên train, không áp dụng trên val/test.</li>
+<li><strong>Phiên bản dataset:</strong> D-vision v1.0, v1.1, … — mỗi phiên bản ghi số ảnh, số bệnh nhân, số ảnh loại, κ gán nhãn, ngày khoá, checksum. Mô hình nào huấn luyện trên phiên bản nào phải ghi rõ trong báo cáo.</li>
+</ul>
+</section>
+<section id="dataset-bảng-d-tabular-p2a-proms-validation-p2b-biomarkers-p7-endotype" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-bảng-d-tabular-p2a-proms-validation-p2b-biomarkers-p7-endotype">5.2. Dataset bảng — D-tabular (P2A PROMs validation, P2B biomarkers, P7 endotype)</h3>
+<ul>
+<li><strong>Nguồn:</strong> cohort 1.000 ca, 183 biến DD v2.0 + PROMs dọc 6 tháng + biomarker.</li>
+<li><strong>Nhiệm vụ:</strong> P2A kiểm chứng thang đo PROMs; P2B biomarker (đặc biệt MPV từ công thức máu thường quy) và phân loại endotype; P7 dịch tễ + ngưỡng cắt biomarker theo endotype. Endotype: aaCSU (tự dị ứng) vs aiCSU (tự miễn) — nhãn do Hội đồng lâm sàng thống nhất, không tự suy ra từ mô hình.</li>
+<li><strong>Chia tập:</strong> theo bệnh nhân, 80/10/10; phân tầng theo endotype + dải UAS7 + nhóm tuổi. <strong>Cấm dùng biến <code>time</code> (thời gian theo dõi) làm đặc trưng</strong> — biến này mã hoá nhãn (đã kiểm chứng ở repo suy tim/đột quỵ: thêm <code>time</code> thổi ROC-AUC từ 0,79 lên 0,92). Danh sách biến cấm ghi trong manifest và kiểm tra bằng test tự động trước mỗi lần huấn luyện.</li>
+<li><strong>Xử lý khuyết:</strong> theo cơ chế Rubin + phân tích độ nhạy; <strong>không</strong> dùng single imputation rồi gọi là MICE; MICE thật = <em>m</em> bộ dữ liệu + Rubin pooling.</li>
+<li><strong>Nhãn mục tiêu:</strong> nhãn cho từng bài (P2A/P2B/P7) định nghĩa trong đề cương và ghi vào manifest; nhãn nào do bác sĩ xác nhận, nhãn nào là Projected (khung) phải phân biệt rõ — dữ liệu Projected không bao giờ đưa vào huấn luyện.</li>
+</ul>
+</section>
+<section id="dataset-ngôn-ngữ-d-nlp-trích-xuất-yếu-tố-khởi-phát-từ-bệnh-sử-tự-do" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-ngôn-ngữ-d-nlp-trích-xuất-yếu-tố-khởi-phát-từ-bệnh-sử-tự-do">5.3. Dataset ngôn ngữ — D-nlp (trích xuất yếu tố khởi phát từ bệnh sử tự do)</h3>
+<ul>
+<li><strong>Nguồn:</strong> text bệnh sử tự do trong 183 biến — đã khử định danh trước khi đưa cho NLP.</li>
+<li><strong>Nhiệm vụ:</strong> bóc tách biến số hoàn cảnh khởi phát (yếu tố kích phát, thuốc, tiền sử) thành biến có cấu trúc; đầu ra khớp danh mục đóng trong DD v2.0, không tạo danh mục mới.</li>
+<li><strong>Kiểm tra PII:</strong> text tự do qua quét PII (tên, số điện thoại, CCCD, địa chỉ) trước khi vào pipeline NLP; đoạn text chứa PII được che hoặc loại, ghi log.</li>
+<li><strong>Đánh giá:</strong> đo trên tập test đã khoá, theo bệnh nhân; báo cáo precision/recall theo từng loại yếu tố khởi phát, không chỉ một số chung.</li>
+</ul>
+</section>
+<section id="dataset-cdss-d-cdss-p5-rule-engine-lõi-gợi-ý-p8-phân-biệt-sốc-phản-vệ" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-cdss-d-cdss-p5-rule-engine-lõi-gợi-ý-p8-phân-biệt-sốc-phản-vệ">5.4. Dataset CDSS — D-cdss (P5 rule engine + lõi gợi ý, P8 phân biệt sốc phản vệ)</h3>
+<ul>
+<li><strong>Nguồn:</strong> log rule-engine (52 rule, 52/52 tests pass) + log gợi ý điều trị kèm giải thích + log bác sĩ đồng ý/bác bỏ kèm lý do + dữ liệu chạy ngầm GĐ3.</li>
+<li><strong>Lớp an toàn tách biệt:</strong> dữ liệu đánh giá lớp an toàn (bộ kiểm thử bao phủ 100% tổ hợp trong bảng luật WAO, gồm ca dương tính, âm tính và ca biên) là dataset riêng, <strong>không trộn</strong> với dữ liệu huấn luyện mô hình gợi ý. Lớp an toàn được nghiệm thu độc lập, trước các thành phần AI.</li>
+<li><strong>Chạy ngầm (shadow mode, GĐ3):</strong> hệ thống ghi nhận gợi ý nhưng <strong>không hiển thị</strong> cho bác sĩ, để đo mức phù hợp và tỉ lệ gợi ý nguy hiểm tiềm tàng trong điều kiện thật mà không ảnh hưởng điều trị. Dữ liệu chạy ngầm gắn nhãn “shadow”, tách khỏi dữ liệu sau khi hiển thị; phân tích chạy ngầm và phân tích sau hiển thị báo cáo riêng.</li>
+<li><strong>Ngưỡng đánh giá đặt trước:</strong> đăng ký nội bộ các ngưỡng đạt/không đạt cho từng tiêu chí <strong>trước khi mở khoá dữ liệu đánh giá</strong>; ngưỡng an toàn tuyệt đối: không chấp nhận bất kỳ gợi ý liều hoặc thuốc nào vi phạm chống chỉ định cứng trong tập đánh giá; mọi trường hợp vi phạm đều phải phân tích nguyên nhân gốc và sửa trước khi chuyển giai đoạn. Một quyết định không an toàn có trọng số cao hơn mọi cải thiện về tốc độ hay độ phù hợp trung bình.</li>
+<li><strong>Cập nhật guideline 2026:</strong> thuật toán trong CDSS hiện theo EAACI 2022; bản cập nhật quốc tế 2026 (Zuberbier và cs., <em>Allergy</em>, DOI 10.1111/all.70210) đã công bố. Theo bản tóm tắt thứ cấp: omalizumab bổ sung cho ca không đáp ứng kháng histamin liều cao, dupilumab và remibrutinib “có thể cân nhắc” (có thể ngoài chỉ định), ciclosporin khi thuốc được cấp phép không hiệu quả hoặc không có; <strong>chưa đọc được toàn văn nên chưa xác nhận bậc của từng thuốc và chưa xác nhận việc bỏ montelukast</strong> <code>[CẦN KIỂM CHỨNG]</code>. <strong>Dataset D-cdss phải ghi rõ phiên bản guideline nào</strong> (2022 hay 2026) cho từng lần đánh giá; không trộn kết quả đánh giá theo hai phiên bản guideline khác nhau.</li>
+</ul>
+</section>
+<section id="dataset-thử-nghiệm-d-trial-p6-200-ca-đối-đầu" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-thử-nghiệm-d-trial-p6-200-ca-đối-đầu">5.5. Dataset thử nghiệm — D-trial (P6, 200 ca đối đầu)</h3>
+<ul>
+<li><strong>Nguồn:</strong> 200 ca bệnh chuẩn hoá từ hồ sơ thật đã khử định danh, có đáp án tham chiếu do Hội đồng lâm sàng thống nhất <strong>trước</strong> khi mở dữ liệu.</li>
+<li><strong>Nhóm so sánh:</strong> hệ thống; nhóm bác sĩ trẻ; nhóm bác sĩ có kinh nghiệm; nhóm chuyên gia mày đay. Số lượng mỗi nhóm: [chốt trong đề cương].</li>
+<li><strong>Tiêu chí chính:</strong> tỉ lệ quyết định phù hợp đáp án tham chiếu; tỉ lệ quyết định không an toàn theo định nghĩa đặt trước.</li>
+<li><strong>Tiêu chí phụ:</strong> thời gian ra quyết định; mức phù hợp theo phân tầng độ khó của ca; tỉ lệ gợi ý bị bác bỏ và phân loại lý do bác bỏ.</li>
+<li><strong>Cỡ mẫu:</strong> con số 200 ca là thiết kế hiện tại và cần được Trung tâm Thử nghiệm lâm sàng <strong>tính toán lại</strong> dựa trên hiệu ứng kỳ vọng và tỉ lệ không an toàn nền trước khi khoá đề cương. Case study này không dùng lại cỡ mẫu của các đề tài khác.</li>
+<li><strong>Khoá trước khi mở:</strong> đề cương + kế hoạch thống kê + ngưỡng đánh giá được khoá trước khi mở dữ liệu (cổng GĐ4). Sau khi mở, không thay đổi tiêu chí hay ngưỡng.</li>
+</ul>
+</section>
+<section id="dữ-liệu-tổng-hợp-synthetic-chỉ-cho-kiểm-thử-không-cho-huấn-luyện" class="level3">
+<h3 class="anchored" data-anchor-id="dữ-liệu-tổng-hợp-synthetic-chỉ-cho-kiểm-thử-không-cho-huấn-luyện">5.6. Dữ liệu tổng hợp (synthetic) — chỉ cho kiểm thử, không cho huấn luyện</h3>
+<ul>
+<li><strong>Mục đích duy nhất:</strong> kiểm thử phần mềm, đào tạo người dùng, trình diễn.</li>
+<li><strong>Quy tắc:</strong> synthetic được tạo có kiểm soát, ghi rõ nguồn gốc trong metadata, lưu ở kho riêng tách biệt kho dữ liệu thật. <strong>Không bao giờ</strong> trộn synthetic vào D-vision, D-tabular, D-nlp, D-cdss hay D-trial. Dùng hồ sơ thật rồi thay đổi số định danh không được coi là dữ liệu kiểm thử hợp lệ.</li>
+<li><strong>Kiểm tra:</strong> trước mỗi lần huấn luyện, pipeline kiểm tra manifest và từ chối nếu phát hiện bản ghi synthetic trong tập huấn luyện/đánh giá.</li>
+</ul>
+</section>
+<section id="qc-dataset-chạy-trước-mỗi-lần-huấn-luyệnđánh-giá" class="level3">
+<h3 class="anchored" data-anchor-id="qc-dataset-chạy-trước-mỗi-lần-huấn-luyệnđánh-giá">5.7. QC dataset — chạy trước mỗi lần huấn luyện/đánh giá</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kiểm tra</th>
+<th>Cách làm</th>
+<th>Ngưỡng / hành động</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rò rỉ (leakage)</td>
+<td>Kiểm tra <code>patient_uuid</code> không trùng giữa train/val/test; kiểm tra biến cấm (<code>time</code>) không có trong đặc trưng</td>
+<td>0 trùng lặp, 0 biến cấm — vi phạm thì dừng huấn luyện, sửa pipeline</td>
+</tr>
+<tr class="even">
+<td>Đầy đủ (completeness)</td>
+<td>Tỉ lệ khuyết theo từng biến, theo từng tập</td>
+<td>Báo cáo theo biến; biến khuyết &gt; ngưỡng đã chốt trong đề cương thì ghi rõ, không tự điền</td>
+</tr>
+<tr class="odd">
+<td>Phù hợp (conformance)</td>
+<td>Kiểu dữ liệu, danh mục đóng, khoảng giá trị theo DD v2.0</td>
+<td>0 vi phạm kiểu/danh mục trong tập đã khoá — vi phạm thì trả về bước làm sạch</td>
+</tr>
+<tr class="even">
+<td>Hợp lý (plausibility)</td>
+<td>Khoảng sinh lý (UAS7 0–42, tuổi ≥ 18, IgE &gt; 0); ảnh đúng <code>encounter_id</code>/ngày</td>
+<td>Vi phạm thì ghi log, kiểm tra nguồn, không tự sửa giá trị</td>
+</tr>
+<tr class="odd">
+<td>Nhãn</td>
+<td>κ gán nhãn, tỉ lệ bất đồng, tỉ lệ phân xử</td>
+<td>Báo cáo κ; κ dưới ngưỡng Hội đồng chốt thì không khoá dataset</td>
+</tr>
+<tr class="even">
+<td>Phiên bản</td>
+<td>Manifest đầy đủ (DD, code, ngày, số ca, checksum)</td>
+<td>Thiếu manifest thì không huấn luyện</td>
+</tr>
+<tr class="odd">
+<td>PII</td>
+<td>Quét lại toàn bộ tập trước khi chia sẻ/huấn luyện ngoài bệnh viện</td>
+<td>Phát hiện PII thì dừng, loại bản ghi, ghi log</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="lộ-trình-theo-cổng-kiểm-soát-thuyết-minh-11" class="level2">
+<h2 class="anchored" data-anchor-id="lộ-trình-theo-cổng-kiểm-soát-thuyết-minh-11">6. Lộ trình theo cổng kiểm soát (thuyết minh §11)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Giai đoạn</th>
+<th>Việc dữ liệu phải xong</th>
+<th>Cổng kiểm soát (không đạt thì giai đoạn sau không tự động bắt đầu)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GĐ1</td>
+<td>DMP v1.1 duyệt; IRB có số; DPIA lập; CSDL/ERD chốt; SOP chụp ảnh + gán nhãn duyệt; DD dạng máy đọc được; rule-engine kiểm thử 100% bao phủ, cảnh báo &lt;30 giây, logic &lt;100 ms</td>
+<td>IRB phê duyệt; Hội đồng lâm sàng duyệt bảng luật</td>
+</tr>
+<tr class="even">
+<td>GĐ2</td>
+<td>Tuyển đợt 1; thu thập 4 luồng; gán nhãn mù đôi đợt 1; QC Kahn chạy theo đợt; lõi gợi ý + giải thích hoàn thiện; kiểm thử chấp nhận người dùng</td>
+<td>Chất lượng gán nhãn đạt ngưỡng (κ); kiểm thử an toàn 100% bao phủ</td>
+</tr>
+<tr class="odd">
+<td>GĐ3</td>
+<td>Chạy ngầm (shadow mode); D-vision + D-tabular v1.0 khoá; mapping OMOP chạy ETL; chốt kho + giấy phép P3</td>
+<td>Không còn gợi ý vi phạm chống chỉ định cứng; go/no-go của Hội đồng lâm sàng</td>
+</tr>
+<tr class="even">
+<td>GĐ4</td>
+<td>D-trial 200 ca khoá đề cương + kế hoạch thống kê trước khi mở dữ liệu; chạy đối đầu</td>
+<td>Đề cương + kế hoạch thống kê đã khoá</td>
+</tr>
+<tr class="odd">
+<td>GĐ5</td>
+<td>Đánh giá FAIR lần 2; tuyên bố chia sẻ dữ liệu P1–P8; lưu trữ/hủy theo §2 giai đoạn 7; đóng DMP (phiên bản cuối)</td>
+<td>Báo cáo đầy đủ tiêu chí an toàn + hiệu quả, kể cả kết quả không đạt</td>
+</tr>
+</tbody>
+</table>
+<p><em>Lưu ý về lịch: lịch các giai đoạn lấy theo thuyết minh §11. Kế hoạch cũ trong README repo ghi khác — mâu thuẫn này được ghi rõ trong DMP v1.1 Phụ lục H, lấy thuyết minh làm chuẩn.</em></p>
+</section>
+<section id="ba-lỗi-thật-làm-bài-tập-đã-sửa-ở-v2-đọc-kỹ-trước-khi-làm-bài-tập-9" class="level2">
+<h2 class="anchored" data-anchor-id="ba-lỗi-thật-làm-bài-tập-đã-sửa-ở-v2-đọc-kỹ-trước-khi-làm-bài-tập-9">7. Ba lỗi thật làm bài tập (đã sửa ở v2 — đọc kỹ trước khi làm bài tập §9)</h2>
+<p>Ba lỗi dưới đây đều có thật trong tài liệu của dự án. Ở bản v1 (21/11) chúng được nêu nhưng chưa sửa triệt để; bản v2 sửa như sau:</p>
+<p><strong>Lỗi 1 — Trích văn bản pháp luật đã hết hiệu lực.</strong> README §4 và Data Dictionary v2.0 trích Nghị định 13/2023/NĐ-CP làm căn cứ khử định danh. Nghị định này đã hết hiệu lực từ 01/01/2026. Căn cứ đúng: Luật 91/2025/QH15 + Nghị định 356/2025/NĐ-CP. Bài học: trích dẫn pháp luật phải kiểm chứng hiệu lực tại thời điểm viết, và rà soát lại mỗi 6 tháng — đây là lý do sách tách nội dung cập nhật (pháp lý) ra khỏi thân chương.</p>
+<p><strong>Lỗi 2 — Thẻ CCCD làm vật đối chuẩn trong SOP chụp ảnh.</strong> README mô tả chụp ảnh sẩn phù “có vật đối chuẩn kích thước (thước kẻ/thẻ CCCD)”. Thẻ CCCD chứa số định danh + ảnh chân dung — đưa vào ảnh nghiên cứu là rò rỉ PII không thu hồi được sau khi dataset đã chia sẻ có DOI. Quy định đúng: chỉ thước kẻ/thẻ màu chuẩn, kiểm tra PII trước khi nhập kho (§4.2). Bài học: rủi ro PII thường nằm trong chi tiết thao tác (SOP), không nằm trong kiến trúc bảo mật.</p>
+<p><strong>Lỗi 3 — Gọi sai tên kỹ thuật (hai lỗi gộp).</strong> (a) Bản v1 gọi kiến trúc của dự án là “Zero-PII” — sai. Dự án dùng <code>patient_uuid</code> + bảng ánh xạ mã hóa AES-256: đó là <strong>giả danh hóa (pseudonymisation)</strong> — dữ liệu vẫn có thể liên kết lại danh tính qua bảng ánh xạ do bệnh viện giữ. “Zero-PII” chỉ đúng khi không còn bất kỳ trường nào có thể liên kết lại danh tính, kể cả qua bảng ánh xạ. Gọi sai tên làm người đọc đánh giá sai mức rủi ro tái định danh. (b) Bản v1 xếp UAS7 vào miền <strong>LB</strong> (Laboratory) của SDTM — sai. UAS7 là thang đo do bệnh nhân báo cáo (patient-reported outcome) nên thuộc miền <strong>QS</strong> (Questionnaires). Xếp sai miền làm dataset thử nghiệm không tương thích khi nộp cho cơ quan quản lý. Bài học: tên gọi kỹ thuật không phải chuyện hình thức — nó quyết định cách đánh giá rủi ro và cách nộp dữ liệu.</p>
+</section>
+<section id="hai-trường-hợp-đối-chiếu-từ-mẫu-dmp" class="level2">
+<h2 class="anchored" data-anchor-id="hai-trường-hợp-đối-chiếu-từ-mẫu-dmp">8. Hai trường hợp đối chiếu từ mẫu DMP</h2>
+<blockquote class="blockquote">
+<p>Hai trường hợp dưới đây không phải là case study thứ hai và thứ ba — chúng là <strong>mẫu DMP công khai</strong> để học viên đối chiếu với bản thảo DMP v1.1 của DrMayDay. Chỉ lấy nội dung DMP; không chép thông tin hành chính của hai dự án mẫu (tên người, số grant, ngày tháng). Cả hai mẫu đều viết theo <strong>mẫu NIH cũ</strong> (6 yếu tố, khuyến nghị không quá 2 trang, trước 25/05/2026); mẫu NIH hiện hành đã rút gọn theo NOT-OD-26-046 (mẫu thí điểm 2026, 7 yếu tố) — lấy hai mẫu này làm mẫu <em>nội dung</em>, không phải mẫu <em>biểu mẫu</em>. DMP v1.1 của DrMayDay dùng mẫu 2026. Bảng đối chiếu §8.3 dùng khung 6 yếu tố cũ để so sánh nội dung; không dùng bảng này để suy ra số thứ tự yếu tố của mẫu 2026.</p>
+</blockquote>
+<section id="trường-hợp-a-mẫu-chính-thức-của-nih-dữ-liệu-lâm-sàng-người-genomics" class="level3">
+<h3 class="anchored" data-anchor-id="trường-hợp-a-mẫu-chính-thức-của-nih-dữ-liệu-lâm-sàng-người-genomics">8.1. Trường hợp A — mẫu chính thức của NIH: dữ liệu lâm sàng người + genomics</h3>
+<ul>
+<li><strong>Quy mô:</strong> 1.000 người tham gia — cùng cỡ với cohort mục tiêu 1.000 hồ sơ của DrMayDay, nên so sánh được từng yếu tố.</li>
+<li><strong>Loại dữ liệu:</strong> dữ liệu lâm sàng từ bệnh án điện tử (nhân khẩu, bảo hiểm, tiền sử, thuốc, xét nghiệm, khám lâm sàng) thu thập hằng ngày tới 2 tuần rồi hằng tháng tới 12 tháng; xét nghiệm cytokine/miễn dịch từ mẫu sinh học; dữ liệu genomics cá thể (WES, WGS nông, methylation EPIC), tổng 10 TB.</li>
+<li><strong>Công cụ (Yếu tố 2):</strong> thu thập bằng REDCap (phân quyền theo vai trò, tài khoản riêng cho từng người dùng); phân tích bằng R mã nguồn mở; genomics dùng workflow container hóa tương đương GATK, công khai qua GitHub.</li>
+<li><strong>Chuẩn (Yếu tố 3):</strong> chuẩn hóa theo CDISC khi có thể; xét nghiệm chuẩn hóa bằng LOINC; dữ liệu chia sẻ đã khử định danh, dữ liệu gốc giữ tại cơ sở nghiên cứu; dùng Common Data Elements của NIH.</li>
+<li><strong>Kho + thời gian (Yếu tố 4):</strong> dữ liệu lâm sàng/xét nghiệm → DASH (DOI do DASH cấp); genomics → dbGaP/SRA (mã truy cập nghiên cứu). Lô đầu nộp sau khi tuyển 500 người; phần còn lại trong 2,5 năm sau lần khám cuối của người tham gia cuối, 4 tháng trước ngày xuất bản, hoặc 6 tháng trước khi hết thời gian thực hiện — mốc nào đến trước thì theo mốc đó. Genomics nộp trong 3 tháng sau khi tạo dữ liệu, công bố trong 6 tháng sau khi nộp kho hoặc khi bài được chấp nhận.</li>
+<li><strong>Truy cập (Yếu tố 5):</strong> truy cập có kiểm soát, giới hạn “General Research Use” theo đồng thuận và chứng nhận của cơ sở; khử định danh bằng cách loại bỏ toàn bộ 18 định danh HIPAA trước khi chia sẻ; có Certificate of Confidentiality của NIH; đồng thuận ghi rõ cho phép dùng thứ cấp với chia sẻ rộng có kiểm soát.</li>
+<li><strong>Giám sát (Yếu tố 6):</strong> quản lý dữ liệu của nhóm dự án giám sát thu thập–phân tích–lưu trữ–chia sẻ; họp hằng tháng kiểm tra tính kịp thời và chất lượng nhập liệu.</li>
+</ul>
+<p><strong>Điểm DrMayDay học được:</strong> mẫu A viết rõ <em>mốc thời gian nộp từng lô</em> và <em>ai giám sát việc tuân thủ DMP</em> — hai thứ DMP v1.1 của DrMayDay chưa có (chưa có người giám sát DMP, chưa có lịch nộp kho theo lô).</p>
+</section>
+<section id="trường-hợp-b-dmp-thật-trên-dmptool-nghiên-cứu-persist" class="level3">
+<h3 class="anchored" data-anchor-id="trường-hợp-b-dmp-thật-trên-dmptool-nghiên-cứu-persist">8.2. Trường hợp B — DMP thật trên DMPTool: nghiên cứu PERSIST</h3>
+<ul>
+<li><strong>Loại dữ liệu:</strong> cohort tiền cứu; dữ liệu nhân khẩu/bệnh nhân, khảo sát (tiền sử, triệu chứng, tác dụng phụ sau tiêm, hành vi phòng ngừa), xét nghiệm (ELISA, Mesoscale Discovery, TCR repertoire, trình tự virus đột phá). Cỡ tuyển tối đa 600 người.</li>
+<li><strong>Công cụ:</strong> khảo sát lưu REDCap; nhân khẩu lưu CRIMSON/CSV; phân tích bằng R, interARTIC, Nextclade/Pangolin; code + dữ liệu mô phỏng chia sẻ mở trên GitHub qua Zenodo.</li>
+<li><strong>Chuẩn:</strong> dữ liệu lâm sàng theo OMOP CDM; dữ liệu xét nghiệm theo mẫu ImmPort; trình tự theo chuẩn GISAID; TCR theo định nghĩa IMGT.</li>
+<li><strong>Kho + khử định danh:</strong> dữ liệu khử định danh nộp kho ImmPort (mã nghiên cứu SDY1234); trình tự chất lượng cao (&gt;90% bao phủ) nộp GISAID, trình tự bao phủ thấp nộp Zenodo. Khử định danh bằng che dữ liệu (masking), nhiễu (perturbation) hoặc tổng quát hóa (generalization) theo từng biến.</li>
+<li><strong>Phân biệt rõ hai tầng dữ liệu:</strong> dữ liệu gốc chứa PII/PHI giữ trong hệ thống an toàn của cơ sở, không chia sẻ ra ngoài; chỉ dữ liệu khử định danh mới được chia sẻ. Metadata chia sẻ theo mẫu ImmPort và DataCite (Zenodo); giao thức và đồng thuận đăng trên ClinicalTrials.gov.</li>
+</ul>
+<p><strong>Điểm DrMayDay học được:</strong> mẫu B <em>ghi tên kho + mã truy cập cụ thể</em> (ImmPort SDY1234) và <em>phân biệt rạch ròi</em> dữ liệu gốc (không chia sẻ) với dữ liệu khử định danh (chia sẻ) — đúng hai chỗ DMP v1.1 của DrMayDay còn [CHƯA CHỐT] (giấy phép dataset P3, kho lưu trữ chưa chốt tên).</p>
+</section>
+<section id="bảng-đối-chiếu-nhanh-3-dmp-cùng-khung-nih-cũ" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-đối-chiếu-nhanh-3-dmp-cùng-khung-nih-cũ">8.3. Bảng đối chiếu nhanh (3 DMP, cùng khung NIH cũ)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Yếu tố NIH (mẫu cũ)</th>
+<th>DMP DrMayDay v1.1 (bản thảo)</th>
+<th>Mẫu A (NIH)</th>
+<th>Mẫu B (PERSIST)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Loại dữ liệu</td>
+<td>183 biến lâm sàng, 10.240 ảnh, PROMs, biomarker</td>
+<td>1.000 người; lâm sàng EHR + genomics 10 TB</td>
+<td>Cohort; nhân khẩu, khảo sát, xét nghiệm, trình tự</td>
+</tr>
+<tr class="even">
+<td>2. Công cụ</td>
+<td>eCRF [CHƯA CHỐT]; rule engine 52/52 tests</td>
+<td>REDCap + R; workflow GATK công khai</td>
+<td>REDCap + R/interARTIC; code mở qua Zenodo</td>
+</tr>
+<tr class="odd">
+<td>3. Chuẩn</td>
+<td>SDTM/FHIR/OMOP (khung GĐ2)</td>
+<td>CDISC, LOINC</td>
+<td>OMOP CDM, ImmPort, GISAID, IMGT</td>
+</tr>
+<tr class="even">
+<td>4. Kho + thời gian</td>
+<td>Zenodo cho dataset P3 [CHƯA CHỐT kho chính]</td>
+<td>DASH + dbGaP/SRA; mốc nộp theo lô</td>
+<td>ImmPort SDY1234; GISAID/Zenodo</td>
+</tr>
+<tr class="odd">
+<td>5. Truy cập</td>
+<td>Truy cập có kiểm soát tại BV; không CC0</td>
+<td>Truy cập có kiểm soát, General Research Use</td>
+<td>Khử định danh (masking/perturbation); gốc không chia sẻ</td>
+</tr>
+<tr class="even">
+<td>6. Giám sát</td>
+<td>Chưa có người giám sát DMP</td>
+<td>Quản lý dữ liệu + họp hằng tháng</td>
+<td>— (không trích trong hộp này; xem nguồn)</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="bài-tập-và-thảo-luận" class="level2">
+<h2 class="anchored" data-anchor-id="bài-tập-và-thảo-luận">9. Bài tập và thảo luận</h2>
+<p><strong>Mục tiêu học tập:</strong> sau case study, học viên (1) viết được DMP yếu tố 6 (bảng loại dữ liệu + kho) cho một dự án thật; (2) phát hiện được lỗi pháp lý (Nghị định 13/2023) và lỗi PII (thẻ CCCD làm vật đối chuẩn) trong tài liệu thật; (3) ánh xạ được 5 biến DD v2.0 sang OMOP; (4) phân biệt được Safe Harbor và Expert Determination trên một pipeline thật; (5) đọc được pipeline 8 chặng và chỉ ra điểm rò rỉ khi chia tập sai; (6) đối chiếu một bản thảo DMP với hai mẫu công khai và kể tên 3 điểm còn thiếu.</p>
+<p><strong>Bài tập (6 bài, có đáp án):</strong></p>
+<ol type="1">
+<li><p><strong>Tìm lỗi pháp lý:</strong> README §4 và DD v2.0 trích văn bản nào đã hết hiệu lực? Viết lại câu đó theo khung hiện hành. <em>(Đáp án: Nghị định 13/2023/NĐ-CP, hết hiệu lực 01/01/2026; viết lại theo Luật 91/2025/QH15 + Nghị định 356/2025/NĐ-CP. Xem §7, lỗi 1.)</em></p></li>
+<li><p><strong>Tìm rủi ro PII:</strong> SOP chụp ảnh dùng thẻ CCCD làm vật đối chuẩn có vấn đề gì? Viết lại quy định. <em>(Đáp án: CCCD chứa số định danh + ảnh chân dung — rò rỉ PII không thu hồi được sau khi chia sẻ có DOI; quy định lại: chỉ thước kẻ/thẻ màu chuẩn, kiểm tra PII trước khi nhập kho. Xem §4.2 và §7, lỗi 2.)</em></p></li>
+<li><p><strong>Ánh xạ chuẩn:</strong> lấy 5 biến từ DD v2.0 (<code>ma_benh_nhan</code>, <code>ngay_sinh</code>, <code>gioi_tinh</code>, UAS7, IgE) và ánh xạ sang OMOP (bảng + concept). <em>(Đáp án: <code>ma_benh_nhan</code> → person.person_source_value (giả danh, không phải person_id thật); <code>ngay_sinh</code> → person.birth_datetime (đã dịch chuyển ngày theo lộ trình Expert Determination); <code>gioi_tinh</code> → person.gender_concept_id; UAS7 → bảng do domain của concept chuẩn quyết định: nếu concept thuộc domain Observation thì OBSERVATION, nếu thuộc domain Measurement thì MEASUREMENT (OMOP CDM v5.4 yêu cầu dữ liệu thuộc domain Measurement phải vào bảng MEASUREMENT); concept chuẩn cho điểm UAS7 chưa được xác định ở đây <code>[CẦN KIỂM CHỨNG]</code>, giá trị 0–42 — và khi chuyển sang SDTM thì UAS7 thuộc miền QS, không phải LB; IgE → measurement (LOINC). Đối chiếu phụ lục standards của sách.)</em></p></li>
+<li><p><strong>Viết DMP:</strong> điền bảng yếu tố 6 của mẫu NIH 2026 cho DrMayDay (loại dữ liệu + kho lưu trữ, tối đa 100 từ). <em>(Đáp án mẫu: bảng ở DMP v1.1 Yếu tố 6 — 93 từ: hồ sơ lâm sàng 183 biến + PROMs + biomarker + log rule-engine + dữ liệu thử nghiệm 200 ca ở máy chủ BV Da liễu TW (truy cập kiểm soát); ảnh 10.240 + nhãn kép ở Zenodo (sau khử định danh) + máy chủ BV.)</em></p></li>
+<li><p><strong>Tìm điểm rò rỉ (mới ở v2):</strong> cho pipeline 8 chặng ở §3, nếu đội dự án chia D-vision theo ảnh thay vì theo bệnh nhân thì điều gì xảy ra với số đo hiệu năng của mô hình P4? <em>(Đáp án: cùng một bệnh nhân có nhiều ảnh sẽ xuất hiện ở cả train và test — mô hình “nhớ” bệnh nhân thay vì học đặc trưng tổn thương, số đo hiệu năng bị thổi phồng; test set không còn đo khả năng tổng quát hóa. Cách đúng: chia theo bệnh nhân, test set khoá trước khi huấn luyện. Xem §5 và §5.7.)</em></p></li>
+<li><p><strong>Đọc cổng kiểm soát (mới ở v2):</strong> dùng bảng §6, kể tên 3 điều kiện chặn mở tuyển bệnh nhân GĐ2. <em>(Đáp án: bất kỳ 3 trong các điều kiện sau — số quyết định IRB, DPIA đã lập và gửi cơ quan chuyên trách, DMP v1.1 đã duyệt, CSDL/ERD đã chốt, SOP chụp ảnh + gán nhãn đã duyệt, ICF đủ 3 điều khoản, rule-engine kiểm thử bao phủ 100% đã khoá. Xem §4.1 checklist.)</em></p></li>
+<li><p><strong>Đối chiếu DMP (mới ở v2):</strong> dùng bảng §8.3, kể tên 3 điểm bản thảo DMP v1.1 của DrMayDay còn thiếu hoặc còn [CHƯA CHỐT] so với hai mẫu A và B. <em>(Đáp án: bất kỳ 3 trong các điểm sau — người giám sát việc tuân thủ DMP (mẫu A có quản lý dữ liệu + họp hằng tháng); lịch nộp kho theo lô/mốc thời gian cụ thể (mẫu A nộp lô đầu sau 500 người); tên kho + mã truy cập cụ thể cho dataset chính (mẫu B: ImmPort SDY1234); giấy phép dataset (mẫu B chia sẻ code mở qua Zenodo; DrMayDay còn [CHƯA CHỐT]); phân biệt rạch ròi dữ liệu gốc không chia sẻ với dữ liệu khử định danh được chia sẻ (mẫu B); phương pháp khử định danh cụ thể (mẫu A: loại 18 định danh HIPAA; mẫu B: masking/perturbation/generalization). Xem §8.)</em></p></li>
+</ol>
+<p><strong>Quy tắc quiz (theo sách):</strong> bài tập không hỏi dữ kiện dễ đổi (số ca, ngày, phiên bản chuẩn, tên công cụ) — chỉ hỏi khái niệm, suy luận và kỹ năng phát hiện lỗi.</p>
+<p><strong>Câu hỏi thảo luận:</strong> - Vì sao Data Dictionary đầy đủ (183 biến) vẫn chưa đủ để gọi là đã quản trị dữ liệu tốt? (Thiếu DMP, SOP, DPIA, quyết định lưu trữ/hủy.) - Dự án có kiến trúc giả danh hóa nhưng README vẫn trích luật hết hiệu lực — điều này nói gì về khác biệt giữa bảo mật kỹ thuật và tuân thủ pháp lý? - Khi nào nên giữ dữ liệu ở bệnh viện (truy cập có kiểm soát) thay vì đưa lên kho mở, dù FAIR khuyến khích chia sẻ?</p>
+</section>
+<section id="ghi-chú-cho-người-đưa-case-study-vào-sách-và-khóa-học" class="level2">
+<h2 class="anchored" data-anchor-id="ghi-chú-cho-người-đưa-case-study-vào-sách-và-khóa-học">10. Ghi chú cho người đưa case study vào sách và khóa học</h2>
+<ul>
+<li><strong>Đưa vào sách:</strong> đặt file này vào repo <code>biomedical-rdm</code> tại <code>docs/appendices/case-study-drmayday.md</code>, trên nhánh riêng + PR riêng (theo quy trình repo: một việc một nhánh + một PR, chỉ merge khi Ben bảo; không ghi tên công cụ AI trong commit/PR). Cập nhật <code>docs/appendices/appendices-CHANGELOG.md</code> và thêm liên kết chéo từ ch01 (DMP), ch02 (thu thập), ch03 (chuẩn), ch04 (QC), ch05 (riêng tư), ch06 (FAIR/AI-ready) tới phụ lục này; chương kết thúc/lưu trữ dùng số hiệu theo <code>editorial/chapter-map.yml</code> (đánh số chương đang được đổi, xem <code>docs/HANDOFF.md</code>).</li>
+<li><strong>Đưa vào khóa học:</strong> sau khi merge ở repo gốc, đồng bộ một chiều sang <code>biomedical-rdm-course</code> theo hướng dẫn 21/11 (<code>course/case-study-drmayday.md</code> + <code>course/capstone.md</code> + cập nhật syllabus + DECISIONS) — <strong>làm đúng hướng dẫn 21/11 vốn chưa thực hiện</strong>, nhưng với bản v2 này thay vì bản 21/11. Capstone của khóa học dùng DrMayDay làm tình huống chính; đề tài viêm xoang ở chương 6 §6.2 giữ lại làm tình huống thay thế. Không viết riêng một bản khác ở repo khóa học.</li>
+<li><strong>Cập nhật case study</strong> mỗi khi dự án sang giai đoạn mới (GĐ2: 12/2026); ghi “Ngày chốt” ở đầu file và rà soát 6 tháng/lần như các phụ lục. Mỗi lần cập nhật là một PR riêng.</li>
+<li><strong>Mọi số liệu</strong> trong file này lấy từ repo và kế hoạch tại thời điểm review (Ngày chốt: 25/11/2026); nếu dự án cập nhật (ví dụ đã chụp được ảnh, đã có số IRB, đã chốt CSDL), cập nhật file và ghi vào CHANGELOG.</li>
+<li><strong>Lưu ý về trang Pipeline:</strong> mặc định cohort trên trang Pipeline đang là 200 ca trong lúc kiểm thử (22/11) — theo thuyết minh phải là 1.000 ca / 10.240 ảnh. Sửa mặc định đó trước khi trích bất kỳ số suy ra nào (tổng ảnh, giờ gán nhãn) vào case study.</li>
+</ul>
+</section>
+<section id="nguồn-mức-trangmục-theo-quy-tắc-verified-của-sách" class="level2">
+<h2 class="anchored" data-anchor-id="nguồn-mức-trangmục-theo-quy-tắc-verified-của-sách">11. Nguồn (mức trang/mục — theo quy tắc verified của sách)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Số liệu / khẳng định</th>
+<th>Nguồn (mức trang/mục)</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Đề tài AI hỗ trợ khám chữa mày đay, BV Da liễu TW, 5 giai đoạn</td>
+<td>Thuyết minh §1, §11</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="even">
+<td>1.000 hồ sơ, 10.240 ảnh (mục tiêu); 200 ca đối đầu; cảnh báo &lt;30 giây, logic &lt;100 ms</td>
+<td>Thuyết minh §4, §6, §7, §9</td>
+<td>Đã kiểm chứng (mục tiêu, không phải kết quả)</td>
+</tr>
+<tr class="odd">
+<td>Bảng OMOP cho điểm thang đo bệnh nhân tự báo cáo (UAS7): bảng do domain của concept chuẩn quyết định</td>
+<td>OMOP CDM v5.4, mô tả bảng MEASUREMENT và OBSERVATION và cột OBSERVATION_CONCEPT_ID (https://ohdsi.github.io/CommonDataModel/cdm54.html, đọc 27/11/2026)</td>
+<td>Đã đọc mô tả bảng; concept chuẩn cho UAS7 chưa tra (cần tra Athena), <code>[CẦN KIỂM CHỨNG]</code></td>
+</tr>
+<tr class="even">
+<td>183 biến, 16 nhóm; phân luồng HIS 30 / app 44 / hệ thống 2 / bác sĩ 107</td>
+<td>Data Dictionary v2.0 (04/09/2026), tiêu đề mục III và mục I.3</td>
+<td>Đã kiểm chứng 183 biến, 16 nhóm (theo tiêu đề mục III) và các số 30/44/107 (đọc 26/11); các tiêu đề phụ trong mục III gồm 19 nhóm nên cách đếm “16” chưa được đối chiếu <code>[CẦN KIỂM CHỨNG]</code></td>
+</tr>
+<tr class="odd">
+<td><code>patient_uuid</code> UUIDv4 + bảng ánh xạ AES-256; <code>encounter_id</code> + timestamp ISO 8601 UTC</td>
+<td>README drmayday; DMP v1.1 §6.3</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="even">
+<td>Rule engine: 52 test đạt</td>
+<td>Repo drmayday, commit <code>8f3777f</code>, <code>tests/test_anaphylaxis_rules.py</code> + <code>tests/test_diagnostic_cascade.py</code>: 52 passed (chạy 26/11); toàn bộ <code>tests/</code>: 77 passed</td>
+<td>Đã kiểm chứng (đo được). Lưu ý: 52 là <strong>số test</strong>, không phải số luật; “52 rule” ở §5.4 và “bao phủ 100%” chưa được kiểm</td>
+</tr>
+<tr class="odd">
+<td>0 ảnh đã chụp tính tới 17/11/2026; IRB đã duyệt nhưng chưa có số quyết định</td>
+<td>Đánh giá khả thi 17/11/2026</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="even">
+<td>Fleiss κ mục tiêu 0,842</td>
+<td>Kế hoạch xuất bản / DMP v1.1 §6.1</td>
+<td>Mục tiêu, không phải kết quả</td>
+</tr>
+<tr class="odd">
+<td>DMP 7 yếu tố NIH 2026; Yếu tố 4: 209 từ; Yếu tố 6: 93 từ</td>
+<td>DMP v1.1 Phần I (đếm bằng script 22/11)</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="even">
+<td>UAS7 0–42; UCT 0–16, ≥12 kiểm soát tốt; AAS7; ACT 5–25</td>
+<td>Thuyết minh §3.2, Phụ lục A</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="odd">
+<td>Luật 91/2025/QH15: hiệu lực 01/01/2026 (Điều 38); DPIA: lập, lưu và gửi 01 bản chính cho cơ quan chuyên trách trong 60 ngày kể từ ngày đầu tiên xử lý (Điều 21 khoản 1); cập nhật 06 tháng (Điều 22); thông báo vi phạm 72 giờ (Điều 23)</td>
+<td>Bản PDF ký số của Cổng TTĐT Chính phủ, tr. 12, 13, 22, 23</td>
+<td>Đã kiểm chứng ở văn bản gốc (đọc 26/11, bản quét, đọc bằng hình ảnh)</td>
+</tr>
+<tr class="even">
+<td>NĐ 356/2025/NĐ-CP: hiệu lực 01/01/2026; NĐ 13/2023/NĐ-CP hết hiệu lực từ ngày đó (Điều 42 khoản 1–2); cơ quan chuyên trách là đơn vị thuộc Bộ Công an (Điều 39 khoản 1)</td>
+<td>Bản PDF ký số của Cổng TTĐT Chính phủ, tr. 35–36</td>
+<td>Đã kiểm chứng ở văn bản gốc (26/11). Tên “A05” không có trong văn bản: chưa kiểm chứng</td>
+</tr>
+<tr class="odd">
+<td>TT33/2025/TT-BYT: ban hành và hiệu lực 01/07/2025 (Điều 2); Phụ lục STT 15 (SOP thử nghiệm lâm sàng) 20 năm; STT 39 (bệnh án tử vong) 30 năm; STT 40 (tâm thần/tai nạn lao động/tai nạn giao thông) 20 năm; STT 44 (bệnh án nội trú, ngoại trú) 10 năm</td>
+<td>Bản PDF ký số của Cổng TTĐT Chính phủ (ngày ký 16/07/2025), Điều 1–2 và Phụ lục tr. 2–4</td>
+<td>Đã kiểm chứng ở văn bản gốc (26/11). Chưa rà các dòng khác của Phụ lục (ví dụ hồ sơ nghiên cứu khoa học)</td>
+</tr>
+<tr class="even">
+<td>EU 536/2014 Điều 58 (25 năm)</td>
+<td>Sổ <code>docs/legal-verification.md</code> [54], EUR-Lex (21/11)</td>
+<td>Đã kiểm chứng (sổ của sách)</td>
+</tr>
+<tr class="odd">
+<td>NIST SP 800-88 Rev.&nbsp;2: công bố 09/2025, thay Rev.&nbsp;1 (17/12/2014)</td>
+<td>Trang CSRC của NIST; ngày 26/09/2025 theo thông báo của NIST qua kết quả tìm kiếm</td>
+<td>Đã kiểm chứng mức tháng/năm; ngày chính xác chưa đọc trực tiếp trên văn bản</td>
+</tr>
+<tr class="even">
+<td>Zuberbier và cs. 2026, <em>Allergy</em>, DOI 10.1111/all.70210 (có tồn tại); nội dung về dupilumab/remibrutinib; “bỏ montelukast”</td>
+<td>Chỉ bản tóm tắt thứ cấp (HCPLive, 06/02/2026); toàn văn bị chặn truy cập tự động (403)</td>
+<td><strong>Chưa kiểm chứng nội dung</strong>. Chỉ xác nhận bản cập nhật tồn tại; nguồn thứ cấp không nhắc montelukast. Cần đọc toàn văn trước khi dùng</td>
+</tr>
+<tr class="odd">
+<td>EAACI/GA²LEN/EuroGuiDerm/APAAACI 2022, <em>Allergy</em> 2022;77(3):734-766, DOI 10.1111/all.15090</td>
+<td>Danh mục tham khảo của bản tóm tắt thứ cấp; trang nhà xuất bản bị chặn (403)</td>
+<td>Chưa đối chiếu trực tiếp với nhà xuất bản</td>
+</tr>
+<tr class="even">
+<td>TCVN 14423 (“an ninh mạng y tế số”, 2026)</td>
+<td>Tìm kiếm 26/11: chỉ thấy tiêu chuẩn chung về an ninh mạng hệ thống thông tin (bản 2025; bản 2026 chỉ qua một trang thương mại)</td>
+<td><strong>Chưa kiểm chứng</strong>; mô tả “y tế số” chưa có nguồn</td>
+</tr>
+<tr class="odd">
+<td>UAS7 thuộc miền QS của SDTM (không phải LB)</td>
+<td>PROJECT-STATE §6.12 (repo biomedical-rdm)</td>
+<td>Đã kiểm chứng (sửa ở v2)</td>
+</tr>
+<tr class="even">
+<td>Lịch các giai đoạn theo thuyết minh</td>
+<td>Thuyết minh §11</td>
+<td>Đã kiểm chứng (mâu thuẫn với README cũ — ghi rõ ở §6)</td>
+</tr>
+<tr class="odd">
+<td>Thứ tự nộp P8 → P1 → P2A/P2B → P3 → P7 → P2 → P5 → P4 → P6</td>
+<td>Đánh giá khả thi 17/11/2026</td>
+<td>Đề xuất, không phải cam kết</td>
+</tr>
+<tr class="even">
+<td>Repo có 18 vấn đề mở và 2 PR mở (tính tới 22/11/2026)</td>
+<td>Review repo 22/11/2026</td>
+<td>Đã kiểm chứng (tại thời điểm đó)</td>
+</tr>
+<tr class="odd">
+<td>Mẫu DMP NIH: dữ liệu lâm sàng người + genomics (1.000 người, REDCap, DASH/dbGaP, khử 18 định danh HIPAA, quản lý dữ liệu + họp hằng tháng)</td>
+<td>Mẫu chính thức NIH (grants.nih.gov, đọc toàn văn 26/11)</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="even">
+<td>DMP PERSIST trên DMPTool (cohort, REDCap, ImmPort SDY1234, GISAID/Zenodo, khử định danh masking/perturbation)</td>
+<td>DMPTool, DOI 10.48321/D13K8S (đọc toàn văn 26/11)</td>
+<td>Đã kiểm chứng</td>
+</tr>
+</tbody>
+</table>
+<p><em>Mục nào trong bảng trên chưa có nguồn mức trang/mục thì không được ghi là “đã kiểm chứng” — giữ ở dạng nháp hoặc bỏ ra. Danh mục tham khảo của phụ lục chỉ dùng các mục đã có trong <code>references.bib</code> của sách hoặc thêm mới qua quy trình Gate 1 (PR #29).</em></p>
+</section>
+<section id="lịch-sử-phiên-bản" class="level2">
+<h2 class="anchored" data-anchor-id="lịch-sử-phiên-bản">Lịch sử phiên bản</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phiên bản</th>
+<th>Ngày</th>
+<th>Thay đổi</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>v1</td>
+<td>21/11/2026</td>
+<td>Bản đầu tiên: khung 7 giai đoạn, điểm mạnh/yếu, 4 bài tập, 3 câu hỏi thảo luận.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>v2.1</td>
+<td>27/11/2026</td>
+<td>Thống nhất §2 và §9 về bảng OMOP cho UAS7: bảng do domain của concept chuẩn quyết định (trước đó §2 ghi measurement, §9 ghi observation); ghi <code>[CẦN KIỂM CHỨNG]</code> vì chưa tra concept.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>v2</td>
+<td>25/11/2026</td>
+<td>Sửa 3 lỗi (giả danh hóa thay “Zero-PII”; UAS7 → miền QS SDTM; căn cứ pháp lý Luật 91/2025 + NĐ 356/2025); cập nhật trạng thái dự án 25/11; bổ sung DMP v1.1 Phần III (4 luồng, SOP, PROMs, dataset theo mô hình, QC) + sơ đồ pipeline 8 chặng (Mermaid) + lộ trình cổng kiểm soát + 2 bài tập mới (rò rỉ, cổng GĐ2); tách nội dung cố định/cập nhật; bảng nguồn mức trang/mục; quyết định vị trí: phụ lục riêng, case study thật (Ben chốt 25/11); đồng ý công khai: đã có (Ben xác nhận 25/11); bỏ thông tin hành chính không cần thiết (tên người, số issue, ngày hành chính); thêm 2 trường hợp đối chiếu (mẫu NIH + DMPTool PERSIST) + bài tập 7.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../docs/chapters/ch09_integration_and_synthesis.html" class="pagination-link" aria-label="Tích hợp kiến trúc quản lý dữ liệu y sinh đầu-cuối, lập kế hoạch DMSP và đồ án tổng hợp">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Tích hợp kiến trúc quản lý dữ liệu y sinh đầu-cuối, lập kế hoạch DMSP và đồ án tổng hợp</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../docs/appendices/fhir-omop-lab-notes.html" class="pagination-link" aria-label="Ghi chú lab FHIR–OMOP cho chương 3">
+        <span class="nav-page-text"><span class="chapter-title">Ghi chú lab FHIR–OMOP cho chương 3</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

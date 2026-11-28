@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP) – Quản lý dữ liệu nghiên cứu y sinh</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../docs/chapters/ch02_collection_and_redcap.html" rel="next">
+<link href="../../PREVIEW-STATUS.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/chapters/ch01_overview_and_dmp.html"><span class="chapter-title">Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Quản lý dữ liệu nghiên cứu y sinh</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quản lý dữ liệu nghiên cứu y sinh</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../PREVIEW-STATUS.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PREVIEW-STATUS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch01_overview_and_dmp.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch02_collection_and_redcap.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch03_standards_cdisc_fhir_omop.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chuẩn hóa dữ liệu y tế quốc tế: CDISC, HL7 FHIR và OMOP CDM (OHDSI)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch04_quality_and_imputation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chất lượng dữ liệu và xử lý dữ liệu khuyết</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch05_privacy_and_deidentification.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Bảo mật dữ liệu y tế và khử định danh (De-identification)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch06_fair_and_ai_ready.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nguyên tắc FAIR, kho lưu trữ và dữ liệu sẵn sàng cho AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch07_reproducibility_and_software.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tái lập tính toán và phần mềm nghiên cứu</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch08_vietnam_governance_and_law.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quản trị, đạo đức và khung pháp lý dữ liệu y tế tại Việt Nam</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch09_integration_and_synthesis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tích hợp kiến trúc quản lý dữ liệu y sinh đầu-cuối, lập kế hoạch DMSP và đồ án tổng hợp</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/case-study-drmayday.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục: Case Study — Quản trị dữ liệu cho dự án DrMayDay (mày đay, Bệnh viện Da liễu Trung ương)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/fhir-omop-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú lab FHIR–OMOP cho chương 3</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/funder-templates.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Yêu cầu và mẫu nhà tài trợ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/legal.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Pháp lý và định hướng chính sách</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/privacy-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú Lab 5: khử định danh minh họa</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/quality-ai-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú Lab 4 và Lab 6: chất lượng, FAIR và AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/redcap-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú lab REDCap</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/retention.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Thời hạn lưu trữ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/standards.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Chuẩn, công cụ và kho</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chương-1.-tổng-quan-rdm-vòng-đời-dữ-liệu-và-kế-hoạch-quản-lý-dữ-liệu-dmp" id="toc-chương-1.-tổng-quan-rdm-vòng-đời-dữ-liệu-và-kế-hoạch-quản-lý-dữ-liệu-dmp" class="nav-link active" data-scroll-target="#chương-1.-tổng-quan-rdm-vòng-đời-dữ-liệu-và-kế-hoạch-quản-lý-dữ-liệu-dmp">Chương 1. Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP)</a>
+  <ul class="collapse">
+  <li><a href="#lời-mở-đầu" id="toc-lời-mở-đầu" class="nav-link" data-scroll-target="#lời-mở-đầu">Lời mở đầu</a>
+  <ul class="collapse">
+  <li><a href="#mục-tiêu-năng-lực-phân-hóa-liên-ngành" id="toc-mục-tiêu-năng-lực-phân-hóa-liên-ngành" class="nav-link" data-scroll-target="#mục-tiêu-năng-lực-phân-hóa-liên-ngành">Mục tiêu năng lực phân hóa liên ngành</a></li>
+  <li><a href="#bản-đồ-khái-niệm-tổng-quan" id="toc-bản-đồ-khái-niệm-tổng-quan" class="nav-link" data-scroll-target="#bản-đồ-khái-niệm-tổng-quan">Bản đồ khái niệm tổng quan</a></li>
+  </ul></li>
+  <li><a href="#cơ-sở-lý-thuyết-và-khung-quản-trị-rdm-cơ-sở" id="toc-cơ-sở-lý-thuyết-và-khung-quản-trị-rdm-cơ-sở" class="nav-link" data-scroll-target="#cơ-sở-lý-thuyết-và-khung-quản-trị-rdm-cơ-sở">1.1. Cơ sở lý thuyết và khung quản trị RDM <code>[Cơ sở]</code></a>
+  <ul class="collapse">
+  <li><a href="#khủng-hoảng-khả-năng-tái-lập-và-sự-ra-đời-của-rdm-y-sinh" id="toc-khủng-hoảng-khả-năng-tái-lập-và-sự-ra-đời-của-rdm-y-sinh" class="nav-link" data-scroll-target="#khủng-hoảng-khả-năng-tái-lập-và-sự-ra-đời-của-rdm-y-sinh">1.1.1. Khủng hoảng khả năng tái lập và sự ra đời của RDM y sinh</a></li>
+  <li><a href="#vòng-đời-dữ-liệu-y-sinh-7-giai-đoạn-và-nguyên-lý-khuếch-đại-lỗi-thượng-nguồn" id="toc-vòng-đời-dữ-liệu-y-sinh-7-giai-đoạn-và-nguyên-lý-khuếch-đại-lỗi-thượng-nguồn" class="nav-link" data-scroll-target="#vòng-đời-dữ-liệu-y-sinh-7-giai-đoạn-và-nguyên-lý-khuếch-đại-lỗi-thượng-nguồn">1.1.2. Vòng đời dữ liệu y sinh 7 giai đoạn và nguyên lý khuếch đại lỗi thượng nguồn</a></li>
+  <li><a href="#nguyên-lý-khuếch-đại-lỗi-thượng-nguồn-upstream-error-amplification-principle" id="toc-nguyên-lý-khuếch-đại-lỗi-thượng-nguồn-upstream-error-amplification-principle" class="nav-link" data-scroll-target="#nguyên-lý-khuếch-đại-lỗi-thượng-nguồn-upstream-error-amplification-principle">Nguyên lý khuếch đại lỗi thượng nguồn (Upstream Error Amplification Principle)</a></li>
+  <li><a href="#khung-quản-trị-dữ-liệu-y-tế-data-governance-frameworks" id="toc-khung-quản-trị-dữ-liệu-y-tế-data-governance-frameworks" class="nav-link" data-scroll-target="#khung-quản-trị-dữ-liệu-y-tế-data-governance-frameworks">1.1.3. Khung quản trị dữ liệu y tế (<em>Data Governance Frameworks</em>)</a></li>
+  <li><a href="#chuyên-nghiệp-hóa-nhân-lực-mô-hình-3-hồ-sơ-data-steward" id="toc-chuyên-nghiệp-hóa-nhân-lực-mô-hình-3-hồ-sơ-data-steward" class="nav-link" data-scroll-target="#chuyên-nghiệp-hóa-nhân-lực-mô-hình-3-hồ-sơ-data-steward">1.1.4. Chuyên nghiệp hóa nhân lực: Mô hình 3 hồ sơ Data Steward</a></li>
+  <li><a href="#nền-tảng-kế-hoạch-quản-lý-dữ-liệu-dmp-và-kiến-trúc-madmp" id="toc-nền-tảng-kế-hoạch-quản-lý-dữ-liệu-dmp-và-kiến-trúc-madmp" class="nav-link" data-scroll-target="#nền-tảng-kế-hoạch-quản-lý-dữ-liệu-dmp-và-kiến-trúc-madmp">1.1.5. Nền tảng Kế hoạch Quản lý Dữ liệu (DMP) và kiến trúc maDMP</a></li>
+  <li><a href="#cầu-nối-lâm-sàng-kỹ-thuật-đồng-bộ-hóa-bộ-ba-protocol-dmp-ecrf" id="toc-cầu-nối-lâm-sàng-kỹ-thuật-đồng-bộ-hóa-bộ-ba-protocol-dmp-ecrf" class="nav-link" data-scroll-target="#cầu-nối-lâm-sàng-kỹ-thuật-đồng-bộ-hóa-bộ-ba-protocol-dmp-ecrf">Cầu nối Lâm sàng – Kỹ thuật: Đồng bộ hóa bộ ba Protocol – DMP – eCRF</a></li>
+  <li><a href="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-1" id="toc-bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-1" class="nav-link" data-scroll-target="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-1">1.1.6. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 1</a></li>
+  <li><a href="#chuyên-nghiệp-hóa-nhân-lực-mô-hình-3-hồ-sơ-data-steward-hoàn-chỉnh" id="toc-chuyên-nghiệp-hóa-nhân-lực-mô-hình-3-hồ-sơ-data-steward-hoàn-chỉnh" class="nav-link" data-scroll-target="#chuyên-nghiệp-hóa-nhân-lực-mô-hình-3-hồ-sơ-data-steward-hoàn-chỉnh">1.1.4. Chuyên nghiệp hóa nhân lực: Mô hình 3 hồ sơ Data Steward (Hoàn chỉnh)</a></li>
+  <li><a href="#nền-tảng-kế-hoạch-quản-lý-dữ-liệu-dmp-và-kiến-trúc-madmp-1" id="toc-nền-tảng-kế-hoạch-quản-lý-dữ-liệu-dmp-và-kiến-trúc-madmp-1" class="nav-link" data-scroll-target="#nền-tảng-kế-hoạch-quản-lý-dữ-liệu-dmp-và-kiến-trúc-madmp-1">1.1.5. Nền tảng Kế hoạch Quản lý Dữ liệu (DMP) và kiến trúc maDMP</a></li>
+  <li><a href="#cầu-nối-lâm-sàng-kỹ-thuật-sự-đồng-bộ-giữa-protocol-dmp-và-ecrf" id="toc-cầu-nối-lâm-sàng-kỹ-thuật-sự-đồng-bộ-giữa-protocol-dmp-và-ecrf" class="nav-link" data-scroll-target="#cầu-nối-lâm-sàng-kỹ-thuật-sự-đồng-bộ-giữa-protocol-dmp-và-ecrf">Cầu nối Lâm sàng – Kỹ thuật: Sự đồng bộ giữa Protocol, DMP và eCRF</a></li>
+  <li><a href="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-1-1" id="toc-bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-1-1" class="nav-link" data-scroll-target="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-1-1">1.1.6. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 1</a></li>
+  </ul></li>
+  <li><a href="#tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" id="toc-tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" class="nav-link" data-scroll-target="#tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study">1.2. Tình huống nghiên cứu và phân tích thất bại <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#tình-huống-minh-họa-sự-cố-rút-bài-liên-quan-đến-cơ-sở-dữ-liệu-surgisphere-2020" id="toc-tình-huống-minh-họa-sự-cố-rút-bài-liên-quan-đến-cơ-sở-dữ-liệu-surgisphere-2020" class="nav-link" data-scroll-target="#tình-huống-minh-họa-sự-cố-rút-bài-liên-quan-đến-cơ-sở-dữ-liệu-surgisphere-2020">1.2.1. Tình huống minh họa: Sự cố rút bài liên quan đến cơ sở dữ liệu Surgisphere (2020)</a></li>
+  <li><a href="#phân-tích-thất-bại-failure-analysis-bốn-đứt-gãy-rdm-trong-sự-cố-surgisphere" id="toc-phân-tích-thất-bại-failure-analysis-bốn-đứt-gãy-rdm-trong-sự-cố-surgisphere" class="nav-link" data-scroll-target="#phân-tích-thất-bại-failure-analysis-bốn-đứt-gãy-rdm-trong-sự-cố-surgisphere">Phân tích thất bại (Failure Analysis): Bốn đứt gãy RDM trong sự cố Surgisphere</a></li>
+  <li><a href="#liên-kết-thực-tiễn-vận-hành-vòng-đời-dữ-liệu-lâm-sàng-trong-nghiên-cứu-da-liễu" id="toc-liên-kết-thực-tiễn-vận-hành-vòng-đời-dữ-liệu-lâm-sàng-trong-nghiên-cứu-da-liễu" class="nav-link" data-scroll-target="#liên-kết-thực-tiễn-vận-hành-vòng-đời-dữ-liệu-lâm-sàng-trong-nghiên-cứu-da-liễu">1.2.2. Liên kết thực tiễn: Vận hành vòng đời dữ liệu lâm sàng trong nghiên cứu da liễu</a></li>
+  </ul></li>
+  <li><a href="#thực-hành-phòng-máy-lab-1-soạn-thảo-dmsp-chuẩn-quốc-tế-trên-dmptool-nâng-cao-case-study" id="toc-thực-hành-phòng-máy-lab-1-soạn-thảo-dmsp-chuẩn-quốc-tế-trên-dmptool-nâng-cao-case-study" class="nav-link" data-scroll-target="#thực-hành-phòng-máy-lab-1-soạn-thảo-dmsp-chuẩn-quốc-tế-trên-dmptool-nâng-cao-case-study">1.3. Thực hành phòng máy (Lab 1): Soạn thảo DMSP chuẩn quốc tế trên DMPTool <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#khung-tham-chiếu-chính-sách-nhà-tài-trợ-quốc-tế" id="toc-khung-tham-chiếu-chính-sách-nhà-tài-trợ-quốc-tế" class="nav-link" data-scroll-target="#khung-tham-chiếu-chính-sách-nhà-tài-trợ-quốc-tế">1.3.1. Khung tham chiếu chính sách nhà tài trợ quốc tế</a></li>
+  <li><a href="#theo-dõi-biến-động-mẫu-biểu-nhà-tài-trợ-tại-sổ-cập-nhật" id="toc-theo-dõi-biến-động-mẫu-biểu-nhà-tài-trợ-tại-sổ-cập-nhật" class="nav-link" data-scroll-target="#theo-dõi-biến-động-mẫu-biểu-nhà-tài-trợ-tại-sổ-cập-nhật">Theo dõi biến động mẫu biểu nhà tài trợ tại Sổ cập nhật</a></li>
+  <li><a href="#bối-cảnh-đề-tài-mô-phỏng-và-quy-trình-triển-khai-từng-bước-trên-dmptool" id="toc-bối-cảnh-đề-tài-mô-phỏng-và-quy-trình-triển-khai-từng-bước-trên-dmptool" class="nav-link" data-scroll-target="#bối-cảnh-đề-tài-mô-phỏng-và-quy-trình-triển-khai-từng-bước-trên-dmptool">1.3.2. Bối cảnh đề tài mô phỏng và quy trình triển khai từng bước trên DMPTool</a></li>
+  <li><a href="#mẫu-cấu-trúc-dữ-liệu-madmp-dạng-json-tối-giản" id="toc-mẫu-cấu-trúc-dữ-liệu-madmp-dạng-json-tối-giản" class="nav-link" data-scroll-target="#mẫu-cấu-trúc-dữ-liệu-madmp-dạng-json-tối-giản">1.3.3. Mẫu cấu trúc dữ liệu maDMP dạng JSON tối giản</a></li>
+  <li><a href="#bảng-tiêu-chí-tự-đối-chiếu-kết-quả-thực-hành-lab-1-thang-điểm-20" id="toc-bảng-tiêu-chí-tự-đối-chiếu-kết-quả-thực-hành-lab-1-thang-điểm-20" class="nav-link" data-scroll-target="#bảng-tiêu-chí-tự-đối-chiếu-kết-quả-thực-hành-lab-1-thang-điểm-20">1.3.4. Bảng tiêu chí tự đối chiếu kết quả thực hành Lab 1 (Thang điểm 20)</a></li>
+  </ul></li>
+  <li><a href="#cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" id="toc-cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" class="nav-link" data-scroll-target="#cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study">1.4. Cạm bẫy, thực hành tốt và hướng mở <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" id="toc-đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" class="nav-link" data-scroll-target="#đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị">1.4.1. Đối chiếu 6 cặp cạm bẫy thường gặp và thực hành tốt khuyến nghị</a></li>
+  <li><a href="#giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" id="toc-giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" class="nav-link" data-scroll-target="#giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở">1.4.2. Giới hạn hiện tại và hướng nghiên cứu mở</a></li>
+  <li><a href="#nhật-ký-cập-nhật-chương-changelog" id="toc-nhật-ký-cập-nhật-chương-changelog" class="nav-link" data-scroll-target="#nhật-ký-cập-nhật-chương-changelog">1.4.3. Nhật ký cập nhật chương (<code>Changelog</code>)</a></li>
+  </ul></li>
+  <li><a href="#tổng-kết-thảo-luận-và-thuật-ngữ-mới" id="toc-tổng-kết-thảo-luận-và-thuật-ngữ-mới" class="nav-link" data-scroll-target="#tổng-kết-thảo-luận-và-thuật-ngữ-mới">1.5. Tổng kết, thảo luận và thuật ngữ mới</a>
+  <ul class="collapse">
+  <li><a href="#tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-1" id="toc-tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-1" class="nav-link" data-scroll-target="#tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-1">1.5.1. Tóm tắt các luận điểm cốt lõi của Chương 1</a></li>
+  <li><a href="#câu-hỏi-thảo-luận-tình-huống-liên-ngành" id="toc-câu-hỏi-thảo-luận-tình-huống-liên-ngành" class="nav-link" data-scroll-target="#câu-hỏi-thảo-luận-tình-huống-liên-ngành">1.5.2. Câu hỏi thảo luận tình huống liên ngành</a></li>
+  <li><a href="#bảng-thuật-ngữ-mới-của-chương" id="toc-bảng-thuật-ngữ-mới-của-chương" class="nav-link" data-scroll-target="#bảng-thuật-ngữ-mới-của-chương">1.5.3. Bảng thuật ngữ mới của chương</a></li>
+  </ul></li>
+  <li><a href="#tài-liệu-tham-khảo" id="toc-tài-liệu-tham-khảo" class="nav-link" data-scroll-target="#tài-liệu-tham-khảo">Tài liệu tham khảo</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<div class="preview-banner" role="status">BẢN NHÁP ĐỂ REVIEW</div>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-11-28 Manifest: preview-2026-11-28-b40f20443f9d</p>
+</blockquote>
+<section id="chương-1.-tổng-quan-rdm-vòng-đời-dữ-liệu-và-kế-hoạch-quản-lý-dữ-liệu-dmp" class="level1">
+<h1>Chương 1. Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP)</h1>
+<section id="lời-mở-đầu" class="level2">
+<h2 class="anchored" data-anchor-id="lời-mở-đầu">Lời mở đầu</h2>
+<p>Trong nghiên cứu y sinh học đương đại, dữ liệu không còn là sản phẩm phụ của quá trình quan sát lâm sàng hay thực nghiệm phòng thí nghiệm, mà đã trở thành tài sản khoa học cốt lõi quyết định độ tin cậy, tính minh bạch và giá trị kế thừa của mọi phát hiện y học <span class="citation" data-cites="ref_116">(<a href="#ref-ref_116" role="doc-biblioref">Shortliffe 2021</a>)</span>. Tuy nhiên, một nghịch lý đang tồn tại phổ biến trong nhiều nhóm nghiên cứu và cơ sở y tế: nguồn lực tài chính và công sức lâm sàng đầu tư cho việc thu thập mẫu bệnh phẩm, đo đạc tín hiệu sinh lý hay theo dõi bệnh nhân rất lớn, nhưng hạ tầng quản trị dữ liệu lại thiếu vắng quy chuẩn ngay từ khâu lập đề cương. Hệ quả tất yếu là tình trạng dữ liệu phân mảnh trên các bảng tính cá nhân, thiếu từ điển định nghĩa biến số, mất dấu vết chỉnh sửa (<em>audit trail</em>) và không thể tái sử dụng để kiểm chứng độc lập hoặc huấn luyện các mô hình trí tuệ nhân tạo (AI) y tế an toàn.</p>
+<p>Chương 1 đặt nền móng lý luận và kiến trúc cho toàn bộ cuốn sách chuyên khảo bằng việc hệ thống hóa mối liên hệ hữu cơ giữa <strong>khả năng tái lập khoa học</strong>, <strong>vòng đời dữ liệu y sinh 7 giai đoạn</strong>, <strong>khung quản trị dữ liệu y tế</strong>, <strong>mô hình nhân lực Data Steward</strong> và <strong>Kế hoạch Quản lý và Chia sẻ Dữ liệu (DMP/DMSP)</strong>. Thay vì tiếp cận quản lý dữ liệu như một thủ tục hành chính rời rạc ở cuối dự án, chương này chứng minh rằng mọi quyết định thiết kế dữ liệu tại thượng nguồn đều chi phối trực tiếp chi phí làm sạch, chất lượng phân tích và tính hợp pháp của công bố khoa học ở hạ nguồn.</p>
+<section id="mục-tiêu-năng-lực-phân-hóa-liên-ngành" class="level3">
+<h3 class="anchored" data-anchor-id="mục-tiêu-năng-lực-phân-hóa-liên-ngành">Mục tiêu năng lực phân hóa liên ngành</h3>
+<p>Để phục vụ hiệu quả hai nhóm độc giả nòng cốt trong hệ sinh thái nghiên cứu y sinh, mục tiêu năng lực của Chương 1 được phân định cụ thể như sau:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Khía cạnh năng lực</th>
+<th style="text-align: left;">Nhóm Kỹ thuật Y sinh &amp; Khoa học dữ liệu</th>
+<th style="text-align: left;">Nhóm Y học lâm sàng, Dược học &amp; Điều phối nghiên cứu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Tư duy hệ thống &amp; Kiến trúc</strong></td>
+<td style="text-align: left;">Phân tích được cơ chế khuếch đại lỗi thượng nguồn (<em>Upstream Error Amplification</em>) trong đường ống xử lý dữ liệu y sinh và thiết kế lược đồ siêu dữ liệu máy đọc được (<code>maDMP</code>).</td>
+<td style="text-align: left;">Phân biệt rạch ròi vai trò và mối liên kết giữa Đề cương nghiên cứu (<em>Protocol</em>), Kế hoạch Quản lý Dữ liệu (<em>DMP</em>) và Biểu mẫu thu thập (<em>CRF/eCRF</em>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Quản trị &amp; Chuẩn mực quốc tế</strong></td>
+<td style="text-align: left;">Đối chiếu được kiến trúc dữ liệu kỹ thuật với khung DAMA-DMBOK2, thước đo trưởng thành phân tích HIMSS AMAM và vai trò của <em>Infrastructure Data Steward</em>.</td>
+<td style="text-align: left;">Vận dụng được nguyên tắc quản trị dữ liệu theo ICH E6(R3) GCP, cơ cấu quản trị 3 tầng tại bệnh viện đại học và vai trò của <em>Research/Policy Data Steward</em>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Năng lực thực thi</strong></td>
+<td style="text-align: left;">Xây dựng và kiểm chứng cú pháp tệp cấu trúc <code>maDMP</code> dạng JSON có khả năng tự động hóa cấp phát hạ tầng lưu trữ.</td>
+<td style="text-align: left;">Soạn thảo hoàn chỉnh bản DMSP theo chuẩn của các tổ chức tài trợ nghiên cứu lớn (NIH, Horizon Europe) trên nền tảng DMPTool.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bản-đồ-khái-niệm-tổng-quan" class="level3">
+<h3 class="anchored" data-anchor-id="bản-đồ-khái-niệm-tổng-quan">Bản đồ khái niệm tổng quan</h3>
+<p><strong>Hình 1.1</strong> minh họa bức tranh tổng thể về vòng đời dữ liệu nghiên cứu y sinh gồm 7 giai đoạn liên tiếp, chịu sự điều phối đồng thời của các lớp quản trị dữ liệu, đội ngũ Data Steward và hành lang pháp lý – đạo đức nghiên cứu.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    subgraph VONG_DOI["VÒNG ĐỜI DỮ LIỆU NGHIÊN CỨU Y SINH 7 GIAI ĐOẠN"]
+        direction TB
+        G1["1. Thiết kế &amp; DMP&lt;br/&gt;Quyết định thượng nguồn (Ch 1)"] --&gt; G2["2. Thu thập dữ liệu&lt;br/&gt;ALCOA+, GCP, EDC (Ch 2)"]
+        G2 --&gt; G3["3. Xử lý &amp; Làm sạch&lt;br/&gt;Kiểm định chất lượng (Ch 4)"]
+        G3 --&gt; G4["4. Chuẩn hóa ngữ nghĩa&lt;br/&gt;CDISC, FHIR, OMOP (Ch 3)"]
+        G4 --&gt; G5["5. Phân tích &amp; Tái lập&lt;br/&gt;Môi trường bất biến (Ch 7)"]
+        G5 --&gt; G6["6. FAIR &amp; Chia sẻ&lt;br/&gt;Định danh PID, AI-Ready (Ch 6)"]
+        G6 --&gt; G7["7. Lưu trữ &amp; Hủy an toàn&lt;br/&gt;Chính sách lưu trữ (Ch 6, 8)"]
+    end
+
+    GOV["QUẢN TRỊ DỮ LIỆU&lt;br/&gt;Chiến lược &amp; Quyền quyết định (Ch 1)"] -.-&gt;|"Định hướng"| G1
+    STEWARD["DATA STEWARD&lt;br/&gt;Chính sách, Nghiên cứu, Hạ tầng (Ch 1)"] -.-&gt;|"Giám sát thực thi"| G2
+    PRIV["BẢO MẬT &amp; KHỬ ĐỊNH DANH&lt;br/&gt;k-anonymity, DP, TRE (Ch 5)"] -.-&gt;|"Bảo vệ xuyên suốt"| G4
+    LAW["PHÁP LÝ &amp; ĐẠO ĐỨC&lt;br/&gt;Luật y tế VN, IRB, DTA (Ch 8)"] -.-&gt;|"Ranh giới tuân thủ"| G7
+
+    classDef lawStyle fill:#E8EAF6,stroke:#283593,stroke-width:2px,color:#0D1117;
+    classDef archStyle fill:#E0F2FE,stroke:#0277BD,stroke-width:2px,color:#0D1117;
+    classDef techStyle fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#0D1117;
+    classDef privStyle fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#0D1117;
+
+    class G1,G2,G3,G4,G5,G6,G7 archStyle;
+    class GOV,LAW lawStyle;
+    class STEWARD techStyle;
+    class PRIV privStyle;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Hình 1.1. Bản đồ vòng đời dữ liệu nghiên cứu y sinh và các lớp kiểm soát xuyên suốt.</strong> Sơ đồ biểu diễn bảy giai đoạn vận động liên tục của dữ liệu cùng bốn lớp quản trị ngang tác động vào toàn bộ chuỗi giá trị nghiên cứu.</p>
+<hr>
+</section>
+</section>
+<section id="cơ-sở-lý-thuyết-và-khung-quản-trị-rdm-cơ-sở" class="level2">
+<h2 class="anchored" data-anchor-id="cơ-sở-lý-thuyết-và-khung-quản-trị-rdm-cơ-sở">1.1. Cơ sở lý thuyết và khung quản trị RDM <code>[Cơ sở]</code></h2>
+<section id="khủng-hoảng-khả-năng-tái-lập-và-sự-ra-đời-của-rdm-y-sinh" class="level3">
+<h3 class="anchored" data-anchor-id="khủng-hoảng-khả-năng-tái-lập-và-sự-ra-đời-của-rdm-y-sinh">1.1.1. Khủng hoảng khả năng tái lập và sự ra đời của RDM y sinh</h3>
+<section id="bằng-chứng-thực-nghiệm-về-khủng-hoảng-khả-năng-tái-lập-trong-khoa-học-y-sinh" class="level4">
+<h4 class="anchored" data-anchor-id="bằng-chứng-thực-nghiệm-về-khủng-hoảng-khả-năng-tái-lập-trong-khoa-học-y-sinh">1.1.1.1. Bằng chứng thực nghiệm về khủng hoảng khả năng tái lập trong khoa học y sinh</h4>
+<p>Trong hai thập kỷ đầu của thế kỷ XXI, cộng đồng khoa học y sinh toàn cầu đã phải đối mặt với một thách thức mang tính hệ thống được gọi là <strong>cuộc khủng hoảng khả năng tái lập (<em>Reproducibility Crisis</em>)</strong>. Khả năng tái lập — tức năng lực thu được kết quả nhất quán khi sử dụng lại cùng bộ dữ liệu, phương pháp và quy trình phân tích của nghiên cứu gốc — vốn là tiêu chuẩn vàng để phân định tri thức khoa học đáng tin cậy với các quan sát ngẫu nhiên <span class="citation" data-cites="ref_116">(<a href="#ref-ref_116" role="doc-biblioref">Shortliffe 2021</a>)</span>.</p>
+<p>Các khảo sát quy mô lớn và nghiên cứu kiểm toán độc lập đã chỉ ra mức độ nghiêm trọng của vấn đề này: - <strong>Khảo sát cộng đồng nghiên cứu toàn cầu:</strong> Nghiên cứu của Baker (2016) công bố trên tạp chí <em>Nature</em> với sự tham gia của 1.576 nhà khoa học cho thấy hơn <strong>70% nhà nghiên cứu thừa nhận từng thất bại khi cố gắng tái lập thí nghiệm của đồng nghiệp</strong>, và hơn 50% thậm chí không thể tái lập chính kết quả thực nghiệm của bản thân trong quá khứ <span class="citation" data-cites="ref_033">(<a href="#ref-ref_033" role="doc-biblioref">Baker 2016</a>)</span>. - <strong>Tỷ lệ tái lập thấp trong nghiên cứu tiền lâm sàng:</strong> Trong lĩnh vực ung thư học tiền lâm sàng, Begley và Ellis (2012) báo cáo chỉ có <strong>6 trên 53 công trình mang tính bước ngoặt (tương đương 11%)</strong> có thể được tái lập thành công khi kiểm chứng độc lập <span class="citation" data-cites="ref_105">(<a href="#ref-ref_105" role="doc-biblioref">Begley 2012</a>)</span>. - <strong>Tổn thất kinh tế khổng lồ:</strong> Phân tích kinh tế lượng của Freedman và cộng sự (2015) ước tính chi phí dành cho các nghiên cứu tiền lâm sàng không thể tái lập chỉ riêng tại Hoa Kỳ lên tới khoảng <strong>28 tỷ USD mỗi năm</strong> <span class="citation" data-cites="ref_106">(<a href="#ref-ref_106" role="doc-biblioref">Freedman 2015</a>)</span>. <em>(Lưu ý: Các số liệu trên phản ánh bằng chứng thực nghiệm lịch sử làm cơ sở lý luận cho sự ra đời của RDM, không phải chỉ tiêu thống kê hiện hành).</em></p>
+</section>
+<section id="nguyên-nhân-gốc-rễ-từ-thiếu-sót-quản-trị-dữ-liệu-nghiên-cứu" class="level4">
+<h4 class="anchored" data-anchor-id="nguyên-nhân-gốc-rễ-từ-thiếu-sót-quản-trị-dữ-liệu-nghiên-cứu">1.1.1.2. Nguyên nhân gốc rễ từ thiếu sót quản trị dữ liệu nghiên cứu</h4>
+<p>Phân tích sâu các công trình không thể tái lập cho thấy nguyên nhân cốt lõi không chỉ xuất phát từ biến thiên sinh học tự nhiên hay cỡ mẫu nhỏ, mà phần lớn bắt nguồn từ sự đứt gãy trong quản trị vòng đời dữ liệu <span class="citation" data-cites="ref_116">(<a href="#ref-ref_116" role="doc-biblioref">Shortliffe 2021</a>)</span>:</p>
+<ol type="1">
+<li><strong>Thất lạc dữ liệu thô và mất tính liên tục nhân sự:</strong> Dữ liệu gốc được lưu trữ cục bộ trên máy tính cá nhân của nghiên cứu sinh hoặc bác sĩ nội trú; khi nhân sự chuyển công tác hoặc tốt nghiệp, toàn bộ dữ liệu thô biến mất sau khi bài báo được xuất bản.</li>
+<li><strong>Biến dạng dữ liệu do công cụ bảng tính phổ thông:</strong> Việc sử dụng các phần mềm bảng tính văn phòng không kiểm soát kiểu dữ liệu dẫn đến lỗi chuyển đổi định dạng tự động (chẳng hạn tự động biến đổi ký hiệu gen <code>SEPT2</code> hoặc <code>MARCH1</code> thành định dạng ngày tháng <code>2-Sep</code> hay <code>1-Mar</code>), làm hỏng vĩnh viễn định danh sinh học.</li>
+<li><strong>Thiếu từ điển dữ liệu (<em>Data Dictionary</em>) và siêu dữ liệu (<em>Metadata</em>):</strong> Các cột dữ liệu chỉ được đặt tên viết tắt tùy tiện (<code>v1</code>, <code>kq_2</code>, <code>nhom_a</code>) với các giá trị mã hóa số học (<code>0</code>, <code>1</code>, <code>99</code>) không có tài liệu giải thích đi kèm. Chỉ sau 18–24 tháng, ngay cả nhóm tác giả gốc cũng không thể giải mã chính xác ngữ nghĩa lâm sàng của biến số.</li>
+<li><strong>Thiếu dấu vết kiểm toán (<em>Audit Trail</em>) trong tiền xử lý:</strong> Các thao tác loại bỏ giá trị ngoại lai (<em>outliers</em>), xử lý số liệu khuyết hay chuyển đổi đơn vị đo lường được thực hiện thủ công bằng thao tác cắt-dán thay vì mã lệnh tái lập được, khiến người phản biện độc lập không thể truy vết cách thức hình thành tập dữ liệu phân tích cuối cùng.</li>
+</ol>
+<p>Trước thực trạng đó, <strong>Quản lý dữ liệu nghiên cứu y sinh (<em>Biomedical Research Data Management — Biomedical RDM</em>)</strong> ra đời như một ngành khoa học và thực hành quản trị chuyên biệt, nhằm thiết lập hệ thống quy trình, chuẩn mực kỹ thuật và cơ chế giám sát bảo đảm dữ liệu y sinh luôn <strong>toàn vẹn, bảo mật, có thể kiểm chứng độc lập và sẵn sàng tái sử dụng</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="vòng-đời-dữ-liệu-y-sinh-7-giai-đoạn-và-nguyên-lý-khuếch-đại-lỗi-thượng-nguồn" class="level3">
+<h3 class="anchored" data-anchor-id="vòng-đời-dữ-liệu-y-sinh-7-giai-đoạn-và-nguyên-lý-khuếch-đại-lỗi-thượng-nguồn">1.1.2. Vòng đời dữ liệu y sinh 7 giai đoạn và nguyên lý khuếch đại lỗi thượng nguồn</h3>
+<section id="cấu-trúc-7-giai-đoạn-liên-tiếp-và-4-lớp-quản-trị-xuyên-suốt" class="level4">
+<h4 class="anchored" data-anchor-id="cấu-trúc-7-giai-đoạn-liên-tiếp-và-4-lớp-quản-trị-xuyên-suốt">1.1.2.1. Cấu trúc 7 giai đoạn liên tiếp và 4 lớp quản trị xuyên suốt</h4>
+<p>Dữ liệu nghiên cứu y sinh không phải là một tệp tin tĩnh được tạo ra một lần rồi cất giữ, mà là một thực thể động vận hành qua <strong>vòng đời 7 giai đoạn tương thuộc</strong> (như minh họa tại <strong>Hình 1.1</strong>):</p>
+<ol type="1">
+<li><strong>Giai đoạn 1 — Thiết kế và Lập kế hoạch (<em>Plan</em>):</strong> Xác định kiến trúc dữ liệu, định nghĩa từ điển biến số, lựa chọn tiêu chuẩn kỹ thuật, dự toán ngân sách lưu trữ và soạn thảo Kế hoạch Quản lý Dữ liệu (DMP).</li>
+<li><strong>Giai đoạn 2 — Thu thập dữ liệu (<em>Collect</em>):</strong> Triển khai hệ thống thu thập dữ liệu điện tử (EDC) và biểu mẫu eCRF tuân thủ nguyên lý toàn vẹn dữ liệu ALCOA+ và Thực hành Lâm sàng Tốt (GCP), đồng thời thiết lập phân quyền truy cập chặt chẽ.</li>
+<li><strong>Giai đoạn 3 — Xử lý và Làm sạch (<em>Process &amp; Clean</em>):</strong> Kiểm định tính hợp chuẩn cấu trúc, tính đầy đủ và tính hợp lý lâm sàng; chẩn đoán cơ chế dữ liệu khuyết (<em>missing data</em>) và thực hiện hiệu chỉnh có lưu vết kiểm toán tự động.</li>
+<li><strong>Giai đoạn 4 — Chuẩn hóa và Tích hợp (<em>Standardize &amp; Integrate</em>):</strong> Ánh xạ lược đồ dữ liệu địa phương sang các mô hình dữ liệu chung quốc tế như CDISC SDTM, HL7 FHIR hoặc OMOP CDM, gắn kết với các hệ thống thuật ngữ y khoa chuẩn (SNOMED CT, LOINC, ICD-10/11, RxNorm).</li>
+<li><strong>Giai đoạn 5 — Phân tích và Tái lập (<em>Analyze &amp; Reproduce</em>):</strong> Thực thi các mô hình thống kê sinh học hoặc học máy trên môi trường tính toán được đóng gói bất biến, bảo đảm phả hệ dữ liệu và mã nguồn (<em>data &amp; code lineage</em>) minh bạch.</li>
+<li><strong>Giai đoạn 6 — Đóng gói FAIR và Chia sẻ (<em>FAIR &amp; Share</em>):</strong> Tổ chức dữ liệu và siêu dữ liệu theo 4 nguyên tắc FAIR (<em>Findable, Accessible, Interoperable, Reusable</em>) <span class="citation" data-cites="ref_012">(<a href="#ref-ref_012" role="doc-biblioref">Wilkinson 2016</a>)</span>, cấp định danh số vĩnh viễn (DOI/PID) và thiết lập cơ chế chia sẻ mở hoặc chia sẻ có kiểm soát phù hợp cho tái sử dụng thứ cấp và huấn luyện AI.</li>
+<li><strong>Giai đoạn 7 — Bảo tồn lưu trữ và Hủy an toàn (<em>Preserve &amp; Dispose</em>):</strong> Duy trì dữ liệu trên các kho lưu trữ số tin cậy theo đúng thời hạn quy định của pháp luật và nhà tài trợ (tham chiếu chi tiết tại Phụ lục <em>Sổ cập nhật thời hạn lưu trữ</em> <code>docs/appendices/retention.md</code>), hoặc thực hiện quy trình tiêu hủy dữ liệu an toàn khi hết thời hạn lưu giữ.</li>
+</ol>
+<p>Bao trùm lên toàn bộ 7 giai đoạn trên là <strong>4 lớp quản trị ngang xuyên suốt</strong> (không phải các bước xử lý bổ sung ở cuối dự án): <strong>(i) Quản trị dữ liệu (<em>Data Governance</em>)</strong>; <strong>(ii) Bảo mật và Khử định danh (<em>Privacy &amp; De-identification</em>)</strong>; <strong>(iii) Pháp lý và Đạo đức nghiên cứu (<em>Legal &amp; Ethics</em>)</strong>; và <strong>(iv) Vai trò điều phối của <em>Data Steward</em></strong>.</p>
+<p><strong>Bảng 1.1</strong> ánh xạ từng giai đoạn vòng đời và lớp quản trị ngang tới cấu trúc các chương tương ứng trong cuốn sách chuyên khảo này:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Giai đoạn vòng đời / Lớp quản trị ngang</th>
+<th style="text-align: left;">Chương trọng tâm trong sách</th>
+<th style="text-align: left;">Lưu ý kiến trúc &amp; Trình tự tiếp cận</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Giai đoạn 1:</strong> Thiết kế &amp; Lập kế hoạch DMP</td>
+<td style="text-align: left;"><strong>Chương 1</strong></td>
+<td style="text-align: left;">Quyết định nền tảng chi phối toàn bộ các giai đoạn hạ nguồn.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Giai đoạn 2:</strong> Thu thập dữ liệu lâm sàng</td>
+<td style="text-align: left;"><strong>Chương 2</strong></td>
+<td style="text-align: left;">Tập trung vào nguyên lý ALCOA+, ICH E6(R3) và hệ thống REDCap.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Giai đoạn 3:</strong> Xử lý, chất lượng &amp; dữ liệu khuyết</td>
+<td style="text-align: left;"><strong>Chương 4</strong></td>
+<td style="text-align: left;">Đặt sau Chương 3 vì các công cụ kiểm định tự động (như OHDSI DQD) vận hành hiệu quả nhất trên dữ liệu đã chuẩn hóa về OMOP CDM.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Giai đoạn 4:</strong> Chuẩn hóa &amp; Liên thông ngữ nghĩa</td>
+<td style="text-align: left;"><strong>Chương 3</strong></td>
+<td style="text-align: left;">Đối chiếu bộ ba chuẩn CDISC, HL7 FHIR và OMOP CDM.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Giai đoạn 5:</strong> Phân tích &amp; Tái lập tính toán</td>
+<td style="text-align: left;"><strong>Chương 7</strong></td>
+<td style="text-align: left;">Đóng gói môi trường tính toán bất biến (Git, DVC, Docker).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Giai đoạn 6:</strong> FAIR, Kho lưu trữ &amp; AI-Ready</td>
+<td style="text-align: left;"><strong>Chương 6</strong></td>
+<td style="text-align: left;">Đóng gói RO-Crate và phân tách dữ liệu chống rò rỉ cho AI.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Giai đoạn 7:</strong> Lưu trữ dài hạn &amp; Hủy an toàn</td>
+<td style="text-align: left;"><strong>Chương 6</strong> &amp; Phụ lục <code>retention.md</code></td>
+<td style="text-align: left;">Thời hạn lưu trữ cụ thể được cập nhật động tại Sổ cập nhật.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Lớp ngang 1:</strong> Quản trị dữ liệu &amp; Nhân lực Data Steward</td>
+<td style="text-align: left;"><strong>Chương 1</strong> &amp; <strong>Chương 9</strong></td>
+<td style="text-align: left;">Xuyên suốt từ thiết kế ban đầu đến đánh giá trưởng thành RDM.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Lớp ngang 2:</strong> Bảo mật &amp; Khử định danh toán học</td>
+<td style="text-align: left;"><strong>Chương 5</strong></td>
+<td style="text-align: left;">Áp dụng từ khâu trích xuất dữ liệu nguồn đến trước khi chia sẻ.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Lớp ngang 3:</strong> Hành lang pháp lý &amp; Đạo đức y tế VN</td>
+<td style="text-align: left;"><strong>Chương 8</strong> &amp; Phụ lục <code>legal.md</code></td>
+<td style="text-align: left;">Ràng buộc toàn bộ quá trình thu thập, liên kết và chuyển giao dữ liệu.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="nguyên-lý-khuếch-đại-lỗi-thượng-nguồn-upstream-error-amplification" class="level4">
+<h4 class="anchored" data-anchor-id="nguyên-lý-khuếch-đại-lỗi-thượng-nguồn-upstream-error-amplification">1.1.2.2. Nguyên lý khuếch đại lỗi thượng nguồn (<em>Upstream Error Amplification</em>)</h4>
+<p>Một quy luật nền tảng của kỹ thuật dữ liệu y sinh là chi phí và độ phức tạp để khắc phục một sai sót dữ liệu tăng lên theo cấp số nhân khi sai sót đó di chuyển từ thượng nguồn (thiết kế và thu thập) xuống hạ nguồn (làm sạch, tích hợp và phân tích công bố) <span class="citation" data-cites="ref_116">(<a href="#ref-ref_116" role="doc-biblioref">Shortliffe 2021</a>)</span>. Cơ chế này được minh họa trực quan trong <strong>Hình 1.2</strong>.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    A["THƯỢNG NGUỒN (Giai đoạn 1–2)&lt;br/&gt;Thiếu từ điển biến số / Nhập tự do&lt;br/&gt;Chi phí khắc phục: 1x"] --&gt;|"Khuếch đại sai số"| B["TRUNG NGUỒN (Giai đoạn 3–4)&lt;br/&gt;Làm sạch thủ công / Ánh xạ lại mã&lt;br/&gt;Chi phí khắc phục: 10x"]
+    B --&gt;|"Khuếch đại sai số"| C["HẠ NGUỒN (Giai đoạn 5–6)&lt;br/&gt;Sai lệch mô hình / Rút bài báo&lt;br/&gt;Chi phí khắc phục: 100x+"]
+
+    classDef techStyle fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#0D1117;
+    classDef warnStyle fill:#FFEBEE,stroke:#C62828,stroke-width:2px,color:#0D1117;
+
+    class A techStyle;
+    class B warnStyle;
+    class C warnStyle;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Hình 1.2. Cơ chế khuếch đại lỗi từ thượng nguồn (<em>Upstream Error Amplification</em>).</strong> Một thiếu sót nhỏ trong định nghĩa cấu trúc biến số tại giai đoạn lập kế hoạch làm gia tăng theo cấp số nhân chi phí xử lý ở trung nguồn và đe dọa tính hợp lệ khoa học ở hạ nguồn.</p>
+</section>
+</section>
+<section id="nguyên-lý-khuếch-đại-lỗi-thượng-nguồn-upstream-error-amplification-principle" class="level3 fundamental">
+<h3 class="anchored" data-anchor-id="nguyên-lý-khuếch-đại-lỗi-thượng-nguồn-upstream-error-amplification-principle">Nguyên lý khuếch đại lỗi thượng nguồn (Upstream Error Amplification Principle)</h3>
+<p>Trong vòng đời dữ liệu nghiên cứu y sinh, mọi sự mơ hồ về định nghĩa biến số, đơn vị đo lường hoặc quy tắc thu thập tại giai đoạn thiết kế (<code>Giai đoạn 1–2</code>) đều không tự triệt tiêu trong quá trình xử lý. Ngược lại, chúng lan truyền và khuếch đại thành thiên lệch hệ thống (<em>systematic bias</em>) ở giai đoạn tích hợp và phân tích (<code>Giai đoạn 3–6</code>), khiến chi phí hiệu chỉnh tăng theo bậc lũy thừa (tỷ lệ ước tính <span class="math inline">\(1\times \rightarrow 10\times \rightarrow 100\times\)</span>) và có thể làm mất hoàn toàn giá trị tái sử dụng của tập dữ liệu <span class="citation" data-cites="ref_116">(<a href="#ref-ref_116" role="doc-biblioref">Shortliffe 2021</a>)</span>.</p>
+</section>
+<hr>
+<section id="khung-quản-trị-dữ-liệu-y-tế-data-governance-frameworks" class="level3">
+<h3 class="anchored" data-anchor-id="khung-quản-trị-dữ-liệu-y-tế-data-governance-frameworks">1.1.3. Khung quản trị dữ liệu y tế (<em>Data Governance Frameworks</em>)</h3>
+<p><strong>Quản trị dữ liệu (<em>Data Governance</em>)</strong> là hệ thống thực thi quyền quyết định, phân định trách nhiệm giải trình và thiết lập các chính sách điều phối nhằm bảo đảm dữ liệu y tế được thu thập, bảo vệ, chuẩn hóa và khai thác một cách có đạo đức và hiệu quả. Trong môi trường nghiên cứu y sinh và bệnh viện đại học, bốn khung tham chiếu quốc tế dưới đây đóng vai trò nền tảng:</p>
+<section id="mô-hình-bánh-xe-chức-năng-dama-dmbok2" class="level4">
+<h4 class="anchored" data-anchor-id="mô-hình-bánh-xe-chức-năng-dama-dmbok2">1.1.3.1. Mô hình bánh xe chức năng DAMA-DMBOK2</h4>
+<p>Khung tri thức quản trị dữ liệu <strong>DAMA-DMBOK</strong> (ấn bản lần thứ 2 của Hiệp hội Quản trị Dữ liệu Quốc tế — DAMA International, 2017) đặt <strong>Quản trị dữ liệu (<em>Data Governance</em>)</strong> ở vị trí trục tâm trung tâm để điều phối đồng bộ 10 miền tri thức chức năng bao quanh <span class="citation" data-cites="ref_014">(<a href="#ref-ref_014" role="doc-biblioref">International. 2017</a>)</span>: 1. <em>Kiến trúc dữ liệu (Data Architecture)</em>; 2. <em>Mô hình hóa và Thiết kế dữ liệu (Data Modeling &amp; Design)</em>; 3. <em>Lưu trữ và Vận hành dữ liệu (Data Storage &amp; Operations)</em>; 4. <em>An toàn và Bảo mật dữ liệu (Data Security)</em>; 5. <em>Tích hợp và Liên thông dữ liệu (Data Integration &amp; Interoperability)</em>; 6. <em>Quản lý Tài liệu và Nội dung (Document &amp; Content Management)</em>; 7. <em>Dữ liệu chủ và Dữ liệu tham chiếu (Reference &amp; Master Data)</em>; 8. <em>Kho dữ liệu và Phân tích thông minh (Data Warehousing &amp; Business Intelligence)</em>; 9. <em>Quản lý Siêu dữ liệu (Metadata Management)</em>; 10. <em>Quản lý Chất lượng dữ liệu (Data Quality Management)</em>.</p>
+<p>Khi áp dụng mô hình DAMA-DMBOK2 vào lĩnh vực nghiên cứu y sinh, trục tâm <em>Data Governance</em> cần được mở rộng thêm hai trụ cột đặc thù của y học: <strong>thẩm định đạo đức nghiên cứu (IRB)</strong> và <strong>bảo vệ quyền riêng tư người bệnh</strong>.</p>
+</section>
+<section id="thước-đo-trưởng-thành-phân-tích-y-tế-himss-amam" class="level4">
+<h4 class="anchored" data-anchor-id="thước-đo-trưởng-thành-phân-tích-y-tế-himss-amam">1.1.3.2. Thước đo trưởng thành phân tích y tế HIMSS AMAM</h4>
+<p>Mô hình trưởng thành phân tích <strong>HIMSS AMAM</strong> (<em>Adoption Model for Analytics Maturity</em>) đánh giá năng lực quản trị và khai thác dữ liệu của một tổ chức y tế theo thang 8 cấp độ từ <strong>Cấp 0</strong> (hệ thống phân mảnh, báo cáo thủ công) đến <strong>Cấp 7</strong> (y học cá thể hóa và phân tích dự báo thời gian thực tích hợp vào quy trình lâm sàng) <span class="citation" data-cites="ref_002">(<a href="#ref-ref_002" role="doc-biblioref">Information và Society. n.d.</a>)</span> <code>[CẦN KIỂM CHỨNG: đối chiếu tài liệu gốc HIMSS AMAM đang BIB_PENDING]</code>. Trong khung đánh giá này, năng lực hỗ trợ nghiên cứu y sinh nâng cao và huấn luyện mô hình trí tuệ nhân tạo trên dữ liệu đa nguồn chỉ thực sự hình thành ổn định từ <strong>Cấp 5 trở lên</strong>, khi tổ chức đã thiết lập được kho dữ liệu lâm sàng chuẩn hóa và cơ chế quản trị chất lượng tập trung.</p>
+</section>
+<section id="cơ-cấu-quản-trị-dữ-liệu-3-tầng-tại-bệnh-viện-đại-học-theo-khuyến-nghị-aamc" class="level4">
+<h4 class="anchored" data-anchor-id="cơ-cấu-quản-trị-dữ-liệu-3-tầng-tại-bệnh-viện-đại-học-theo-khuyến-nghị-aamc">1.1.3.3. Cơ cấu quản trị dữ liệu 3 tầng tại bệnh viện đại học theo khuyến nghị AAMC</h4>
+<p>Theo báo cáo của Hiệp hội các Trường Y khoa Hoa Kỳ (<em>Association of American Medical Colleges — AAMC</em>, 2015) về quản trị dữ liệu trong y học hàn lâm, một bệnh viện đại học hoặc trung tâm nghiên cứu y sinh có thể tổ chức bộ máy quản trị dữ liệu theo <strong>mô hình 3 tầng phân cấp</strong> để cân bằng giữa tốc độ nghiên cứu và an toàn dữ liệu <span class="citation" data-cites="ref_015">(<a href="#ref-ref_015" role="doc-biblioref">American Medical Colleges. 2015</a>)</span>:</p>
+<ol type="1">
+<li><strong>Tầng điều hành (<em>Executive Data Council</em>):</strong> Gồm Ban Giám đốc bệnh viện, lãnh đạo trường đại học y dược và giám đốc tài chính/pháp chế; chịu trách nhiệm phê duyệt chiến lược dữ liệu tổng thể, phân bổ ngân sách hạ tầng và ban hành quy chế chia sẻ dữ liệu cấp cơ sở.</li>
+<li><strong>Tầng chiến lược (<em>Data Stewardship Steering Committee</em>):</strong> Gồm trưởng các khoa lâm sàng, lãnh đạo phòng Công nghệ thông tin, đại diện Hội đồng Đạo đức (IRB) và trưởng nhóm nghiên cứu; chịu trách nhiệm giải quyết xung đột quyền truy cập, phê duyệt tiêu chuẩn hóa từ vựng y khoa và thẩm định các đề xuất liên kết dữ liệu đa trung tâm.</li>
+<li><strong>Tầng chiến thuật (<em>Operational Data Stewards</em>):</strong> Đội ngũ cán bộ chuyên trách trực tiếp thực thi từ điển biến số, kiểm định chất lượng dữ liệu định kỳ, vận hành hệ thống EDC/kho dữ liệu và cấp phát quyền truy cập chi tiết cho từng nghiên cứu viên. <em>(Đây là mô hình tổ chức tham chiếu; quy mô áp dụng cụ thể cần được điều chỉnh phù hợp với cơ cấu của từng cơ sở y tế).</em></li>
+</ol>
+</section>
+<section id="yêu-cầu-quản-trị-dữ-liệu-trong-thực-hành-lâm-sàng-tốt-ich-e6r3" class="level4">
+<h4 class="anchored" data-anchor-id="yêu-cầu-quản-trị-dữ-liệu-trong-thực-hành-lâm-sàng-tốt-ich-e6r3">1.1.3.4. Yêu cầu quản trị dữ liệu trong thực hành lâm sàng tốt ICH E6(R3)</h4>
+<p>Hướng dẫn <strong>ICH E6(R3)</strong> về Thực hành Lâm sàng Tốt (<em>Good Clinical Practice — GCP</em>) nhấn mạnh nguyên tắc <strong>quản trị dữ liệu xuyên suốt vòng đời thử nghiệm lâm sàng</strong> (<em>Data Governance throughout the data lifecycle</em>), yêu cầu nhà tài trợ và nghiên cứu viên thiết lập các biện pháp kiểm soát tương xứng với mức độ rủi ro để bảo đảm tính toàn vẹn, khả năng truy vết nguồn gốc và bảo mật của dữ liệu điện tử ngay từ khâu thu thập tại điểm chăm sóc đến khi lưu trữ hồ sơ gốc <span class="citation" data-cites="ref_004">(<a href="#ref-ref_004" role="doc-biblioref">Harmonisation. 2025</a>)</span> <code>[CẦN KIỂM CHỨNG: đối chiếu số mục/phụ lục cụ thể của bản chính thức ICH E6(R3)]</code>.</p>
+<hr>
+</section>
+</section>
+<section id="chuyên-nghiệp-hóa-nhân-lực-mô-hình-3-hồ-sơ-data-steward" class="level3">
+<h3 class="anchored" data-anchor-id="chuyên-nghiệp-hóa-nhân-lực-mô-hình-3-hồ-sơ-data-steward">1.1.4. Chuyên nghiệp hóa nhân lực: Mô hình 3 hồ sơ Data Steward</h3>
+<p>Hạ tầng phần mềm hiện đại chỉ phát huy hiệu quả khi được vận hành bởi đội ngũ nhân lực chuyên trách. Dựa trên lộ trình chuyên nghiệp hóa quản trị dữ liệu của Chương trình Khoa học Mở Quốc gia Hà Lan (NPOS) do Jetten và cộng sự (2021) hệ thống hóa <span class="citation" data-cites="ref_017">(<a href="#ref-ref_017" role="doc-biblioref">Jetten 2021</a>)</span>, năng lực <strong>Chuyên viên quản trị dữ liệu nghiên cứu (<em>Data Steward</em>)</strong> được phân hóa thành <strong>3 hồ sơ chuyên môn bổ trợ lẫn nhau</strong> (<strong>Bảng 1.2</strong>):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hồ sơ Data Steward</th>
+<th style="text-align: left;">Trọng tâm trách nhiệm</th>
+<th style="text-align: left;">Năng lực chuyên môn cốt lõi</th>
+<th style="text-align: left;">Vị trí công tác điển hình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Policy Data Steward</strong><br><em>(Chính sách &amp; Tuân thủ)</em></td>
+<td style="text-align: left;">Xây dựng quy chế quản trị dữ liệu cấp cơ sở; giám sát tuân thủ đạo đức nghiên cứu, quyền sở hữu trí tuệ và pháp luật bảo vệ dữ liệu cá nhân (tham chiếu Phụ lục <code>docs/appendices/legal.md</code>).</td>
+<td style="text-align: left;">Am hiểu pháp luật y tế, quy trình thẩm định của Hội đồng Đạo đức (IRB/IEC), soạn thảo Thỏa thuận chuyển giao/sử dụng dữ liệu (DTA/DUA).</td>
+<td style="text-align: left;">Phòng Quản lý Khoa học, Văn phòng Hội đồng Đạo đức, Ban Pháp chế bệnh viện/viện nghiên cứu.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Research / Domain Data Steward</strong><br><em>(Chuyên môn Y sinh)</em></td>
+<td style="text-align: left;">Đồng hành trực tiếp với nhóm nghiên cứu từ giai đoạn viết đề cương; tư vấn soạn thảo DMP, thiết kế từ điển biến số eCRF, chuẩn hóa thuật ngữ lâm sàng và quy trình làm sạch dữ liệu.</td>
+<td style="text-align: left;">Đào tạo sau đại học chuyên ngành y sinh, dược học hoặc dịch tễ học; nắm vững logic bệnh học, thiết kế nghiên cứu và thống kê sinh học.</td>
+<td style="text-align: left;">Nhúng trực tiếp trong các Bộ môn, Khoa lâm sàng, Trung tâm thử nghiệm lâm sàng hoặc Phòng thí nghiệm nghiên cứu.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Infrastructure Data Steward</strong><br><em>(Hạ tầng &amp; Kỹ thuật)</em></td>
+<td style="text-align: left;">Thiết kế, triển khai và bảo trì môi trường kỹ thuật: máy chủ REDCap, cổng giao tiếp HL7 FHIR, đường ống ETL sang OMOP CDM, kho lưu trữ số và Môi trường nghiên cứu tin cậy (TRE).</td>
+<td style="text-align: left;">Kỹ sư Kỹ thuật Y sinh, Công nghệ thông tin hoặc Khoa học dữ liệu; thành thạo cơ sở dữ liệu (SQL), lập trình (Python/R), container (Docker) và an toàn thông tin.</td>
+<td style="text-align: left;">Trung tâm Công nghệ thông tin bệnh viện, Phòng Tin học Y tế, Hạ tầng tính toán hiệu năng cao (HPC).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bảng 1.2. Phân định vai trò, năng lực và vị trí công tác của 3 hồ sơ Data Steward theo khung NPOS <span class="citation" data-cites="ref_017">(<a href="#ref-ref_017" role="doc-biblioref">Jetten 2021</a>)</span>.</strong></p>
+<hr>
+</section>
+<section id="nền-tảng-kế-hoạch-quản-lý-dữ-liệu-dmp-và-kiến-trúc-madmp" class="level3">
+<h3 class="anchored" data-anchor-id="nền-tảng-kế-hoạch-quản-lý-dữ-liệu-dmp-và-kiến-trúc-madmp">1.1.5. Nền tảng Kế hoạch Quản lý Dữ liệu (DMP) và kiến trúc maDMP</h3>
+<section id="phân-biệt-bản-chất-và-mối-liên-kết-bộ-ba-tài-liệu-protocol-dmp-crfecrf" class="level4">
+<h4 class="anchored" data-anchor-id="phân-biệt-bản-chất-và-mối-liên-kết-bộ-ba-tài-liệu-protocol-dmp-crfecrf">1.1.5.1. Phân biệt bản chất và mối liên kết bộ ba tài liệu: Protocol – DMP – CRF/eCRF</h4>
+<p>Trong thực hành nghiên cứu lâm sàng và y sinh, ba tài liệu cốt lõi gồm <strong>Đề cương nghiên cứu (<em>Protocol</em>)</strong>, <strong>Kế hoạch Quản lý Dữ liệu (<em>DMP</em>)</strong> và <strong>Biểu mẫu thu thập thông tin (<em>CRF/eCRF</em>)</strong> thường xuyên bị nhầm lẫn hoặc gộp chung một cách thiếu hệ thống. <strong>Bảng 1.3</strong> phân định rạch ròi bản chất và chức năng của từng tài liệu:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tiêu chí đối chiếu</th>
+<th style="text-align: left;">Protocol (Đề cương nghiên cứu)</th>
+<th style="text-align: left;">DMP / DMSP (Kế hoạch quản lý dữ liệu)</th>
+<th style="text-align: left;">CRF / eCRF (Biểu mẫu thu thập dữ liệu)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Bản chất cốt lõi</strong></td>
+<td style="text-align: left;">Bản cam kết khoa học và lâm sàng với Hội đồng Đạo đức và cơ quan quản lý.</td>
+<td style="text-align: left;">Bản cam kết quản trị vòng đời dữ liệu, bảo mật và chia sẻ với nhà tài trợ và tổ chức.</td>
+<td style="text-align: left;">Công cụ đo lường và ghi nhận dữ liệu cụ thể trên từng đối tượng nghiên cứu.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Câu hỏi trọng tâm</strong></td>
+<td style="text-align: left;"><em>Nghiên cứu giải quyết giả thuyết gì, trên quần thể nào, can thiệp và đánh giá kết cục ra sao?</em></td>
+<td style="text-align: left;"><em>Dữ liệu thuộc định dạng nào, lưu trữ ở đâu, áp dụng chuẩn gì, bảo mật và chia sẻ như thế nào?</em></td>
+<td style="text-align: left;"><em>Giá trị cụ thể của từng biến số lâm sàng/cận lâm sàng của bệnh nhân tại mỗi mốc thăm khám là gì?</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Đối tượng sử dụng chính</strong></td>
+<td style="text-align: left;">Hội đồng Khoa học, Hội đồng Đạo đức (IRB), Bác sĩ nghiên cứu chính (PI).</td>
+<td style="text-align: left;">Nhà tài trợ, Hội đồng Quản trị Dữ liệu, <em>Data Steward</em>, Kỹ sư hạ tầng CNTT.</td>
+<td style="text-align: left;">Bác sĩ thu thập số liệu, Điều phối viên nghiên cứu (CRC), Giám sát viên (CRA).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Tính chất cập nhật</strong></td>
+<td style="text-align: left;">Mọi thay đổi đều phải xin phê duyệt sửa đổi đề cương (<em>Protocol Amendment</em>) từ IRB.</td>
+<td style="text-align: left;">Văn bản sống (<em>Living Document</em>), được cập nhật định kỳ theo tiến độ dự án và hạ tầng.</td>
+<td style="text-align: left;">Phải khóa phiên bản (<em>Version Lock</em>) trước khi thu thập dữ liệu chính thức và lưu vết mọi chỉnh sửa.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bảng 1.3. Phân biệt bản chất, câu hỏi trọng tâm và đối tượng sử dụng của bộ ba Protocol – DMP – CRF/eCRF.</strong></p>
+</section>
+</section>
+<section id="cầu-nối-lâm-sàng-kỹ-thuật-đồng-bộ-hóa-bộ-ba-protocol-dmp-ecrf" class="level3 clinical-bridge">
+<h3 class="anchored" data-anchor-id="cầu-nối-lâm-sàng-kỹ-thuật-đồng-bộ-hóa-bộ-ba-protocol-dmp-ecrf">Cầu nối Lâm sàng – Kỹ thuật: Đồng bộ hóa bộ ba Protocol – DMP – eCRF</h3>
+<p>Một lỗi thiết kế kinh điển xảy ra khi bác sĩ lâm sàng viết xong <strong>Protocol</strong>, kỹ sư dữ liệu mới bắt đầu thiết kế <strong>eCRF</strong>, và đến gần hạn nộp hồ sơ tài trợ mới viết đối phó bản <strong>DMP</strong>. Quy trình chuẩn đòi hỏi sự đồng bộ ngược và xuôi: các tiêu chí chọn/loại và biến số kết cục trong <em>Protocol</em> phải được ánh xạ 1-1 sang từ điển biến số của <em>eCRF</em>, đồng thời cấu trúc lưu trữ, mã hóa thuật ngữ và cơ chế khử định danh của <em>eCRF</em> phải được quy định trước trong <em>DMP</em>.</p>
+</section>
+<section id="kế-hoạch-quản-lý-dữ-liệu-máy-đọc-được-machine-actionable-dmp-madmp" class="level4">
+<h4 class="anchored" data-anchor-id="kế-hoạch-quản-lý-dữ-liệu-máy-đọc-được-machine-actionable-dmp-madmp">1.1.5.2. Kế hoạch quản lý dữ liệu máy đọc được (<em>Machine-Actionable DMP — maDMP</em>)</h4>
+<p>Kế hoạch Quản lý Dữ liệu truyền thống thường được soạn thảo dưới dạng tệp văn bản tĩnh (Microsoft Word hoặc PDF), gây khó khăn cho việc tự động hóa kiểm tra tuân thủ hoặc kết nối với các hệ thống hạ tầng kỹ thuật. Xu hướng hiện đại của khoa học dữ liệu y sinh là chuyển dịch sang <strong>Kế hoạch Quản lý Dữ liệu máy đọc được (<em>Machine-Actionable DMP — maDMP</em>)</strong>, được chuẩn hóa theo khuyến nghị của Liên minh Dữ liệu Nghiên cứu Quốc tế (<em>Research Data Alliance — RDA</em>).</p>
+<p>Về mặt kỹ thuật, một <code>maDMP</code> biểu diễn toàn bộ siêu dữ liệu quản trị của dự án dưới dạng cấu trúc <strong>JSON</strong> có lược đồ xác định (<em>JSON Schema</em>), liên kết các thực thể bằng định danh duy nhất toàn cầu (ORCID cho nhà nghiên cứu, ROR cho tổ chức, DOI cho tập dữ liệu và giấy phép chuẩn SPDX). Kiến trúc này cho phép các hệ thống phần mềm tự động giao tiếp với nhau: - <strong>Tự động cấp phát tài nguyên:</strong> Ngay khi <code>maDMP</code> được phê duyệt, hệ thống quản lý hạ tầng tự động khởi tạo không gian lưu trữ bảo mật trên máy chủ hoặc dự án trống trên REDCap với dung lượng và phân quyền đã khai báo. - <strong>Tự động đồng bộ kho lưu trữ:</strong> Khi nghiên cứu kết thúc, siêu dữ liệu từ <code>maDMP</code> được đẩy trực tiếp qua giao diện lập trình ứng dụng (API) sang các kho lưu trữ như Zenodo hoặc Dataverse để cấp mã DOI mà không cần nhập liệu thủ công lặp lại, loại bỏ sai sót sao chép.</p>
+<hr>
+</section>
+<section id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-1" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-1">1.1.6. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 1</h3>
+<p><strong>Bảng 1.4</strong> tổng hợp các bằng chứng thực nghiệm, khung quản trị và chuẩn mực quốc tế được sử dụng làm cơ sở lý luận trong Nhánh I của Chương 1, kèm trạng thái đối chiếu nguồn gốc theo quy chuẩn kiểm toán của chuyên khảo:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nhận định / Chuẩn mực khoa học</th>
+<th style="text-align: left;">Khóa trích dẫn</th>
+<th style="text-align: left;">Loại tài liệu</th>
+<th style="text-align: left;">Trạng thái đối chiếu</th>
+<th style="text-align: left;">Ghi chú kiểm toán nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hơn 70% nhà khoa học trong khảo sát trên <em>Nature</em> cho biết từng thất bại khi tái lập thí nghiệm của đồng nghiệp.</td>
+<td style="text-align: left;"><code>[@ref_033]</code></td>
+<td style="text-align: left;">Bài báo khảo sát</td>
+<td style="text-align: left;"><code>VERIFIED_UNAUDITED</code></td>
+<td style="text-align: left;">Số liệu thực nghiệm từ Baker (2016), cần hoàn tất kiểm tra trang trích dẫn ở GĐ3.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chỉ 6/53 công trình tiền lâm sàng ung thư học được đánh giá là có thể tái lập độc lập.</td>
+<td style="text-align: left;"><code>[@ref_105]</code></td>
+<td style="text-align: left;">Bài báo bình luận</td>
+<td style="text-align: left;"><code>VERIFIED_UNAUDITED</code></td>
+<td style="text-align: left;">Bằng chứng lịch sử từ Begley &amp; Ellis (2012).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chi phí nghiên cứu tiền lâm sàng không tái lập được tại Hoa Kỳ ước tính khoảng 28 tỷ USD/năm.</td>
+<td style="text-align: left;"><code>[@ref_106]</code></td>
+<td style="text-align: left;">Bài báo kinh tế lượng</td>
+<td style="text-align: left;"><code>VERIFIED_UNAUDITED</code></td>
+<td style="text-align: left;">Ước tính lịch sử của Freedman et al.&nbsp;(2015), không phải chỉ số hiện hành.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quản trị dữ liệu y sinh đóng vai trò nền tảng ngăn ngừa khuếch đại lỗi từ khâu thu thập sang phân tích.</td>
+<td style="text-align: left;"><code>[@ref_116]</code></td>
+<td style="text-align: left;">Sách chuyên khảo</td>
+<td style="text-align: left;"><code>VERIFIED</code></td>
+<td style="text-align: left;">Shortliffe &amp; Cimino (2021), <em>Biomedical Informatics</em> (5th ed.).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nguyên tắc FAIR quy định dữ liệu và siêu dữ liệu phải dễ tìm, truy cập được, liên thông và tái sử dụng.</td>
+<td style="text-align: left;"><code>[@ref_012]</code></td>
+<td style="text-align: left;">Bài báo chuẩn mực</td>
+<td style="text-align: left;"><code>VERIFIED_UNAUDITED</code></td>
+<td style="text-align: left;">Wilkinson et al.&nbsp;(2016), <em>Scientific Data</em>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mô hình bánh xe DAMA-DMBOK2 điều phối 10 miền tri thức quản trị dữ liệu quanh trục tâm Data Governance.</td>
+<td style="text-align: left;"><code>[@ref_014]</code></td>
+<td style="text-align: left;">Sách chuẩn ngành</td>
+<td style="text-align: left;"><code>VERIFIED</code></td>
+<td style="text-align: left;">DAMA International (2017), đã làm sạch metadata khỏi bản ghi ghép nhầm.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Thước đo trưởng thành phân tích HIMSS AMAM gồm 8 cấp độ từ Cấp 0 đến Cấp 7.</td>
+<td style="text-align: left;"><code>[@ref_002]</code></td>
+<td style="text-align: left;">Khung đánh giá tổ chức</td>
+<td style="text-align: left;"><code>BIB_PENDING</code></td>
+<td style="text-align: left;">Giữ cờ <code>[CẦN KIỂM CHỨNG]</code> cho tới khi hoàn tất đối chiếu tài liệu gốc HIMSS.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cơ cấu quản trị dữ liệu y tế hàn lâm 3 tầng tại bệnh viện đại học do AAMC khuyến nghị.</td>
+<td style="text-align: left;"><code>[@ref_015]</code></td>
+<td style="text-align: left;">Báo cáo tổ chức</td>
+<td style="text-align: left;"><code>VERIFIED_UNAUDITED</code></td>
+<td style="text-align: left;">AAMC (2015), áp dụng như mô hình tham chiếu tổ chức.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nguyên tắc quản trị dữ liệu trong Thực hành Lâm sàng Tốt ICH E6(R3).</td>
+<td style="text-align: left;"><code>[@ref_004]</code></td>
+<td style="text-align: left;">Hướng dẫn quốc tế</td>
+<td style="text-align: left;"><code>VERIFIED_UNAUDITED</code></td>
+<td style="text-align: left;">Giữ cờ <code>[CẦN KIỂM CHỨNG: số mục/phụ lục]</code> trong bản chính thức 2025.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mô hình chuyên nghiệp hóa nhân lực nghiên cứu theo 3 hồ sơ Data Steward (Policy, Research, Infrastructure).</td>
+<td style="text-align: left;"><code>[@ref_017]</code></td>
+<td style="text-align: left;">Báo cáo lộ trình</td>
+<td style="text-align: left;"><code>VERIFIED_UNAUDITED</code></td>
+<td style="text-align: left;">Jetten et al.&nbsp;(2021), Chương trình Khoa học Mở Quốc gia Hà Lan (NPOS).</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><em>(Hết Đợt 1 — Tiếp theo ở Đợt 2: Nhánh II Nội dung Nâng cao gồm Mục <code>1.2.</code> Tình huống nghiên cứu &amp; Phân tích thất bại, Mục <code>1.3.</code> Thực hành phòng máy Lab 1, Mục <code>1.4.</code> Cạm bẫy &amp; Thực hành tốt, Mục <code>1.5.</code> Tổng kết &amp; Thuật ngữ mới, Tài liệu tham khảo và Khối Companion Quiz).</em></p>
+<hr>
+</section>
+<section id="chuyên-nghiệp-hóa-nhân-lực-mô-hình-3-hồ-sơ-data-steward-hoàn-chỉnh" class="level3">
+<h3 class="anchored" data-anchor-id="chuyên-nghiệp-hóa-nhân-lực-mô-hình-3-hồ-sơ-data-steward-hoàn-chỉnh">1.1.4. Chuyên nghiệp hóa nhân lực: Mô hình 3 hồ sơ Data Steward (Hoàn chỉnh)</h3>
+<p>Hạ tầng phần mềm hiện đại chỉ phát huy hiệu quả khi được vận hành bởi đội ngũ nhân lực chuyên trách. Dựa trên lộ trình chuyên nghiệp hóa quản trị dữ liệu của Chương trình Khoa học Mở Quốc gia Hà Lan (NPOS) do Jetten và cộng sự (2021) tổng hợp <span class="citation" data-cites="ref_017">(<a href="#ref-ref_017" role="doc-biblioref">Jetten 2021</a>)</span>, hệ thống nhân lực <strong>Chuyên viên quản trị dữ liệu nghiên cứu (<em>Data Steward</em>)</strong> trong y sinh học được phân hóa thành <strong>3 hồ sơ năng lực cốt lõi</strong>, tạo thành cầu nối ba chân giữa pháp lý, chuyên môn y sinh và hạ tầng công nghệ thông tin:</p>
+<section id="hồ-sơ-policy-data-steward-chính-sách-và-tuân-thủ" class="level4">
+<h4 class="anchored" data-anchor-id="hồ-sơ-policy-data-steward-chính-sách-và-tuân-thủ">1.1.4.1. Hồ sơ Policy Data Steward (Chính sách và Tuân thủ)</h4>
+<ul>
+<li><strong>Vai trò trọng tâm:</strong> Xây dựng và rà soát quy chế quản trị dữ liệu cấp cơ sở; giám sát sự tuân thủ đạo đức nghiên cứu, quy định của Hội đồng Đạo đức (IRB/IEC) và pháp luật bảo vệ dữ liệu cá nhân (tham chiếu chi tiết tại <strong>Chương 8</strong> và Phụ lục <em>Sổ cập nhật pháp lý</em> <code>docs/appendices/legal.md</code>).</li>
+<li><strong>Năng lực cốt lõi:</strong> Am hiểu luật y tế, quy trình thẩm định đạo đức, quyền sở hữu trí tuệ đối với dữ liệu nghiên cứu và soạn thảo Thỏa thuận Chuyển giao/Sử dụng Dữ liệu (<em>DTA/DUA</em>).</li>
+<li><strong>Vị trí làm việc:</strong> Văn phòng Quản lý Nghiên cứu Khoa học, Phòng Pháp chế hoặc Ban Thư ký Hội đồng Đạo đức của bệnh viện/viện nghiên cứu.</li>
+</ul>
+</section>
+<section id="hồ-sơ-researchdomain-data-steward-chuyên-môn-y-sinh" class="level4">
+<h4 class="anchored" data-anchor-id="hồ-sơ-researchdomain-data-steward-chuyên-môn-y-sinh">1.1.4.2. Hồ sơ Research/Domain Data Steward (Chuyên môn Y sinh)</h4>
+<ul>
+<li><strong>Vai trò trọng tâm:</strong> Đồng hành trực tiếp cùng nhóm nghiên cứu từ giai đoạn viết đề cương; tư vấn soạn thảo Kế hoạch Quản lý Dữ liệu (DMP), chuẩn hóa từ điển biến số lâm sàng, thiết kế biểu mẫu thu thập điện tử (eCRF) và lựa chọn bộ từ vựng y khoa chuẩn (SNOMED CT, LOINC, ICD-10/11).</li>
+<li><strong>Năng lực cốt lõi:</strong> Có nền tảng đào tạo sau đại học về y sinh học, dịch tễ học hoặc thống kê sinh học; thấu hiểu logic bệnh học và quy trình khám chữa bệnh thực tế.</li>
+<li><strong>Vị trí làm việc:</strong> Gắn trực tiếp với các Bộ môn, Khoa lâm sàng hoặc Trung tâm nghiên cứu lâm sàng.</li>
+</ul>
+</section>
+<section id="hồ-sơ-infrastructure-data-steward-hạ-tầng-và-kỹ-thuật" class="level4">
+<h4 class="anchored" data-anchor-id="hồ-sơ-infrastructure-data-steward-hạ-tầng-và-kỹ-thuật">1.1.4.3. Hồ sơ Infrastructure Data Steward (Hạ tầng và Kỹ thuật)</h4>
+<ul>
+<li><strong>Vai trò trọng tâm:</strong> Thiết kế, triển khai và bảo trì môi trường kỹ thuật phục vụ vòng đời dữ liệu: máy chủ REDCap, cổng giao tiếp API HL7 FHIR, đường ống chuyển đổi dữ liệu ETL sang OMOP CDM, kho lưu trữ số và Môi trường Nghiên cứu Tin cậy (<em>Trusted Research Environment — TRE</em>).</li>
+<li><strong>Năng lực cốt lõi:</strong> Kỹ sư Kỹ thuật Y sinh, Công nghệ Thông tin Y tế hoặc Khoa học Dữ liệu; thành thạo cơ sở dữ liệu quan hệ (SQL), ngôn ngữ lập trình khoa học (Python/R), đóng gói container (Docker) và an toàn thông tin mạng.</li>
+<li><strong>Vị trí làm việc:</strong> Trung tâm Công nghệ Thông tin, Phòng Tin học Y tế hoặc Phòng Thí nghiệm Khoa học Dữ liệu Y sinh.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="nền-tảng-kế-hoạch-quản-lý-dữ-liệu-dmp-và-kiến-trúc-madmp-1" class="level3">
+<h3 class="anchored" data-anchor-id="nền-tảng-kế-hoạch-quản-lý-dữ-liệu-dmp-và-kiến-trúc-madmp-1">1.1.5. Nền tảng Kế hoạch Quản lý Dữ liệu (DMP) và kiến trúc maDMP</h3>
+<section id="phân-biệt-bản-chất-và-mối-liên-kết-bộ-ba-tài-liệu-protocol-dmp-crfecrf-1" class="level4">
+<h4 class="anchored" data-anchor-id="phân-biệt-bản-chất-và-mối-liên-kết-bộ-ba-tài-liệu-protocol-dmp-crfecrf-1">1.1.5.1. Phân biệt bản chất và mối liên kết bộ ba tài liệu: Protocol – DMP – CRF/eCRF</h4>
+<p>Trong thực hành nghiên cứu y sinh, ba tài liệu nền tảng là <strong>Đề cương nghiên cứu (<em>Protocol</em>)</strong>, <strong>Kế hoạch Quản lý Dữ liệu (<em>DMP</em>)</strong> và <strong>Biểu mẫu thu thập thông tin nghiên cứu (<em>CRF/eCRF</em>)</strong> thường xuyên bị nhầm lẫn về ranh giới chức năng. Bảng dưới đây phân định rõ bản chất của từng tài liệu:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Thuộc tính đối chiếu</th>
+<th style="text-align: left;">Đề cương nghiên cứu (<em>Protocol</em>)</th>
+<th style="text-align: left;">Kế hoạch Quản lý Dữ liệu (<em>DMP</em>)</th>
+<th style="text-align: left;">Biểu mẫu thu thập (<em>CRF / eCRF</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Bản chất pháp lý – khoa học</strong></td>
+<td style="text-align: left;">Hợp đồng khoa học và đạo đức lâm sàng của đề tài.</td>
+<td style="text-align: left;">Hợp đồng quản trị kiến trúc dữ liệu, bảo mật và chia sẻ.</td>
+<td style="text-align: left;">Công cụ thu thập dữ liệu chi tiết tại điểm chạm người bệnh.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Câu hỏi cốt lõi cần trả lời</strong></td>
+<td style="text-align: left;"><em>Nghiên cứu giải quyết giả thuyết gì, trên quần thể nào, can thiệp và đánh giá kết cục ra sao?</em></td>
+<td style="text-align: left;"><em>Dữ liệu gồm những loại gì, định dạng nào, lưu trữ ở đâu, chuẩn hóa ra sao và chia sẻ theo điều kiện nào?</em></td>
+<td style="text-align: left;"><em>Mỗi đối tượng nghiên cứu có giá trị biến số cụ thể nào tại từng mốc thời gian thăm khám?</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Đối tượng thẩm định chính</strong></td>
+<td style="text-align: left;">Hội đồng Khoa học, Hội đồng Đạo đức (IRB), Cơ quan quản lý thử nghiệm.</td>
+<td style="text-align: left;">Tổ chức tài trợ nghiên cứu, Data Steward, Bộ phận hạ tầng CNTT.</td>
+<td style="text-align: left;">Bác sĩ nghiên cứu, Điều phối viên lâm sàng (CRC), Giám sát viên (CRA).</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="cầu-nối-lâm-sàng-kỹ-thuật-sự-đồng-bộ-giữa-protocol-dmp-và-ecrf" class="level3 clinical-bridge">
+<h3 class="anchored" data-anchor-id="cầu-nối-lâm-sàng-kỹ-thuật-sự-đồng-bộ-giữa-protocol-dmp-và-ecrf">Cầu nối Lâm sàng – Kỹ thuật: Sự đồng bộ giữa Protocol, DMP và eCRF</h3>
+<p>Một lỗi phổ biến trong các đề tài hợp tác liên ngành là nhóm lâm sàng hoàn tất <em>Protocol</em> và tự thiết kế <em>eCRF</em> trước khi mời nhóm kỹ thuật dữ liệu tham gia viết <em>DMP</em>. Khi đó, các biến số trong <em>eCRF</em> thường thiếu mã định danh chuẩn hoặc không tương thích với lược đồ lưu trữ trong <em>DMP</em>. Nguyên tắc chuẩn mực là: <strong>Protocol định nghĩa câu hỏi khoa học <span class="math inline">\(\rightarrow\)</span> DMP quy định kiến trúc và chuẩn dữ liệu <span class="math inline">\(\rightarrow\)</span> eCRF hiện thực hóa cấu trúc biến số đó ngay từ bản ghi đầu tiên</strong>.</p>
+</section>
+<section id="kế-hoạch-quản-lý-dữ-liệu-máy-đọc-được-machine-actionable-dmp-madmp-1" class="level4">
+<h4 class="anchored" data-anchor-id="kế-hoạch-quản-lý-dữ-liệu-máy-đọc-được-machine-actionable-dmp-madmp-1">1.1.5.2. Kế hoạch quản lý dữ liệu máy đọc được (<em>Machine-Actionable DMP — maDMP</em>)</h4>
+<p>Bản DMP truyền thống thường được soạn thảo dưới dạng tệp văn bản tĩnh (<code>.docx</code> hoặc <code>.pdf</code>), dẫn đến tình trạng tài liệu bị “cất vào ngăn kéo” sau khi được phê duyệt và không thể tự động giao tiếp với các hệ thống công nghệ thông tin của viện/trường.</p>
+<p>Xu hướng hiện đại chuyển dịch sang <strong>Kế hoạch quản lý dữ liệu máy đọc được (<em>Machine-Actionable DMP — maDMP</em>)</strong>, sử dụng cấu trúc dữ liệu chuẩn hóa dạng <strong>JSON</strong> (theo khuyến nghị lược đồ chung của <em>Research Data Alliance — RDA</em>). Nhờ biểu diễn thông tin dưới dạng các cặp khóa–giá trị có định danh chuẩn (ORCID cho nhân sự, DOI cho tập dữ liệu, ROR cho tổ chức), bản <code>maDMP</code> cho phép tự động hóa nhiều quy trình vận hành: - Tự động gửi yêu cầu tới hạ tầng CNTT để cấp phát không gian lưu trữ bảo mật và sao lưu ngay khi đề tài được kích hoạt. - Tự động đồng bộ siêu dữ liệu mô tả đề tài sang các kho lưu trữ công bố (như Zenodo API) khi đến thời hạn chia sẻ dữ liệu, giảm thiểu sai sót do nhập liệu thủ công nhiều lần.</p>
+<hr>
+</section>
+<section id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-1-1" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-1-1">1.1.6. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 1</h3>
+<p>Bảng dưới đây tổng hợp các nhận định định lượng, khung quản trị và chuẩn mực khoa học được trích dẫn trong Chương 1 kèm trạng thái kiểm chứng thư mục:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nhận định / Chuẩn mực khoa học</th>
+<th style="text-align: left;">Khóa trích dẫn</th>
+<th style="text-align: left;">Loại nguồn</th>
+<th style="text-align: left;">Trạng thái đối chiếu</th>
+<th style="text-align: left;">Ghi chú kiểm soát chất lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hơn 70% nhà khoa học trong khảo sát toàn cầu từng thất bại khi tái lập thí nghiệm của đồng nghiệp.</td>
+<td style="text-align: left;"><code>[@ref_033]</code></td>
+<td style="text-align: left;">Bài báo (<em>Nature</em>)</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Bằng chứng thực nghiệm lịch sử làm cơ sở lý luận.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chỉ 6/53 công trình tiền lâm sàng ung thư trọng điểm có thể tái lập khi kiểm chứng độc lập.</td>
+<td style="text-align: left;"><code>[@ref_105]</code></td>
+<td style="text-align: left;">Bài báo (<em>Nature</em>)</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Bằng chứng lịch sử trong nghiên cứu tiền lâm sàng.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tổn thất kinh tế từ nghiên cứu tiền lâm sàng không tái lập được tại Hoa Kỳ ước tính khoảng 28 tỷ USD/năm.</td>
+<td style="text-align: left;"><code>[@ref_106]</code></td>
+<td style="text-align: left;">Bài báo (<em>PLOS Biol</em>)</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Ước tính kinh tế lượng lịch sử, không phải chỉ tiêu hiện hành.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nguyên lý khuếch đại lỗi thượng nguồn và tầm quan trọng của kiến trúc thông tin y sinh ngay từ thiết kế.</td>
+<td style="text-align: left;"><code>[@ref_116]</code></td>
+<td style="text-align: left;">Sách chuyên khảo</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Giáo trình chuẩn mực của Shortliffe &amp; Cimino (2021).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bốn nguyên tắc FAIR (<em>Findable, Accessible, Interoperable, Reusable</em>) định hướng quản trị và chia sẻ dữ liệu khoa học.</td>
+<td style="text-align: left;"><code>[@ref_012]</code></td>
+<td style="text-align: left;">Bài báo (<em>Sci Data</em>)</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Nền tảng xuyên suốt các giai đoạn vòng đời dữ liệu.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mô hình bánh xe quản trị dữ liệu DAMA-DMBOK2 gồm trục tâm Data Governance và 10 miền tri thức chức năng.</td>
+<td style="text-align: left;"><code>[@ref_014]</code></td>
+<td style="text-align: left;">Sách chuẩn ngành</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Đã làm sạch hồ sơ thẩm định <code>ch01-dama2017-dmbok2.md</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Thước đo trưởng thành phân tích y tế HIMSS AMAM gồm 8 cấp độ (Cấp 0 – Cấp 7).</td>
+<td style="text-align: left;"><code>[@ref_002]</code></td>
+<td style="text-align: left;">Khung tổ chức</td>
+<td style="text-align: left;"><code>BIB_PENDING</code></td>
+<td style="text-align: left;">Giữ cờ kiểm chứng nguồn gốc thư mục gốc HIMSS.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cơ cấu quản trị dữ liệu 3 tầng tại bệnh viện đại học (Điều hành, Chiến lược, Chiến thuật).</td>
+<td style="text-align: left;"><code>[@ref_015]</code></td>
+<td style="text-align: left;">Báo cáo AAMC</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Mô hình tổ chức tham chiếu cho y học hàn lâm.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nguyên tắc quản trị dữ liệu xuyên suốt vòng đời thử nghiệm lâm sàng trong ICH E6(R3) GCP.</td>
+<td style="text-align: left;"><code>[@ref_004]</code></td>
+<td style="text-align: left;">Hướng dẫn quốc tế</td>
+<td style="text-align: left;">Cần đối chiếu mục</td>
+<td style="text-align: left;">Giữ cờ kiểm chứng số mục/phụ lục cụ thể của bản R3.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mô hình 3 hồ sơ nhân lực Data Steward (<em>Policy, Research, Infrastructure</em>) trong khoa học mở.</td>
+<td style="text-align: left;"><code>[@ref_017]</code></td>
+<td style="text-align: left;">Báo cáo NPOS</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Nền tảng phân công nhân sự quản trị dữ liệu nghiên cứu.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chính sách NIH DMSP yêu cầu bản kế hoạch <span class="math inline">\(\le 2\)</span> trang gồm 6 thành tố cốt lõi cho mọi đề tài tạo dữ liệu.</td>
+<td style="text-align: left;"><code>[@ref_007]</code>, <code>[@ref_008]</code></td>
+<td style="text-align: left;">Chính sách tài trợ</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Thông tri cập nhật 2026 (<code>[@ref_005]</code>) đang <code>CONTENT_PENDING</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study">1.2. Tình huống nghiên cứu và phân tích thất bại <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="tình-huống-minh-họa-sự-cố-rút-bài-liên-quan-đến-cơ-sở-dữ-liệu-surgisphere-2020" class="level3">
+<h3 class="anchored" data-anchor-id="tình-huống-minh-họa-sự-cố-rút-bài-liên-quan-đến-cơ-sở-dữ-liệu-surgisphere-2020">1.2.1. Tình huống minh họa: Sự cố rút bài liên quan đến cơ sở dữ liệu Surgisphere (2020)</h3>
+<section id="bối-cảnh-công-bố-và-cuộc-khủng-hoảng-xác-minh-nguồn-gốc-dữ-liệu-thô" class="level4">
+<h4 class="anchored" data-anchor-id="bối-cảnh-công-bố-và-cuộc-khủng-hoảng-xác-minh-nguồn-gốc-dữ-liệu-thô">1.2.1.1. Bối cảnh công bố và cuộc khủng hoảng xác minh nguồn gốc dữ liệu thô</h4>
+<p>Trong giai đoạn đầu của đại dịch COVID-19 vào tháng 5 năm 2020, hai công trình nghiên cứu quan sát đa quốc gia với quy mô dữ liệu lớn được công bố trên hai tạp chí y khoa hàng đầu thế giới: 1. Nghiên cứu đăng trên tạp chí <em>The Lancet</em> phân tích dữ liệu của khoảng 96.000 bệnh nhân COVID-19 nhập viện tại hàng trăm cơ sở y tế trên nhiều châu lục về hiệu quả và độ an toàn của thuốc Hydroxychloroquine <span class="citation" data-cites="ref_107">(<a href="#ref-ref_107" role="doc-biblioref">R. Mehra M. R. 2020</a>)</span>. 2. Nghiên cứu đăng trên tạp chí <em>The New England Journal of Medicine (NEJM)</em> phân tích dữ liệu của khoảng 8.900 bệnh nhân về mối liên hệ giữa thuốc tim mạch (nhóm ức chế men chuyển ACEi và chẹn thụ thể angiotensin ARB) với tỷ lệ tử vong do COVID-19 <span class="citation" data-cites="ref_108">(<a href="#ref-ref_108" role="doc-biblioref">D. Mehra M. R. 2020</a>)</span>.</p>
+<p>Cả hai công trình đều sử dụng dữ liệu trích xuất từ hệ thống tổng hợp hồ sơ bệnh án điện tử quốc tế do công ty <strong>Surgisphere</strong> cung cấp. Ngay sau khi xuất bản, hàng trăm nhà dịch tễ học, bác sĩ lâm sàng và chuyên gia thống kê trên toàn cầu đã chỉ ra hàng loạt điểm bất hợp lý nghiêm trọng trong các bảng số liệu công bố (như tỷ lệ tử vong đồng nhất bất thường giữa các châu lục, liều lượng thuốc vượt ngưỡng cho phép tại Hoa Kỳ, và số ca bệnh tại một số quốc gia vượt quá tổng số ca nhiễm chính thức được ghi nhận tại thời điểm đó).</p>
+</section>
+<section id="phân-tích-thất-bại-failure-analysis-và-bài-học-kiểm-toán-độc-lập" class="level4">
+<h4 class="anchored" data-anchor-id="phân-tích-thất-bại-failure-analysis-và-bài-học-kiểm-toán-độc-lập">1.2.1.2. Phân tích thất bại (<em>Failure Analysis</em>) và bài học kiểm toán độc lập</h4>
+<p>Khi hội đồng biên tập của hai tạp chí yêu cầu tiến hành kiểm toán độc lập (<em>independent third-party audit</em>) đối với bộ dữ liệu gốc, đơn vị cung cấp dữ liệu đã từ chối chuyển giao dữ liệu thô và thỏa thuận chia sẻ dữ liệu với các bệnh viện nguồn với lý do ràng buộc bảo mật khách hàng. Do các đồng tác giả lâm sàng không thể trực tiếp tiếp cận và xác minh tính xác thực của dữ liệu thô, cả hai bài báo buộc phải rút lại (<em>retraction</em>) vào tháng 6 năm 2020 <span class="citation" data-cites="ref_107 ref_108">(<a href="#ref-ref_107" role="doc-biblioref">R. Mehra M. R. 2020</a>; <a href="#ref-ref_108" role="doc-biblioref">D. Mehra M. R. 2020</a>)</span>.</p>
+</section>
+</section>
+<section id="phân-tích-thất-bại-failure-analysis-bốn-đứt-gãy-rdm-trong-sự-cố-surgisphere" class="level3 advanced-case">
+<h3 class="anchored" data-anchor-id="phân-tích-thất-bại-failure-analysis-bốn-đứt-gãy-rdm-trong-sự-cố-surgisphere">Phân tích thất bại (Failure Analysis): Bốn đứt gãy RDM trong sự cố Surgisphere</h3>
+<ol type="1">
+<li><strong>Đứt gãy phả hệ dữ liệu (<em>Data Provenance</em>):</strong> Nhóm tác giả công bố kết quả nhưng không nắm giữ bản đồ ánh xạ nguồn gốc dữ liệu từ từng bệnh viện cụ thể và không có bản ghi nhật ký trích xuất (ETL logs).</li>
+<li><strong>Thiếu vắng kiểm định tính hợp lý (<em>Plausibility Check</em>):</strong> Các chỉ số lâm sàng và nhân khẩu học không được chạy qua quy trình kiểm định chất lượng tự động trước khi phân tích thống kê.</li>
+<li><strong>Lạm dụng rào cản bảo mật để né tránh kiểm toán:</strong> Bảo vệ quyền riêng tư người bệnh không đồng nghĩa với việc đóng kín khả năng kiểm chứng khoa học; các Môi trường Nghiên cứu Tin cậy (TRE) cho phép kiểm toán viên độc lập xác minh dữ liệu tại chỗ mà không làm rò rỉ định danh bệnh nhân.</li>
+<li><strong>Trách nhiệm giải trình của tác giả:</strong> Mọi thành viên trong nhóm nghiên cứu — đặc biệt là các nhà nghiên cứu lâm sàng đứng tên công bố — phải chịu trách nhiệm liên đới về tính toàn vẹn của dữ liệu làm cơ sở cho kết luận khoa học.</li>
+</ol>
+</section>
+<hr>
+<section id="liên-kết-thực-tiễn-vận-hành-vòng-đời-dữ-liệu-lâm-sàng-trong-nghiên-cứu-da-liễu" class="level3">
+<h3 class="anchored" data-anchor-id="liên-kết-thực-tiễn-vận-hành-vòng-đời-dữ-liệu-lâm-sàng-trong-nghiên-cứu-da-liễu">1.2.2. Liên kết thực tiễn: Vận hành vòng đời dữ liệu lâm sàng trong nghiên cứu da liễu</h3>
+<p>Để đối chiếu cách thức áp dụng thực tế vòng đời dữ liệu 7 giai đoạn (từ lập kế hoạch DMSP, thiết kế từ điển biến số lâm sàng, chuẩn hóa dữ liệu dọc qua nhiều lần tái khám đến kiểm soát chất lượng) trong bối cảnh nghiên cứu y sinh tại Việt Nam, độc giả tham khảo chi tiết tại <strong>Phụ lục <code>docs/appendices/case-study-drmayday.md</code></strong> (<em>Case Study: Quản trị dữ liệu cho dự án nghiên cứu bệnh mày đay mạn tính tại Bệnh viện Da liễu Trung ương</em>).</p>
+<p>Phụ lục này thuộc phân lớp <strong><code>[Sổ cập nhật]</code></strong>, lưu giữ toàn bộ thông số vận hành, cấu trúc bảng loại dữ liệu và nhật ký cập nhật tiến độ thực tế của dự án nghiên cứu, giúp phần nội dung nền tảng của Chương 1 giữ được tính khái quát và ổn định lâu dài.</p>
+<hr>
+</section>
+</section>
+<section id="thực-hành-phòng-máy-lab-1-soạn-thảo-dmsp-chuẩn-quốc-tế-trên-dmptool-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="thực-hành-phòng-máy-lab-1-soạn-thảo-dmsp-chuẩn-quốc-tế-trên-dmptool-nâng-cao-case-study">1.3. Thực hành phòng máy (Lab 1): Soạn thảo DMSP chuẩn quốc tế trên DMPTool <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="khung-tham-chiếu-chính-sách-nhà-tài-trợ-quốc-tế" class="level3">
+<h3 class="anchored" data-anchor-id="khung-tham-chiếu-chính-sách-nhà-tài-trợ-quốc-tế">1.3.1. Khung tham chiếu chính sách nhà tài trợ quốc tế</h3>
+<p>Trong nghiên cứu y sinh hiện đại, bản Kế hoạch Quản lý và Chia sẻ Dữ liệu (DMP/DMSP) không chỉ là tài liệu quản trị nội bộ mà còn là điều kiện bắt buộc khi nộp hồ sơ xin tài trợ nghiên cứu quốc tế.</p>
+</section>
+<section id="theo-dõi-biến-động-mẫu-biểu-nhà-tài-trợ-tại-sổ-cập-nhật" class="level3 living-update">
+<h3 class="anchored" data-anchor-id="theo-dõi-biến-động-mẫu-biểu-nhà-tài-trợ-tại-sổ-cập-nhật">Theo dõi biến động mẫu biểu nhà tài trợ tại Sổ cập nhật</h3>
+<p>Các yêu cầu về độ dài tối đa, giới hạn số từ từng mục và danh mục câu hỏi chi tiết của các tổ chức tài trợ nghiên cứu (NIH, Horizon Europe, Wellcome Trust) được cập nhật định kỳ mỗi 6 tháng. Độc giả cần đối chiếu phiên bản biểu mẫu hiện hành tại <strong>Phụ lục Sổ cập nhật mẫu nhà tài trợ</strong> (<code>docs/appendices/funder-templates.md</code>) trước khi nộp hồ sơ thực tế.</p>
+</section>
+<section id="chính-sách-nih-dmsp-và-6-thành-tố-bắt-buộc" class="level4">
+<h4 class="anchored" data-anchor-id="chính-sách-nih-dmsp-và-6-thành-tố-bắt-buộc">1.3.1.1. Chính sách NIH DMSP và 6 thành tố bắt buộc</h4>
+<p>Theo chính sách quản lý và chia sẻ dữ liệu của Viện Y tế Quốc gia Hoa Kỳ (<em>National Institutes of Health — NIH</em>, có hiệu lực từ ngày 25/01/2023) <span class="citation" data-cites="ref_007 ref_008">(<a href="#ref-ref_007" role="doc-biblioref">Health. 2020a</a>, <a href="#ref-ref_008" role="doc-biblioref">2020b</a>)</span>, mọi đề xuất tài trợ tạo ra dữ liệu khoa học đều phải đính kèm bản DMSP dài không quá 2 trang, giải trình đầy đủ 6 thành tố cốt lõi: 1. <strong>Loại dữ liệu (<em>Data Type</em>):</strong> Mô tả định dạng tệp (<code>.csv</code>, <code>.dcm</code>, <code>.fastq</code>, <code>.json</code>), khối lượng ước tính, mức độ tổng hợp dữ liệu và phân tách rõ dữ liệu thô với dữ liệu đã xử lý. 2. <strong>Công cụ, Phần mềm và Mã nguồn liên quan (<em>Related Tools, Software, Code</em>):</strong> Liệt kê phần mềm chuyên dụng hoặc mã nguồn mở (Python, R, REDCap, Docker) cần thiết để đọc, xử lý và tái lập kết quả. 3. <strong>Tiêu chuẩn dữ liệu (<em>Standards</em>):</strong> Khai báo các chuẩn cấu trúc dữ liệu (CDISC SDTM, HL7 FHIR, OMOP CDM), chuẩn siêu dữ liệu (DataCite, Schema.org) và bộ từ vựng y khoa (SNOMED CT, LOINC, ICD-10). 4. <strong>Bảo tồn dữ liệu, Kho lưu trữ và Thời hạn chia sẻ (<em>Data Preservation, Repositories, Timelines</em>):</strong> Chỉ định kho lưu trữ uy tín (như PhysioNet, Zenodo, NCBI GEO, dbGaP) có cấp định danh số vĩnh viễn (DOI/PID) và cam kết mốc thời gian công bố dữ liệu (chậm nhất tại thời điểm bài báo xuất bản hoặc khi kết thúc thời hạn tài trợ). 5. <strong>Hạn chế tiếp cận, Ràng buộc đạo đức và Bảo vệ quyền riêng tư (<em>Access, Distribution, or Reuse Considerations</em>):</strong> Trình bày phương pháp khử định danh, sự đồng thuận của người tham gia nghiên cứu (<em>Informed Consent</em>), cơ chế kiểm soát truy cập và tuân thủ quy định pháp luật hiện hành (đối chiếu <strong>Chương 8</strong> và Phụ lục <code>docs/appendices/legal.md</code>). 6. <strong>Giám sát và Thực thi Kế hoạch (<em>Oversight of Data Management and Sharing</em>):</strong> Xác định rõ cá nhân chịu trách nhiệm giám sát thực thi và tần suất rà soát bản DMSP (Chủ nhiệm đề tài và <em>Data Steward</em>).</p>
+<p><em>(Ghi chú kiểm chứng: Thông tri cập nhật năm 2026 <code>NOT-OD-26-046</code> của NIH [<code>@ref_005</code>] đang được theo dõi đối chiếu tại Phụ lục <code>funder-templates.md</code>).</em></p>
+</section>
+<section id="chính-sách-quản-lý-dữ-liệu-mở-horizon-europe" class="level4">
+<h4 class="anchored" data-anchor-id="chính-sách-quản-lý-dữ-liệu-mở-horizon-europe">1.3.1.2. Chính sách quản lý dữ liệu mở Horizon Europe</h4>
+<p>Chương trình khung nghiên cứu và đổi mới sáng tạo <strong>Horizon Europe</strong> của Liên minh châu Âu áp dụng nguyên tắc cốt lõi: <em>“Càng mở càng tốt, chỉ đóng khi cần thiết”</em> (<em>As open as possible, as closed as necessary</em>) <span class="citation" data-cites="ref_003">(<a href="#ref-ref_003" role="doc-biblioref">Commission. n.d.</a>)</span> <code>[CẦN KIỂM CHỨNG: đối chiếu nguồn thư mục chính thức]</code>. Các dự án phải nộp bản DMP sơ bộ cùng hồ sơ đăng ký, hoàn thiện bản DMP chi tiết chậm nhất vào tháng thứ 6 của dự án và cập nhật định kỳ theo từng giai đoạn đánh giá giữa kỳ và cuối kỳ.</p>
+<hr>
+</section>
+<section id="bối-cảnh-đề-tài-mô-phỏng-và-quy-trình-triển-khai-từng-bước-trên-dmptool" class="level3">
+<h3 class="anchored" data-anchor-id="bối-cảnh-đề-tài-mô-phỏng-và-quy-trình-triển-khai-từng-bước-trên-dmptool">1.3.2. Bối cảnh đề tài mô phỏng và quy trình triển khai từng bước trên DMPTool</h3>
+<section id="đặc-tả-đề-bài-tình-huống-giả-định-minh-họa" class="level4">
+<h4 class="anchored" data-anchor-id="đặc-tả-đề-bài-tình-huống-giả-định-minh-họa">1.3.2.1. Đặc tả đề bài tình huống giả định minh họa</h4>
+<blockquote class="blockquote">
+<p><strong>Lưu ý đạo đức dữ liệu:</strong> Bài thực hành dưới đây sử dụng hoàn toàn <strong>tình huống nghiên cứu giả định mô phỏng</strong>, không sử dụng thông tin định danh cá nhân hay hồ sơ bệnh án thật của người bệnh.</p>
+</blockquote>
+<ul>
+<li><strong>Bối cảnh:</strong> Bạn đảm nhiệm vai trò <em>Research Data Steward</em> cho một đề tài nghiên cứu giả định đa trung tâm tại Việt Nam: <em>“Xây dựng bộ dữ liệu lâm sàng và hình ảnh chuẩn hóa phục vụ sàng lọc tổn thương da liễu bằng học sâu”</em>.</li>
+<li><strong>Đặc điểm dữ liệu dự kiến:</strong> (i) Dữ liệu lâm sàng có cấu trúc thu thập qua hệ thống REDCap (xuất định dạng <code>.csv</code> và từ điển dữ liệu <code>.csv</code>, quy mô khoảng 1.200 bản ghi tổng hợp); (ii) Dữ liệu hình ảnh tổn thương da chụp chuẩn hóa ánh sáng (định dạng <code>.jpg</code> / <code>.dcm</code>, khoảng 3.600 ảnh đã cắt bỏ vùng nhận diện khuôn mặt và xóa siêu dữ liệu EXIF/DICOM định danh).</li>
+</ul>
+</section>
+<section id="quy-trình-5-bước-cấu-hình-và-xuất-bản-dmsp-trên-dmptool" class="level4">
+<h4 class="anchored" data-anchor-id="quy-trình-5-bước-cấu-hình-và-xuất-bản-dmsp-trên-dmptool">1.3.2.2. Quy trình 5 bước cấu hình và xuất bản DMSP trên DMPTool</h4>
+<ol type="1">
+<li><strong>Bước 1 — Khởi tạo tài khoản định danh học thuật:</strong> Truy cập cổng trực tuyến <code>https://dmptool.org</code>, đăng nhập bằng tài khoản tổ chức hoặc liên kết trực tiếp với mã định danh nhà nghiên cứu <strong>ORCID</strong>.</li>
+<li><strong>Bước 2 — Khai báo thông tin đề tài và lựa chọn mẫu tài trợ:</strong> Nhấn <em>Create Plan</em>, nhập tên đề tài mô phỏng, chọn tổ chức tài trợ tham chiếu (ví dụ: <em>National Institutes of Health (NIH)</em>) và lựa chọn mẫu biểu mẫu chuẩn hiện hành theo hướng dẫn tại Phụ lục <code>docs/appendices/funder-templates.md</code>.</li>
+<li><strong>Bước 3 — Phân quyền cộng tác liên ngành (<em>Collaborators</em>):</strong> Mời các thành viên giả định tham gia biên soạn chung với phân quyền rõ ràng: Bác sĩ lâm sàng (quyền <em>Editor</em> phụ trách mô tả biến số lâm sàng), Kỹ sư dữ liệu (quyền <em>Editor</em> phụ trách chuẩn dữ liệu và kho lưu trữ), và Cán bộ pháp chế/IRB (quyền <em>Commenter</em> thẩm định điều khoản quyền riêng tư).</li>
+<li><strong>Bước 4 — Hoàn thiện nội dung 6 thành tố DMSP:</strong> Điền súc tích, định lượng và có căn cứ kỹ thuật cho từng mục:
+<ul>
+<li><em>Data Type:</em> Khai báo rõ định dạng mở không độc quyền (<code>.csv</code>, <code>.json</code>, <code>.dcm</code>), dung lượng ước tính (~15 GB) và cấu trúc thư mục theo chuẩn RO-Crate.</li>
+<li><em>Standards:</em> Áp dụng từ điển biến số REDCap ánh xạ sang OMOP CDM và thuật ngữ SNOMED CT.</li>
+<li><em>Repositories:</em> Đề xuất lưu trữ dữ liệu đã khử định danh và mã nguồn phân tích trên <strong>Zenodo</strong> (cấp DOI vĩnh viễn) với cơ chế truy cập có kiểm soát (<em>Restricted Access</em> yêu cầu ký DTA).</li>
+</ul></li>
+<li><strong>Bước 5 — Kiểm tra hoàn thiện và xuất bản (<code>Download</code>):</strong> Sử dụng tính năng xuất tệp của DMPTool để tải về đồng thời 2 định dạng: bản đọc thẩm định (<code>.pdf</code>) và bản cấu trúc máy đọc được (<code>.json</code> theo chuẩn RDA DMP Common Standard) lưu vào thư mục <code>labs/ch01_dmptool/</code>.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="mẫu-cấu-trúc-dữ-liệu-madmp-dạng-json-tối-giản" class="level3">
+<h3 class="anchored" data-anchor-id="mẫu-cấu-trúc-dữ-liệu-madmp-dạng-json-tối-giản">1.3.3. Mẫu cấu trúc dữ liệu maDMP dạng JSON tối giản</h3>
+<p>Dưới đây là cấu trúc một tệp <code>madmp_sample.json</code> tuân theo lược đồ chuẩn hóa của RDA, giúp hệ thống phần mềm tự động đọc và xác thực thông tin quản trị dữ liệu của đề tài:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"dmp"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"title"</span><span class="fu">:</span> <span class="st">"DMSP Mo phong: Du lieu lam sang va hinh anh da lieu chuan hoa AI-Ready"</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"created"</span><span class="fu">:</span> <span class="st">"2026-11-27T08:00:00Z"</span><span class="fu">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"modified"</span><span class="fu">:</span> <span class="st">"2026-11-27T09:30:00Z"</span><span class="fu">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"language"</span><span class="fu">:</span> <span class="st">"vie"</span><span class="fu">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ethical_issues_exist"</span><span class="fu">:</span> <span class="st">"yes"</span><span class="fu">,</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ethical_issues_description"</span><span class="fu">:</span> <span class="st">"Du lieu lam sang va hinh anh y te nhay cam; yeu cau phe duyet IRB va khu dinh danh truoc khi chia se."</span><span class="fu">,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"contact"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"name"</span><span class="fu">:</span> <span class="st">"Hoang Quang Huy"</span><span class="fu">,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"mbox"</span><span class="fu">:</span> <span class="st">"huy.hoangquang@hust.edu.vn"</span><span class="fu">,</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"contact_id"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"orcid"</span><span class="fu">,</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"identifier"</span><span class="fu">:</span> <span class="st">"https://orcid.org/0000-0002-4603-1297"</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"dataset"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>      <span class="fu">{</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"title"</span><span class="fu">:</span> <span class="st">"Tap du lieu lam sang doc va hinh anh ton thuong da da khu dinh danh"</span><span class="fu">,</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"dataset"</span><span class="fu">,</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"personal_data"</span><span class="fu">:</span> <span class="st">"yes"</span><span class="fu">,</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"sensitive_data"</span><span class="fu">:</span> <span class="st">"yes"</span><span class="fu">,</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"data_quality_assurance"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Kiem dinh quy tac nhap lieu thoi gian thuc tren REDCap (ALCOA+)"</span><span class="ot">,</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Kiem tra toan ven cau truc va tinh hop ly lam sang theo khung Kahn"</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"distribution"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>          <span class="fu">{</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"title"</span><span class="fu">:</span> <span class="st">"Goi du lieu chuan hoa RO-Crate tren Zenodo"</span><span class="fu">,</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"format"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"text/csv"</span><span class="ot">,</span> <span class="st">"application/ld+json"</span><span class="ot">,</span> <span class="st">"image/jpeg"</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"byte_size"</span><span class="fu">:</span> <span class="dv">16106127360</span><span class="fu">,</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"data_access"</span><span class="fu">:</span> <span class="st">"shared"</span><span class="fu">,</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"license"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>              <span class="fu">{</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>                <span class="dt">"license_ref"</span><span class="fu">:</span> <span class="st">"https://creativecommons.org/licenses/by-nc-sa/4.0/"</span><span class="fu">,</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>                <span class="dt">"start_date"</span><span class="fu">:</span> <span class="st">"2027-12-31"</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>              <span class="fu">}</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>            <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>            <span class="dt">"host"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>              <span class="dt">"title"</span><span class="fu">:</span> <span class="st">"Zenodo Repository"</span><span class="fu">,</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>              <span class="dt">"url"</span><span class="fu">:</span> <span class="st">"https://zenodo.org"</span><span class="fu">,</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>              <span class="dt">"pid_system"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"doi"</span><span class="ot">]</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>          <span class="fu">}</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>        <span class="ot">]</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Đoạn mã Python dưới đây (<code>labs/ch01_dmptool/validate_madmp.py</code>) kiểm chứng tính hợp lệ cấu trúc của tệp <code>madmp_sample.json</code> trước khi tích hợp vào quy trình tự động hóa:</p>
+<pre class="text"><code>import json
+from pathlib import Path
+
+def validate_madmp(file_path: str) -&gt; dict:
+    """Kiểm tra các trường bắt buộc của tệp maDMP theo lược đồ tối giản RDA."""
+    path = Path(file_path)
+    if not path.exists():
+        raise FileNotFoundError(f"Không tìm thấy tệp maDMP tại: {file_path}")
+
+    with path.open("r", encoding="utf-8") as f:
+        payload = json.load(f)
+
+    dmp = payload.get("dmp", {})
+    required_keys = ["title", "created", "contact", "ethical_issues_exist", "dataset"]
+    missing_keys = [k for k in required_keys if k not in dmp or not dmp[k]]
+
+    datasets = dmp.get("dataset", [])
+    has_pid = all(
+        "doi" in dist.get("host", {}).get("pid_system", [])
+        for ds in datasets
+        for dist in ds.get("distribution", [])
+    )
+
+    return {
+        "valid_structure": len(missing_keys) == 0,
+        "missing_keys": missing_keys,
+        "dataset_count": len(datasets),
+        "doi_configured": has_pid
+    }
+
+# Chạy kiểm thử mẫu trên dữ liệu cấu hình mô phỏng
+if __name__ == "__main__":
+    # Tạo tệp tạm để minh họa chạy độc lập
+    sample_data = {
+        "dmp": {
+            "title": "DMSP Mo phong",
+            "created": "2026-11-27T08:00:00Z",
+            "contact": {"name": "Research Data Steward"},
+            "ethical_issues_exist": "yes",
+            "dataset": [{"distribution": [{"host": {"pid_system": ["doi"]}}]}]
+        }
+    }
+    Path("madmp_test.json").write_text(json.dumps(sample_data), encoding="utf-8")
+    print(validate_madmp("madmp_test.json"))</code></pre>
+<hr>
+</section>
+<section id="bảng-tiêu-chí-tự-đối-chiếu-kết-quả-thực-hành-lab-1-thang-điểm-20" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-tiêu-chí-tự-đối-chiếu-kết-quả-thực-hành-lab-1-thang-điểm-20">1.3.4. Bảng tiêu chí tự đối chiếu kết quả thực hành Lab 1 (Thang điểm 20)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tiêu chí đánh giá</th>
+<th style="text-align: left;">Mô tả mức độ đạt chuẩn kỹ thuật</th>
+<th style="text-align: center;">Điểm tối đa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Tính đầy đủ các thành tố DMSP</strong></td>
+<td style="text-align: left;">Giải trình đủ 6 thành tố cốt lõi của DMSP (Loại dữ liệu, Công cụ/Mã nguồn, Tiêu chuẩn, Kho lưu trữ/Thời hạn, Quyền riêng tư/Đạo đức, Giám sát thực thi) với số liệu định lượng cụ thể.</td>
+<td style="text-align: center;"><strong>6 điểm</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Lựa chọn tiêu chuẩn và định dạng mở</strong></td>
+<td style="text-align: left;">Sử dụng định dạng tệp mở không độc quyền (<code>.csv</code>, <code>.json</code>, <code>.dcm</code>) và ánh xạ rõ bộ từ vựng y khoa chuẩn (SNOMED CT, LOINC) thay vì mã hóa tự phát.</td>
+<td style="text-align: center;"><strong>4 điểm</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Kho lưu trữ và định danh vĩnh viễn</strong></td>
+<td style="text-align: left;">Chỉ định kho lưu trữ số uy tín (Zenodo, PhysioNet…) có hỗ trợ cấp DOI cố định và thiết lập cơ chế phân quyền truy cập phù hợp với dữ liệu nhạy cảm.</td>
+<td style="text-align: center;"><strong>4 điểm</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. Phương án bảo vệ quyền riêng tư &amp; Đạo đức</strong></td>
+<td style="text-align: left;">Nêu rõ quy trình khử định danh trước chia sẻ, yêu cầu phê duyệt của Hội đồng Đạo đức (IRB) và điều khoản ràng buộc DTA/DUA.</td>
+<td style="text-align: center;"><strong>4 điểm</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>5. Xuất bản định dạng máy đọc được</strong></td>
+<td style="text-align: left;">Xuất thành công tệp <code>maDMP</code> dạng <code>.json</code> và vượt qua kiểm thử cấu trúc bằng script Python không phát sinh lỗi thiếu trường bắt buộc.</td>
+<td style="text-align: center;"><strong>2 điểm</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Tổng điểm tự đối chiếu</strong></td>
+<td style="text-align: left;"><em>(Mức đạt yêu cầu thực hành khuyến nghị: <span class="math inline">\(\ge 16/20\)</span> điểm)</em></td>
+<td style="text-align: center;"><strong>20 điểm</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study">1.4. Cạm bẫy, thực hành tốt và hướng mở <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" class="level3">
+<h3 class="anchored" data-anchor-id="đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị">1.4.1. Đối chiếu 6 cặp cạm bẫy thường gặp và thực hành tốt khuyến nghị</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">STT</th>
+<th style="text-align: left;">Cạm bẫy thường gặp (<em>Pitfalls</em>)</th>
+<th style="text-align: left;">Hệ quả trong nghiên cứu</th>
+<th style="text-align: left;">Thực hành tốt khuyến nghị (<em>Best Practices</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>Viết DMP mang tính hình thức đối phó</strong> sau khi đã hoàn tất thu thập dữ liệu hoặc chỉ sao chép mẫu chung chung.</td>
+<td style="text-align: left;">Dữ liệu thu thập thiếu siêu dữ liệu, không tương thích với chuẩn kho lưu trữ khi công bố bài báo.</td>
+<td style="text-align: left;">Soạn thảo DMP song hành với <em>Protocol</em> ngay từ giai đoạn thiết kế đề cương và cập nhật định kỳ mỗi 6 tháng.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>Nhầm lẫn “Dữ liệu mở” (<em>Open Data</em>) với “Dữ liệu FAIR” (<em>FAIR Data</em>)</strong> trong nghiên cứu lâm sàng.</td>
+<td style="text-align: left;">Gây lo ngại rò rỉ bí mật người bệnh khiến nhóm nghiên cứu đóng kín hoàn toàn dữ liệu, hoặc ngược lại đăng tải dữ liệu thô vi phạm quyền riêng tư.</td>
+<td style="text-align: left;">Áp dụng nguyên tắc <em>“Mở tối đa trong phạm vi an toàn, đóng có kiểm soát khi cần thiết”</em>; công bố siêu dữ liệu mở kèm quy trình cấp quyền truy cập có kiểm soát (<em>Controlled Access</em>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: left;"><strong>Phó mặc toàn bộ việc quản lý dữ liệu cho bộ phận CNTT</strong> (<em>Góc nhìn Lâm sàng</em>) hoặc <strong>tự ý thiết kế biến số không hỏi ý kiến bác sĩ</strong> (<em>Góc nhìn Kỹ thuật</em>).</td>
+<td style="text-align: left;">Hệ thống lưu trữ vững chắc nhưng cấu trúc biến số sai lệch về mặt bệnh học lâm sàng, không thể phân tích dịch tễ.</td>
+<td style="text-align: left;">Thiết lập cơ chế phối hợp liên ngành chặt chẽ giữa <em>Research Data Steward</em> (khối lâm sàng) và <em>Infrastructure Data Steward</em> (khối kỹ thuật).</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: left;"><strong>Lưu trữ dữ liệu gốc và khóa giải mã định danh trên cùng một máy tính cá nhân hoặc ổ cứng di động.</strong></td>
+<td style="text-align: left;">Nguy cơ mất trắng dữ liệu khi hỏng thiết bị hoặc lộ toàn bộ danh tính bệnh nhân khi thất lạc máy tính.</td>
+<td style="text-align: left;">Lưu trữ tập trung trên máy chủ bảo mật của tổ chức có sao lưu tự động theo quy tắc <code>3-2-1</code> và tách biệt hoàn toàn bảng khóa giải mã định danh.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: left;"><strong>Quên đưa điều khoản chia sẻ dữ liệu thứ cấp vào Phiếu chấp thuận tham gia nghiên cứu (<em>Informed Consent</em>).</strong></td>
+<td style="text-align: left;">Không thể chia sẻ dữ liệu cho cộng đồng khoa học hoặc hợp tác nghiên cứu AI về sau dù đã khử định danh.</td>
+<td style="text-align: left;">Tích hợp sẵn điều khoản cho phép lưu trữ và tái sử dụng dữ liệu đã khử định danh cho mục đích nghiên cứu khoa học trong mẫu <em>Informed Consent</em> trình IRB phê duyệt ngay từ đầu.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>6</strong></td>
+<td style="text-align: left;"><strong>Không dự toán ngân sách cho việc làm sạch, chuẩn hóa và lưu trữ dữ liệu dài hạn.</strong></td>
+<td style="text-align: left;">Thiếu kinh phí duy trì kho lưu trữ hoặc thuê nhân lực chuẩn hóa dữ liệu ở giai đoạn cuối dự án.</td>
+<td style="text-align: left;">Đưa chi phí quản trị dữ liệu, lưu trữ đám mây/máy chủ và nhân sự <em>Data Steward</em> vào dự toán kinh phí chính thức của đề tài.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" class="level3">
+<h3 class="anchored" data-anchor-id="giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở">1.4.2. Giới hạn hiện tại và hướng nghiên cứu mở</h3>
+<ol type="1">
+<li><strong>Giới hạn về tính tự động hóa của DMP tại Việt Nam:</strong> Phần lớn các cơ sở nghiên cứu y sinh trong nước hiện vẫn sử dụng biểu mẫu thuyết minh đề tài dạng văn bản tĩnh, chưa có hạ tầng kết nối tự động giữa hệ thống quản lý đề tài của cơ quan chủ quản với kho lưu trữ dữ liệu và hệ thống bệnh án điện tử (EMR).</li>
+<li><strong>Hướng nghiên cứu mở:</strong>
+<ul>
+<li><strong>Tích hợp <code>maDMP</code> với luồng dữ liệu tự động (<em>Automated RDM Workflows</em>):</strong> Nghiên cứu xây dựng các giao diện lập trình ứng dụng (API) kết nối trực tiếp tệp cấu hình <code>maDMP</code> với nền tảng REDCap và kho lưu trữ nội bộ để tự động khởi tạo cấu trúc dự án và kiểm toán tuân thủ theo thời gian thực.</li>
+<li><strong>Phát triển khung trưởng thành RDM đặc thù cho bệnh viện Việt Nam:</strong> Chuẩn hóa bộ chỉ số đánh giá năng lực quản trị dữ liệu nghiên cứu phù hợp với điều kiện hạ tầng CNTT bệnh viện tuyến trung ương và tuyến tỉnh tại Việt Nam.</li>
+</ul></li>
+</ol>
+<hr>
+</section>
+<section id="nhật-ký-cập-nhật-chương-changelog" class="level3">
+<h3 class="anchored" data-anchor-id="nhật-ký-cập-nhật-chương-changelog">1.4.3. Nhật ký cập nhật chương (<code>Changelog</code>)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 22%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Phiên bản</th>
+<th style="text-align: center;">Ngày cập nhật</th>
+<th style="text-align: left;">Tóm tắt nội dung thay đổi</th>
+<th style="text-align: left;">Người thực hiện</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>1.0.0</code></td>
+<td style="text-align: center;"><code>2026-11-26</code></td>
+<td style="text-align: left;">Bản thảo khung 11 mục chuẩn hóa từ đề cương gốc.</td>
+<td style="text-align: left;">TS. Hoàng Quang Huy</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>2.0.0</code></td>
+<td style="text-align: center;"><code>2026-11-27</code></td>
+<td style="text-align: left;">Tái cấu trúc sang mô hình hình cây 2 tầng (<code>[Cơ sở]</code> và <code>[Nâng cao &amp; Case Study]</code>) cho kiến trúc Living Book; đánh số phân cấp thập phân gắn tiền tố số chương (<code>1.1.</code>, <code>1.1.1.</code>); tách chính sách nhà tài trợ động sang nhánh Nâng cao &amp; Sổ cập nhật; bổ sung mã nguồn kiểm chứng <code>maDMP</code> JSON.</td>
+<td style="text-align: left;">TS. Hoàng Quang Huy</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="tổng-kết-thảo-luận-và-thuật-ngữ-mới" class="level2">
+<h2 class="anchored" data-anchor-id="tổng-kết-thảo-luận-và-thuật-ngữ-mới">1.5. Tổng kết, thảo luận và thuật ngữ mới</h2>
+<section id="tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-1" class="level3">
+<h3 class="anchored" data-anchor-id="tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-1">1.5.1. Tóm tắt các luận điểm cốt lõi của Chương 1</h3>
+<ol type="1">
+<li><strong>Quản lý dữ liệu nghiên cứu y sinh (Biomedical RDM)</strong> là nền tảng phương pháp luận giải quyết cuộc khủng hoảng khả năng tái lập, bảo đảm dữ liệu toàn vẹn, minh bạch và có thể kiểm chứng độc lập.</li>
+<li><strong>Nguyên lý khuếch đại lỗi thượng nguồn</strong> khẳng định chi phí khắc phục sai sót dữ liệu tăng theo cấp số nhân từ giai đoạn thiết kế (<code>1x</code>) sang làm sạch (<code>10x</code>) và công bố (<code>100x+</code>); do đó, mọi quyết định chuẩn hóa phải được thiết lập ngay từ giai đoạn lập kế hoạch.</li>
+<li><strong>Bộ ba tài liệu Protocol – DMP – CRF/eCRF</strong> có chức năng riêng biệt nhưng phải liên kết chặt chẽ: <em>Protocol</em> xác định thiết kế khoa học, <em>DMP</em> quy định kiến trúc quản trị và chia sẻ dữ liệu, còn <em>eCRF</em> triển khai thu thập biến số chuẩn hóa tại điểm chạm lâm sàng.</li>
+<li><strong>Mô hình 3 hồ sơ Data Steward</strong> (<em>Policy</em>, <em>Research/Domain</em>, <em>Infrastructure</em>) kết hợp với khung quản trị DAMA-DMBOK2 và cơ cấu 3 tầng tại bệnh viện tạo nên bộ máy nhân lực và tổ chức bảo đảm vận hành bền vững vòng đời dữ liệu 7 giai đoạn.</li>
+</ol>
+<hr>
+</section>
+<section id="câu-hỏi-thảo-luận-tình-huống-liên-ngành" class="level3">
+<h3 class="anchored" data-anchor-id="câu-hỏi-thảo-luận-tình-huống-liên-ngành">1.5.2. Câu hỏi thảo luận tình huống liên ngành</h3>
+<ol type="1">
+<li><strong>Câu hỏi thảo luận 1 (Đối thoại Lâm sàng – Kỹ thuật):</strong> Một bác sĩ lâm sàng chủ nhiệm đề tài nhận định rằng: <em>“Nhiệm vụ của nhóm lâm sàng chỉ là khám bệnh, lấy mẫu và nhập số liệu vào bảng tính; toàn bộ việc chuẩn hóa, lưu trữ và bảo mật dữ liệu thuộc trách nhiệm của phòng Công nghệ thông tin”</em>. Hãy vận dụng nguyên lý khuếch đại lỗi thượng nguồn và mô hình 3 hồ sơ <em>Data Steward</em> để phân tích những rủi ro khoa học của quan điểm này và đề xuất cơ chế phối hợp phù hợp.</li>
+<li><strong>Câu hỏi thảo luận 2 (Đạo đức &amp; Chia sẻ dữ liệu):</strong> Khi nộp bản thảo công bố kết quả nghiên cứu lâm sàng lên một tạp chí y khoa quốc tế, ban biên tập yêu cầu tác giả công khai toàn bộ tập dữ liệu cá thể hóa (<em>individual-level data</em>) lên kho lưu trữ mở để phục vụ tái lập độc lập. Tuy nhiên, mẫu Phiếu chấp thuận tham gia nghiên cứu (<em>Informed Consent</em>) mà bệnh nhân đã ký trước đó chỉ nêu mục đích sử dụng dữ liệu nội bộ trong bệnh viện và chưa có điều khoản cho phép chia sẻ dữ liệu thứ cấp. Nhóm nghiên cứu cần xử lý tình huống này như thế nào để vừa tuân thủ đạo đức nghiên cứu, vừa đáp ứng yêu cầu minh bạch của tạp chí?</li>
+</ol>
+<hr>
+</section>
+<section id="bảng-thuật-ngữ-mới-của-chương" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-thuật-ngữ-mới-của-chương">1.5.3. Bảng thuật ngữ mới của chương</h3>
+<p><em>(Đồng bộ với cơ sở dữ liệu thuật ngữ chuẩn <code>editorial/glossary.yml</code>)</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Thuật ngữ tiếng Việt</th>
+<th style="text-align: left;">Thuật ngữ tiếng Anh</th>
+<th style="text-align: center;">Viết tắt</th>
+<th style="text-align: center;">Phân tầng</th>
+<th style="text-align: left;">Định nghĩa chuẩn hóa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Quản lý dữ liệu nghiên cứu y sinh</strong></td>
+<td style="text-align: left;">Biomedical Research Data Management</td>
+<td style="text-align: center;">Biomedical RDM</td>
+<td style="text-align: center;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Hệ thống quy trình, chính sách, chuẩn mực kỹ thuật và thực hành quản trị xuyên suốt vòng đời dữ liệu nghiên cứu y sinh nhằm bảo đảm tính toàn vẹn, bảo mật, khả năng tái lập và tái sử dụng.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Kế hoạch quản lý và chia sẻ dữ liệu</strong></td>
+<td style="text-align: left;">Data Management and Sharing Plan</td>
+<td style="text-align: center;">DMSP</td>
+<td style="text-align: center;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Tài liệu chiến lược lập trước khi thu thập dữ liệu, mô tả chi tiết loại dữ liệu, chuẩn siêu dữ liệu, quy trình lưu trữ, bảo mật, đạo đức và cơ chế chia sẻ sau nghiên cứu.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kế hoạch quản lý dữ liệu máy đọc được</strong></td>
+<td style="text-align: left;">Machine-Actionable Data Management Plan</td>
+<td style="text-align: center;">maDMP</td>
+<td style="text-align: center;"><code>[Nâng cao]</code></td>
+<td style="text-align: left;">Phiên bản cấu trúc hóa của DMP (thường định dạng JSON) sử dụng các định danh chuẩn giúp hệ thống phần mềm tự động đọc và kích hoạt quy trình cấp phát hạ tầng lưu trữ.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Chuyên viên quản trị dữ liệu nghiên cứu</strong></td>
+<td style="text-align: left;">Data Steward</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Nhân sự chuyên trách bảo đảm chất lượng, tuân thủ chuẩn mực, siêu dữ liệu và chính sách quản trị dữ liệu xuyên suốt vòng đời dự án (gồm 3 hồ sơ: Policy, Research, Infrastructure).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Vòng đời dữ liệu nghiên cứu</strong></td>
+<td style="text-align: left;">Research Data Lifecycle</td>
+<td style="text-align: center;">RDL</td>
+<td style="text-align: center;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Chuỗi 7 giai đoạn liên tiếp mà dữ liệu đi qua từ thiết kế, thu thập, làm sạch, chuẩn hóa, phân tích, chia sẻ FAIR đến lưu trữ dài hạn và hủy an toàn.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Khuếch đại lỗi thượng nguồn</strong></td>
+<td style="text-align: left;">Upstream Error Amplification</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Quy luật gia tăng chi phí và sai lệch theo cấp số nhân ở các bước xử lý và phân tích hạ nguồn do thiếu chuẩn hóa cấu trúc biến số tại giai đoạn thiết kế ban đầu.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="tài-liệu-tham-khảo" class="level2">
+<h2 class="anchored" data-anchor-id="tài-liệu-tham-khảo">Tài liệu tham khảo</h2>
+<ul>
+<li><code>[@ref_002]</code> Healthcare Information and Management Systems Society. (n.d.). <em>Adoption Model for Analytics Maturity (AMAM)</em>. HIMSS. <code>[CẦN KIỂM CHỨNG: nguồn đang BIB_PENDING trong references.bib]</code></li>
+<li><code>[@ref_003]</code> European Commission. (n.d.). <em>Horizon Europe Programme Guide: Data Management Plan</em>. European Commission. <code>[CẦN KIỂM CHỨNG: đối chiếu nguồn thư mục chính thức]</code></li>
+<li><code>[@ref_004]</code> International Council for Harmonisation. (2025). <em>ICH Harmonised Guideline: Good Clinical Practice (GCP) E6(R3)</em>. ICH. <code>[CẦN KIỂM CHỨNG: đối chiếu số mục/phụ lục cụ thể]</code></li>
+<li><code>[@ref_005]</code> National Institutes of Health. (2026). <em>Updated elements of an NIH Data Management and Sharing Plan (NOT-OD-26-046)</em>. U.S. Department of Health and Human Services. <code>[CẦN KIỂM CHỨNG: trạng thái CONTENT_PENDING]</code></li>
+<li><code>[@ref_007]</code> National Institutes of Health. (2020). <em>Final NIH Policy for Data Management and Sharing (NOT-OD-21-013)</em>. U.S. Department of Health and Human Services.</li>
+<li><code>[@ref_008]</code> National Institutes of Health. (2020). <em>Supplemental Information to the NIH Policy for Data Management and Sharing: Elements of an NIH Data Management and Sharing Plan (NOT-OD-21-014)</em>. U.S. Department of Health and Human Services.</li>
+<li><code>[@ref_012]</code> Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J., Appleton, G., Axton, M., Baak, A., Blomberg, N., Boiten, J.-W., da Silva Santos, L. B., Bourne, P. E., Bouwman, J., Brookes, A. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T., Finkers, R., … Mons, B. (2016). The FAIR Guiding Principles for scientific data management and stewardship. <em>Scientific Data</em>, 3, 160018. https://doi.org/10.1038/sdata.2016.18</li>
+<li><code>[@ref_014]</code> DAMA International. (2017). <em>DAMA-DMBOK: Data Management Body of Knowledge</em> (2nd ed.). Technics Publications.</li>
+<li><code>[@ref_015]</code> Association of American Medical Colleges. (2015). <em>Data Governance in Academic Medicine: A Practical Guide</em>. AAMC.</li>
+<li><code>[@ref_017]</code> Jetten, M., Grootveld, M., Mordant, A., Jansen, M., Bloemers, M., Miedema, M., &amp; van Gelder, C. W. G. (2021). <em>Professionalising data stewardship in the Netherlands: Competences, training and education. Dutch roadmap towards national implementation of FAIR data stewardship</em>. Zenodo. https://doi.org/10.5281/zenodo.4623713</li>
+<li><code>[@ref_033]</code> Baker, M. (2016). 1,500 scientists lift the lid on reproducibility. <em>Nature</em>, 533(7604), 452–454. https://doi.org/10.1038/533452a</li>
+<li><code>[@ref_105]</code> Begley, C. G., &amp; Ellis, L. M. (2012). Drug development: Raise standards for preclinical cancer research. <em>Nature</em>, 483(7391), 531–533. https://doi.org/10.1038/483531a</li>
+<li><code>[@ref_106]</code> Freedman, L. P., Cockburn, I. M., &amp; Simcoe, T. S. (2015). The economics of reproducibility in preclinical research. <em>PLOS Biology</em>, 13(6), e1002165. https://doi.org/10.1371/journal.pbio.1002165</li>
+<li><code>[@ref_107]</code> Mehra, M. R., Ruschitzka, F., &amp; Patel, A. N. (2020). Retraction—Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: A multinational registry analysis. <em>The Lancet</em>, 395(10240), 1820. https://doi.org/10.1016/S0140-6736(20)31324-6</li>
+<li><code>[@ref_108]</code> Mehra, M. R., Desai, S. S., Kuy, S., Henry, T. D., &amp; Patel, A. N. (2020). Retraction: Cardiovascular disease, drug therapy, and mortality in Covid-19. <em>New England Journal of Medicine</em>, 382(26), 2582. https://doi.org/10.1056/NEJMc2021225</li>
+<li><code>[@ref_116]</code> Shortliffe, E. H., &amp; Cimino, J. J. (Eds.). (2021). <em>Biomedical Informatics: Computer Applications in Health Care and Biomedicine</em> (5th ed.). Springer. https://doi.org/10.1007/978-3-030-58721-5</li>
+</ul>
+<hr>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ref_015" class="csl-entry" role="listitem">
+American Medical Colleges., Association of. 2015. <em>Data governance in academic medicine</em>. <a href="https://www.aamc.org/media/34986/download">https://www.aamc.org/media/34986/download</a>.
+</div>
+<div id="ref-ref_033" class="csl-entry" role="listitem">
+Baker, M. 2016. <span>“1,500 scientists lift the lid on reproducibility”</span>. <em>Nature</em> 533: 452–54. <a href="https://doi.org/10.1038/533452a">https://doi.org/10.1038/533452a</a>.
+</div>
+<div id="ref-ref_105" class="csl-entry" role="listitem">
+Begley, &amp; Ellis, C. G. 2012. <span>“Drug development: Raise standards for preclinical cancer research”</span>. <em>Nature</em> 483: 531–33. <a href="https://doi.org/10.1038/483531a">https://doi.org/10.1038/483531a</a>.
+</div>
+<div id="ref-ref_003" class="csl-entry" role="listitem">
+Commission., European. n.d. <em>Horizon Europe data management plan</em>. <a href="https://ec.europa.eu/research/participants/documents/downloadPublic?documentIds=080166e519589e89\&amp;appId=PPGMS">https://ec.europa.eu/research/participants/documents/downloadPublic?documentIds=080166e519589e89\&amp;appId=PPGMS</a>.
+</div>
+<div id="ref-ref_106" class="csl-entry" role="listitem">
+Freedman, Cockburn, L. P. 2015. <span>“The economics of reproducibility in preclinical research”</span>. <em>PLoS Biology</em> 13 (6): e1002165. <a href="https://doi.org/10.1371/journal.pbio.1002165">https://doi.org/10.1371/journal.pbio.1002165</a>.
+</div>
+<div id="ref-ref_004" class="csl-entry" role="listitem">
+Harmonisation., International Council for. 2025. <em>ICH E6(R3) Guideline for Good Clinical Practice</em>. <a href="https://database.ich.org/sites/default/files/ICH\_E6\%28R3\%29\_Step4\_FinalGuideline\_2025\_0106.pdf">https://database.ich.org/sites/default/files/ICH\_E6\%28R3\%29\_Step4\_FinalGuideline\_2025\_0106.pdf</a>.
+</div>
+<div id="ref-ref_007" class="csl-entry" role="listitem">
+Health., National Institutes of. 2020a. <em>Final NIH Policy for Data Management and Sharing</em>. <a href="https://grants.nih.gov/grants/guide/notice-files/NOT-OD-21-013.html">https://grants.nih.gov/grants/guide/notice-files/NOT-OD-21-013.html</a>.
+</div>
+<div id="ref-ref_008" class="csl-entry" role="listitem">
+Health., National Institutes of. 2020b. <em>Supplemental information to the NIH Policy for Data Management and Sharing: Elements of an NIH Data Management and Sharing Plan</em>. <a href="https://grants.nih.gov/grants/guide/notice-files/NOT-OD-21-014.html">https://grants.nih.gov/grants/guide/notice-files/NOT-OD-21-014.html</a>.
+</div>
+<div id="ref-ref_002" class="csl-entry" role="listitem">
+Information, Healthcare, và Management Systems Society. n.d. <em>Adoption Model for Analytics Maturity</em>. <a href="http://palsglobal.com/himss/">http://palsglobal.com/himss/</a>.
+</div>
+<div id="ref-ref_014" class="csl-entry" role="listitem">
+International., DAMA. 2017. <em>DAMA-DMBOK: Data Management Body of Knowledge</em>. Technics Publications.
+</div>
+<div id="ref-ref_017" class="csl-entry" role="listitem">
+Jetten, Grootveld, M. 2021. <em>Professionalising data stewardship in the Netherlands: Competences, training and education. Dutch roadmap towards national implementation of FAIR data stewardship</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.4623713">https://doi.org/10.5281/zenodo.4623713</a>.
+</div>
+<div id="ref-ref_108" class="csl-entry" role="listitem">
+Mehra, Desai, M. R. 2020. <span>“Retraction: Cardiovascular disease, drug therapy, and mortality in Covid-19”</span>. <em>New England Journal of Medicine</em> 382: 2582. <a href="https://doi.org/10.1056/NEJMc2021225">https://doi.org/10.1056/NEJMc2021225</a>.
+</div>
+<div id="ref-ref_107" class="csl-entry" role="listitem">
+Mehra, Ruschitzka, M. R. 2020. <span>“Retraction—Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: a multinational registry analysis”</span>. <em>The Lancet</em> 395: 1820. <a href="https://doi.org/10.1016/S0140-6736(20)31324-6">https://doi.org/10.1016/S0140-6736(20)31324-6</a>.
+</div>
+<div id="ref-ref_116" class="csl-entry" role="listitem">
+Shortliffe, &amp; Cimino, E. H., b.t.v. 2021. <em>Biomedical Informatics: Computer Applications in Health Care and Biomedicine</em>. 5th a.b. Springer. <a href="https://doi.org/10.1007/978-3-030-58721-5">https://doi.org/10.1007/978-3-030-58721-5</a>.
+</div>
+<div id="ref-ref_012" class="csl-entry" role="listitem">
+Wilkinson, Dumontier, M. D. 2016. <span>“The FAIR Guiding Principles for scientific data management and stewardship”</span>. <em>Scientific Data</em> 3: 160018. <a href="https://doi.org/10.1038/sdata.2016.18">https://doi.org/10.1038/sdata.2016.18</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../PREVIEW-STATUS.html" class="pagination-link" aria-label="PREVIEW-STATUS">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">PREVIEW-STATUS</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../docs/chapters/ch02_collection_and_redcap.html" class="pagination-link" aria-label="Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap)">
+        <span class="nav-page-text"><span class="chapter-title">Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap)</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

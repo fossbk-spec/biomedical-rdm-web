@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Bảo mật dữ liệu y tế và khử định danh (De-identification) – Quản lý dữ liệu nghiên cứu y sinh</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../docs/chapters/ch06_fair_and_ai_ready.html" rel="next">
+<link href="../../docs/chapters/ch04_quality_and_imputation.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/chapters/ch05_privacy_and_deidentification.html"><span class="chapter-title">Bảo mật dữ liệu y tế và khử định danh (De-identification)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Quản lý dữ liệu nghiên cứu y sinh</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quản lý dữ liệu nghiên cứu y sinh</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../PREVIEW-STATUS.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PREVIEW-STATUS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch01_overview_and_dmp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch02_collection_and_redcap.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch03_standards_cdisc_fhir_omop.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chuẩn hóa dữ liệu y tế quốc tế: CDISC, HL7 FHIR và OMOP CDM (OHDSI)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch04_quality_and_imputation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chất lượng dữ liệu và xử lý dữ liệu khuyết</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch05_privacy_and_deidentification.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Bảo mật dữ liệu y tế và khử định danh (De-identification)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch06_fair_and_ai_ready.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nguyên tắc FAIR, kho lưu trữ và dữ liệu sẵn sàng cho AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch07_reproducibility_and_software.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tái lập tính toán và phần mềm nghiên cứu</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch08_vietnam_governance_and_law.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quản trị, đạo đức và khung pháp lý dữ liệu y tế tại Việt Nam</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch09_integration_and_synthesis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tích hợp kiến trúc quản lý dữ liệu y sinh đầu-cuối, lập kế hoạch DMSP và đồ án tổng hợp</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/case-study-drmayday.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục: Case Study — Quản trị dữ liệu cho dự án DrMayDay (mày đay, Bệnh viện Da liễu Trung ương)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/fhir-omop-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú lab FHIR–OMOP cho chương 3</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/funder-templates.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Yêu cầu và mẫu nhà tài trợ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/legal.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Pháp lý và định hướng chính sách</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/privacy-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú Lab 5: khử định danh minh họa</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/quality-ai-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú Lab 4 và Lab 6: chất lượng, FAIR và AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/redcap-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú lab REDCap</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/retention.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Thời hạn lưu trữ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/standards.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Chuẩn, công cụ và kho</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chương-5.-bảo-mật-dữ-liệu-y-tế-và-khử-định-danh-de-identification" id="toc-chương-5.-bảo-mật-dữ-liệu-y-tế-và-khử-định-danh-de-identification" class="nav-link active" data-scroll-target="#chương-5.-bảo-mật-dữ-liệu-y-tế-và-khử-định-danh-de-identification">Chương 5. Bảo mật dữ liệu y tế và khử định danh (De-identification)</a>
+  <ul class="collapse">
+  <li><a href="#lời-mở-đầu" id="toc-lời-mở-đầu" class="nav-link" data-scroll-target="#lời-mở-đầu">Lời mở đầu</a>
+  <ul class="collapse">
+  <li><a href="#mục-tiêu-năng-lực-phân-hóa-liên-ngành" id="toc-mục-tiêu-năng-lực-phân-hóa-liên-ngành" class="nav-link" data-scroll-target="#mục-tiêu-năng-lực-phân-hóa-liên-ngành">Mục tiêu năng lực phân hóa liên ngành</a></li>
+  <li><a href="#bản-đồ-khái-niệm-tổng-quan" id="toc-bản-đồ-khái-niệm-tổng-quan" class="nav-link" data-scroll-target="#bản-đồ-khái-niệm-tổng-quan">Bản đồ khái niệm tổng quan</a></li>
+  </ul></li>
+  <li><a href="#cơ-sở-lý-thuyết-và-mô-hình-toán-học-bảo-vệ-quyền-riêng-tư-cơ-sở" id="toc-cơ-sở-lý-thuyết-và-mô-hình-toán-học-bảo-vệ-quyền-riêng-tư-cơ-sở" class="nav-link" data-scroll-target="#cơ-sở-lý-thuyết-và-mô-hình-toán-học-bảo-vệ-quyền-riêng-tư-cơ-sở">5.1. Cơ sở lý thuyết và mô hình toán học bảo vệ quyền riêng tư <code>[Cơ sở]</code></a>
+  <ul class="collapse">
+  <li><a href="#phân-loại-thuộc-tính-dữ-liệu-y-sinh" id="toc-phân-loại-thuộc-tính-dữ-liệu-y-sinh" class="nav-link" data-scroll-target="#phân-loại-thuộc-tính-dữ-liệu-y-sinh">5.1.1. Phân loại thuộc tính dữ liệu y sinh</a></li>
+  <li><a href="#khung-pháp-lý-quốc-tế-tham-chiếu-về-quyền-riêng-tư-dữ-liệu-y-tế" id="toc-khung-pháp-lý-quốc-tế-tham-chiếu-về-quyền-riêng-tư-dữ-liệu-y-tế" class="nav-link" data-scroll-target="#khung-pháp-lý-quốc-tế-tham-chiếu-về-quyền-riêng-tư-dữ-liệu-y-tế">5.1.2. Khung pháp lý quốc tế tham chiếu về quyền riêng tư dữ liệu y tế</a></li>
+  <li><a href="#theo-dõi-lộ-trình-không-gian-dữ-liệu-y-tế-châu-âu-ehds-và-cập-nhật-pháp-lý-quốc-tế" id="toc-theo-dõi-lộ-trình-không-gian-dữ-liệu-y-tế-châu-âu-ehds-và-cập-nhật-pháp-lý-quốc-tế" class="nav-link" data-scroll-target="#theo-dõi-lộ-trình-không-gian-dữ-liệu-y-tế-châu-âu-ehds-và-cập-nhật-pháp-lý-quốc-tế">Theo dõi lộ trình Không gian Dữ liệu Y tế Châu Âu (EHDS) và cập nhật pháp lý quốc tế</a></li>
+  <li><a href="#kỹ-thuật-dịch-chuyển-ngày-tháng-ngẫu-nhiên-theo-bệnh-nhân-patient-level-date-shifting" id="toc-kỹ-thuật-dịch-chuyển-ngày-tháng-ngẫu-nhiên-theo-bệnh-nhân-patient-level-date-shifting" class="nav-link" data-scroll-target="#kỹ-thuật-dịch-chuyển-ngày-tháng-ngẫu-nhiên-theo-bệnh-nhân-patient-level-date-shifting">5.1.3. Kỹ thuật dịch chuyển ngày tháng ngẫu nhiên theo bệnh nhân (<em>Patient-Level Date Shifting</em>)</a></li>
+  <li><a href="#các-mô-hình-ẩn-danh-hóa-dựa-trên-phân-nhóm-tương-đương" id="toc-các-mô-hình-ẩn-danh-hóa-dựa-trên-phân-nhóm-tương-đương" class="nav-link" data-scroll-target="#các-mô-hình-ẩn-danh-hóa-dựa-trên-phân-nhóm-tương-đương">5.1.4. Các mô hình ẩn danh hóa dựa trên phân nhóm tương đương</a></li>
+  <li><a href="#nền-tảng-toán-học-của-riêng-tư-vi-phân-varepsilon-differential-privacy" id="toc-nền-tảng-toán-học-của-riêng-tư-vi-phân-varepsilon-differential-privacy" class="nav-link" data-scroll-target="#nền-tảng-toán-học-của-riêng-tư-vi-phân-varepsilon-differential-privacy">5.1.5. Nền tảng toán học của Riêng tư Vi phân (<span class="math inline">\(\varepsilon\)</span>-Differential Privacy)</a></li>
+  <li><a href="#đường-cong-đánh-đổi-bảo-mật-hữu-dụng-privacyutility-trade-off" id="toc-đường-cong-đánh-đổi-bảo-mật-hữu-dụng-privacyutility-trade-off" class="nav-link" data-scroll-target="#đường-cong-đánh-đổi-bảo-mật-hữu-dụng-privacyutility-trade-off">Đường cong đánh đổi Bảo mật – Hữu dụng (Privacy–Utility Trade-off)</a></li>
+  <li><a href="#kiến-trúc-môi-trường-nghiên-cứu-tin-cậy-tres-và-khung-quản-trị-five-safes" id="toc-kiến-trúc-môi-trường-nghiên-cứu-tin-cậy-tres-và-khung-quản-trị-five-safes" class="nav-link" data-scroll-target="#kiến-trúc-môi-trường-nghiên-cứu-tin-cậy-tres-và-khung-quản-trị-five-safes">5.1.6. Kiến trúc Môi trường Nghiên cứu Tin cậy (TREs) và khung quản trị Five Safes</a></li>
+  <li><a href="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-5" id="toc-bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-5" class="nav-link" data-scroll-target="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-5">5.1.7. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 5</a></li>
+  </ul></li>
+  <li><a href="#tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" id="toc-tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" class="nav-link" data-scroll-target="#tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study">5.2. Tình huống nghiên cứu và phân tích thất bại <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#tình-huống-lịch-sử-điển-hình-tấn-công-liên-kết-linkage-attack-tái-định-danh-hồ-sơ-y-tế-gic-massachusetts" id="toc-tình-huống-lịch-sử-điển-hình-tấn-công-liên-kết-linkage-attack-tái-định-danh-hồ-sơ-y-tế-gic-massachusetts" class="nav-link" data-scroll-target="#tình-huống-lịch-sử-điển-hình-tấn-công-liên-kết-linkage-attack-tái-định-danh-hồ-sơ-y-tế-gic-massachusetts">5.2.1. Tình huống lịch sử điển hình: Tấn công liên kết (<em>Linkage Attack</em>) tái định danh hồ sơ y tế GIC Massachusetts</a></li>
+  <li><a href="#phân-tích-thất-bại-failure-analysis-ba-lỗ-hổng-trong-tư-duy-xóa-tên-là-ẩn-danh" id="toc-phân-tích-thất-bại-failure-analysis-ba-lỗ-hổng-trong-tư-duy-xóa-tên-là-ẩn-danh" class="nav-link" data-scroll-target="#phân-tích-thất-bại-failure-analysis-ba-lỗ-hổng-trong-tư-duy-xóa-tên-là-ẩn-danh">Phân tích thất bại (Failure Analysis): Ba lỗ hổng trong tư duy “Xóa tên là ẩn danh”</a></li>
+  <li><a href="#tình-huống-giả-định-minh-họa-rò-rỉ-dữ-liệu-sức-khỏe-định-danh-qua-kênh-trao-đổi-phi-chính-thức" id="toc-tình-huống-giả-định-minh-họa-rò-rỉ-dữ-liệu-sức-khỏe-định-danh-qua-kênh-trao-đổi-phi-chính-thức" class="nav-link" data-scroll-target="#tình-huống-giả-định-minh-họa-rò-rỉ-dữ-liệu-sức-khỏe-định-danh-qua-kênh-trao-đổi-phi-chính-thức">5.2.2. Tình huống giả định minh họa: Rò rỉ dữ liệu sức khỏe định danh qua kênh trao đổi phi chính thức</a></li>
+  <li><a href="#liên-kết-thực-tiễn-quy-trình-khử-định-danh-ảnh-lâm-sàng-và-ghi-chú-triển-khai" id="toc-liên-kết-thực-tiễn-quy-trình-khử-định-danh-ảnh-lâm-sàng-và-ghi-chú-triển-khai" class="nav-link" data-scroll-target="#liên-kết-thực-tiễn-quy-trình-khử-định-danh-ảnh-lâm-sàng-và-ghi-chú-triển-khai">5.2.3. Liên kết thực tiễn: Quy trình khử định danh ảnh lâm sàng và ghi chú triển khai</a></li>
+  </ul></li>
+  <li><a href="#thực-hành-phòng-máy-lab-5-đường-ống-khử-định-danh-và-đo-lường-k-anonymity-nâng-cao-case-study" id="toc-thực-hành-phòng-máy-lab-5-đường-ống-khử-định-danh-và-đo-lường-k-anonymity-nâng-cao-case-study" class="nav-link" data-scroll-target="#thực-hành-phòng-máy-lab-5-đường-ống-khử-định-danh-và-đo-lường-k-anonymity-nâng-cao-case-study">5.3. Thực hành phòng máy (Lab 5): Đường ống khử định danh và đo lường <span class="math inline">\(k\)</span>-Anonymity <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#bối-cảnh-bài-toán-và-đặc-tả-tập-dữ-liệu-định-danh-thô-tổng-hợp" id="toc-bối-cảnh-bài-toán-và-đặc-tả-tập-dữ-liệu-định-danh-thô-tổng-hợp" class="nav-link" data-scroll-target="#bối-cảnh-bài-toán-và-đặc-tả-tập-dữ-liệu-định-danh-thô-tổng-hợp">5.3.1. Bối cảnh bài toán và đặc tả tập dữ liệu định danh thô tổng hợp</a></li>
+  <li><a href="#mã-nguồn-python-thực-thi-đường-ống-khử-định-danh-và-kiểm-định-k-anonymity" id="toc-mã-nguồn-python-thực-thi-đường-ống-khử-định-danh-và-kiểm-định-k-anonymity" class="nav-link" data-scroll-target="#mã-nguồn-python-thực-thi-đường-ống-khử-định-danh-và-kiểm-định-k-anonymity">5.3.2. Mã nguồn Python thực thi đường ống khử định danh và kiểm định <span class="math inline">\(k\)</span>-Anonymity</a></li>
+  <li><a href="#rubric-tự-đối-chiếu-kết-quả-thực-hành-lab-5-thang-điểm-20" id="toc-rubric-tự-đối-chiếu-kết-quả-thực-hành-lab-5-thang-điểm-20" class="nav-link" data-scroll-target="#rubric-tự-đối-chiếu-kết-quả-thực-hành-lab-5-thang-điểm-20">5.3.3. Rubric tự đối chiếu kết quả thực hành Lab 5 (Thang điểm 20)</a></li>
+  </ul></li>
+  <li><a href="#cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" id="toc-cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" class="nav-link" data-scroll-target="#cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study">5.4. Cạm bẫy, thực hành tốt và hướng mở <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" id="toc-đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" class="nav-link" data-scroll-target="#đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị">5.4.1. Đối chiếu 6 cặp cạm bẫy thường gặp và thực hành tốt khuyến nghị</a></li>
+  <li><a href="#cầu-nối-lâm-sàng-kỹ-thuật-bảo-vệ-quyền-riêng-tư-cho-nhóm-bệnh-hiếm-tại-bệnh-viện" id="toc-cầu-nối-lâm-sàng-kỹ-thuật-bảo-vệ-quyền-riêng-tư-cho-nhóm-bệnh-hiếm-tại-bệnh-viện" class="nav-link" data-scroll-target="#cầu-nối-lâm-sàng-kỹ-thuật-bảo-vệ-quyền-riêng-tư-cho-nhóm-bệnh-hiếm-tại-bệnh-viện">Cầu nối Lâm sàng – Kỹ thuật: Bảo vệ quyền riêng tư cho nhóm bệnh hiếm tại Bệnh viện</a></li>
+  <li><a href="#giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" id="toc-giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" class="nav-link" data-scroll-target="#giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở">5.4.2. Giới hạn hiện tại và hướng nghiên cứu mở</a></li>
+  <li><a href="#nhật-ký-cập-nhật-chương-changelog" id="toc-nhật-ký-cập-nhật-chương-changelog" class="nav-link" data-scroll-target="#nhật-ký-cập-nhật-chương-changelog">5.4.3. Nhật ký cập nhật chương (<code>Changelog</code>)</a></li>
+  </ul></li>
+  <li><a href="#tổng-kết-thảo-luận-và-thuật-ngữ-mới" id="toc-tổng-kết-thảo-luận-và-thuật-ngữ-mới" class="nav-link" data-scroll-target="#tổng-kết-thảo-luận-và-thuật-ngữ-mới">5.5. Tổng kết, thảo luận và thuật ngữ mới</a>
+  <ul class="collapse">
+  <li><a href="#tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-5" id="toc-tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-5" class="nav-link" data-scroll-target="#tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-5">5.5.1. Tóm tắt các luận điểm cốt lõi của Chương 5</a></li>
+  <li><a href="#câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao" id="toc-câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao" class="nav-link" data-scroll-target="#câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao">5.5.2. Câu hỏi thảo luận và bài tập tình huống nâng cao</a></li>
+  <li><a href="#bảng-thuật-ngữ-mới-của-chương" id="toc-bảng-thuật-ngữ-mới-của-chương" class="nav-link" data-scroll-target="#bảng-thuật-ngữ-mới-của-chương">5.5.3. Bảng thuật ngữ mới của chương</a></li>
+  </ul></li>
+  <li><a href="#tài-liệu-tham-khảo" id="toc-tài-liệu-tham-khảo" class="nav-link" data-scroll-target="#tài-liệu-tham-khảo">Tài liệu tham khảo</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<div class="preview-banner" role="status">BẢN NHÁP ĐỂ REVIEW</div>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Bảo mật dữ liệu y tế và khử định danh (De-identification)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-11-28 Manifest: preview-2026-11-28-b40f20443f9d</p>
+</blockquote>
+<section id="chương-5.-bảo-mật-dữ-liệu-y-tế-và-khử-định-danh-de-identification" class="level1">
+<h1>Chương 5. Bảo mật dữ liệu y tế và khử định danh (De-identification)</h1>
+<section id="lời-mở-đầu" class="level2">
+<h2 class="anchored" data-anchor-id="lời-mở-đầu">Lời mở đầu</h2>
+<p>Trong kỷ nguyên y học chính xác (<em>Precision Medicine</em>) và trí tuệ nhân tạo (AI) y tế, việc mở rộng quyền tiếp cận tới các tập dữ liệu lâm sàng quy mô lớn là động lực cốt lõi để kiểm chứng giả thuyết khoa học, phát hiện dấu ấn sinh học mới và đào tạo các mô hình hỗ trợ quyết định lâm sàng đáng tin cậy. Tuy nhiên, dữ liệu sức khỏe lại mang bản chất cá nhân đặc biệt nhạy cảm: chúng lưu giữ những thông tin sâu kín nhất về tình trạng bệnh lý, đặc điểm di truyền, hành vi lối sống và tiên lượng sống còn của con người <span class="citation" data-cites="ref_120">(<a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>)</span>. Nếu bị rò rỉ hoặc lạm dụng, người bệnh có thể đối mặt với nguy cơ bị kỳ thị xã hội, phân biệt đối xử trong tuyển dụng lao động hoặc từ chối bảo hiểm y tế.</p>
+<p>Từ thực tiễn đó nảy sinh <strong>nghịch lý trung tâm của quản trị dữ liệu nghiên cứu y sinh</strong>: <em>Làm thế nào để vừa bảo vệ chặt chẽ quyền riêng tư và danh tính của người bệnh trước các cuộc tấn công liên kết dữ liệu, vừa bảo toàn tối đa giá trị khoa học và độ chính xác thống kê của tập dữ liệu phục vụ nghiên cứu?</em> <span class="citation" data-cites="ref_120 ref_121">(<a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>; <a href="#ref-ref_121" role="doc-biblioref">Dwork 2014</a>)</span>. Chương 5 giải quyết bài toán này bằng cách hệ thống hóa nền tảng phân loại thuộc tính định danh, các khung pháp lý quốc tế tham chiếu (<strong>HIPAA Privacy Rule</strong>, <strong>GDPR</strong>, <strong>EHDS</strong>), các mô hình kỹ thuật và toán học bảo vệ quyền riêng tư (<strong>Patient-Level Date Shifting</strong>, <strong><span class="math inline">\(k\)</span>-Anonymity</strong>, <strong><span class="math inline">\(l\)</span>-Diversity</strong>, <strong><span class="math inline">\(\varepsilon\)</span>-Differential Privacy</strong>), cùng kiến trúc quản trị truy cập có kiểm soát thông qua <strong>Môi trường Nghiên cứu Tin cậy (TREs)</strong> và khung <strong>Five Safes</strong> <span class="citation" data-cites="ref_068 ref_069 ref_070 ref_113 ref_114 ref_115">(<a href="#ref-ref_068" role="doc-biblioref">Sweeney 2002</a>; <a href="#ref-ref_069" role="doc-biblioref">Machanavajjhala 2007</a>; <a href="#ref-ref_070" role="doc-biblioref">Dwork 2008</a>; <a href="#ref-ref_113" role="doc-biblioref">Parliament và European Union 2016</a>, <a href="#ref-ref_114" role="doc-biblioref">2025</a>; <a href="#ref-ref_115" role="doc-biblioref">Health và Services n.d.</a>)</span>.</p>
+<section id="mục-tiêu-năng-lực-phân-hóa-liên-ngành" class="level3">
+<h3 class="anchored" data-anchor-id="mục-tiêu-năng-lực-phân-hóa-liên-ngành">Mục tiêu năng lực phân hóa liên ngành</h3>
+<p>Để bảo đảm sự phối hợp chặt chẽ giữa đội ngũ phát triển giải pháp kỹ thuật bảo mật và đội ngũ chuyên môn y dược trong thẩm định rủi ro chia sẻ dữ liệu, mục tiêu năng lực của Chương 5 được phân định cụ thể cho hai nhóm độc giả như sau:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Khía cạnh năng lực</th>
+<th style="text-align: left;">Nhóm Kỹ thuật Y sinh &amp; Khoa học dữ liệu</th>
+<th style="text-align: left;">Nhóm Y học lâm sàng, Dược học &amp; Quản trị nghiên cứu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phân loại rủi ro &amp; Kỹ thuật khử định danh</strong></td>
+<td style="text-align: left;">Phân tách chính xác định danh trực tiếp (<em>Direct Identifiers</em>) với thuộc tính bán định danh (<em>Quasi-Identifiers</em>); cài đặt thuật toán <strong>Patient-Level Date Shifting</strong>, tổng quát hóa (<em>Generalization</em>) và ức chế (<em>Suppression</em>) <span class="citation" data-cites="ref_120">(<a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>)</span>.</td>
+<td style="text-align: left;">Xác định các biến số lâm sàng đặc thù và bệnh hiếm có nguy cơ làm lộ danh tính người bệnh tại cơ sở khám chữa bệnh; đánh giá mức độ suy giảm giá trị y học sau khi tổng quát hóa dữ liệu.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Mô hình toán học &amp; Đánh đổi hữu dụng</strong></td>
+<td style="text-align: left;">Tính toán định lượng các chỉ số <strong><span class="math inline">\(k\)</span>-Anonymity</strong>, <strong><span class="math inline">\(l\)</span>-Diversity</strong> và thiết kế cơ chế bổ sung nhiễu trong <strong><span class="math inline">\(\varepsilon\)</span>-Differential Privacy</strong> <span class="citation" data-cites="ref_068 ref_069 ref_070 ref_121">(<a href="#ref-ref_068" role="doc-biblioref">Sweeney 2002</a>; <a href="#ref-ref_069" role="doc-biblioref">Machanavajjhala 2007</a>; <a href="#ref-ref_070" role="doc-biblioref">Dwork 2008</a>; <a href="#ref-ref_121" role="doc-biblioref">Dwork 2014</a>)</span>.</td>
+<td style="text-align: left;">Thẩm định sự cân bằng giữa mức độ bảo vệ quyền riêng tư và độ tin cậy của kết quả phân tích dịch tễ học hoặc hiệu năng mô hình AI lâm sàng.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Quản trị truy cập &amp; Khung pháp lý</strong></td>
+<td style="text-align: left;">Thiết kế kiến trúc cô lập dữ liệu trong <strong>Môi trường Nghiên cứu Tin cậy (TRE)</strong> và kiểm soát đầu ra (<em>Output Checking / Air-lock</em>).</td>
+<td style="text-align: left;">Phân biệt rạch ròi dữ liệu giả danh (<em>Pseudonymised</em>) với dữ liệu ẩn danh (<em>Anonymised</em>) theo <strong>GDPR / HIPAA</strong> <span class="citation" data-cites="ref_113 ref_115">(<a href="#ref-ref_113" role="doc-biblioref">Parliament và European Union 2016</a>; <a href="#ref-ref_115" role="doc-biblioref">Health và Services n.d.</a>)</span> và phối hợp tuân thủ hành lang pháp lý Việt Nam (trình bày tại <strong>Chương 8</strong>).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bản-đồ-khái-niệm-tổng-quan" class="level3">
+<h3 class="anchored" data-anchor-id="bản-đồ-khái-niệm-tổng-quan">Bản đồ khái niệm tổng quan</h3>
+<p>Hai sơ đồ dưới đây phân tách <strong>khung quản trị truy cập an toàn</strong> (<strong>Hình 5.1</strong>) khỏi <strong>đường ống kỹ thuật khử định danh và các mô hình toán học bảo vệ quyền riêng tư</strong> (<strong>Hình 5.2</strong>):</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    VN["PHÁP LUẬT QUỐC GIA&lt;br/&gt;Bảo vệ dữ liệu sức khỏe (Ch 8)"] --&gt; IRB["HỘI ĐỒNG ĐẠO ĐỨC (IRB)&lt;br/&gt;Thẩm định &amp; Giám sát nghiên cứu"]
+    INT["CHUẨN MỰC QUỐC TẾ&lt;br/&gt;HIPAA, GDPR, EHDS"] --&gt; IRB
+    IRB --&gt;|"Điều phối quản trị"| FS["KHUNG FIVE SAFES&lt;br/&gt;Safe People, Projects, Settings, Data, Outputs"]
+    FS --&gt;|"Hiện thực hóa hạ tầng"| TRE["MÔI TRƯỜNG NGHIÊN CỨU TIN CẬY (TRE)&lt;br/&gt;Cô lập dữ liệu &amp; Code-to-Data"]
+    TRE --&gt;|"Cấp phép có điều kiện"| ACCESS["TRUY CẬP &amp; XUẤT ĐẦU RA AN TOÀN&lt;br/&gt;Kiểm duyệt Air-lock"]
+
+    classDef lawStyle fill:#E8EAF6,stroke:#283593,stroke-width:2px,color:#0D1117;
+    classDef archStyle fill:#E0F2FE,stroke:#0277BD,stroke-width:2px,color:#0D1117;
+
+    class VN,INT,IRB lawStyle;
+    class FS,TRE,ACCESS archStyle;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Hình 5.1. Khung pháp lý, đạo đức và quản trị truy cập dữ liệu an toàn.</strong> Sơ đồ kết nối hành lang pháp lý và giám sát đạo đức với khung quản trị Five Safes và hạ tầng Môi trường Nghiên cứu Tin cậy (TRE).</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    STEP1["BƯỚC 1: LOẠI BỎ ĐỊNH DANH TRỰC TIẾP&lt;br/&gt;Họ tên, CCCD, SĐT, Mã hồ sơ"] --&gt;|"Mã hóa thời gian"| STEP2["BƯỚC 2: DỊCH CHUYỂN NGÀY (DATE SHIFTING)&lt;br/&gt;Bảo toàn khoảng cách thời gian lâm sàng"]
+    STEP2 --&gt;|"Giảm độ chi tiết"| STEP3["BƯỚC 3: TỔNG QUÁT HÓA &amp; ỨC CHẾ&lt;br/&gt;Nhóm tuổi (Top-coding), Địa bàn"]
+    STEP3 --&gt;|"Đo lường &amp; Bảo vệ"| METRIC["LỰA CHỌN MÔ HÌNH TOÁN HỌC&lt;br/&gt;Theo bối cảnh chia sẻ dữ liệu"]
+    METRIC --&gt; KANON["k-ANONYMITY&lt;br/&gt;Chống liên kết nhóm tương đương"]
+    METRIC --&gt; LDIV["l-DIVERSITY&lt;br/&gt;Chống tấn công đồng nhất"]
+    METRIC --&gt; DIFF["DIFFERENTIAL PRIVACY&lt;br/&gt;Bổ sung nhiễu có kiểm soát (ε)"]
+
+    classDef techStyle fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#0D1117;
+    classDef mathStyle fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#0D1117;
+
+    class STEP1,STEP2,STEP3 techStyle;
+    class METRIC,KANON,LDIV,DIFF mathStyle;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Hình 5.2. Đường ống kỹ thuật khử định danh và các mô hình ẩn danh toán học.</strong> Quy trình đi từ loại bỏ định danh trực tiếp, dịch chuyển mốc thời gian cá thể hóa đến tổng quát hóa thuộc tính bán định danh và kiểm chứng bằng các thước đo toán học.</p>
+</section>
+</section>
+<section id="cơ-sở-lý-thuyết-và-mô-hình-toán-học-bảo-vệ-quyền-riêng-tư-cơ-sở" class="level2">
+<h2 class="anchored" data-anchor-id="cơ-sở-lý-thuyết-và-mô-hình-toán-học-bảo-vệ-quyền-riêng-tư-cơ-sở">5.1. Cơ sở lý thuyết và mô hình toán học bảo vệ quyền riêng tư <code>[Cơ sở]</code></h2>
+<section id="phân-loại-thuộc-tính-dữ-liệu-y-sinh" class="level3">
+<h3 class="anchored" data-anchor-id="phân-loại-thuộc-tính-dữ-liệu-y-sinh">5.1.1. Phân loại thuộc tính dữ liệu y sinh</h3>
+<p>Trước khi áp dụng bất kỳ kỹ thuật ẩn danh hóa nào, nhà quản trị dữ liệu phải tiến hành kiểm toán và phân loại toàn bộ các trường biến số trong tập dữ liệu y sinh thành <strong>4 nhóm thuộc tính</strong> dựa trên mức độ rủi ro tiết lộ danh tính <span class="citation" data-cites="ref_120">(<a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>)</span>:</p>
+<ol type="1">
+<li><p><strong>Thuộc tính định danh trực tiếp (<em>Direct Identifiers — PII/PHI</em>):</strong> Các thông tin có khả năng nhận diện trực tiếp và duy nhất một cá nhân mà không cần kết hợp thêm dữ liệu phụ trợ (ví dụ: họ và tên, số căn cước công dân, mã số bảo hiểm y tế, số điện thoại, địa chỉ thư điện tử, số hồ sơ bệnh án nội viện, ảnh chụp toàn khuôn mặt). <em>Nguyên tắc xử lý:</em> Bắt buộc phải xóa bỏ hoàn toàn hoặc thay thế bằng mã giả danh qua hàm băm mật mã một chiều có muối (<em>salted cryptographic hash</em>).</p></li>
+<li><p><strong>Thuộc tính bán định danh (<em>Quasi-Identifiers — QIs</em>):</strong> Các thuộc tính mà bản thân từng trường riêng lẻ không chỉ đích danh một người cụ thể, nhưng khi kết hợp nhiều thuộc tính với nhau thì có thể tạo thành tổ hợp duy nhất để tái định danh cá nhân thông qua đối chiếu với các nguồn dữ liệu công khai bên ngoài (ví dụ: ngày tháng năm sinh, tuổi, giới tính sinh học, mã bưu chính/đơn vị hành chính cấp xã/huyện, nghề nghiệp, ngày nhập viện, ngày xuất viện) <span class="citation" data-cites="ref_068 ref_120">(<a href="#ref-ref_068" role="doc-biblioref">Sweeney 2002</a>; <a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>)</span>.</p></li>
+<li><p><strong>Thuộc tính nhạy cảm (<em>Sensitive Attributes</em>):</strong> Các thông tin y khoa hoặc đời tư cần được bảo vệ bí mật mà kẻ tấn công tìm cách suy diễn về người bệnh (ví dụ: chẩn đoán bệnh lý mạn tính, tình trạng nhiễm HIV/viêm gan, rối loạn tâm thần, kết quả xét nghiệm di truyền, phác đồ điều trị).</p></li>
+<li><p><strong>Thuộc tính không nhạy cảm (<em>Non-Sensitive Attributes</em>):</strong> Các trường dữ liệu kỹ thuật hoặc siêu dữ liệu vận hành ít mang rủi ro xâm phạm đời tư cá nhân (ví dụ: mã lô sinh phẩm xét nghiệm, phiên bản phần mềm thu thập dữ liệu).</p></li>
+</ol>
+</section>
+<section id="khung-pháp-lý-quốc-tế-tham-chiếu-về-quyền-riêng-tư-dữ-liệu-y-tế" class="level3">
+<h3 class="anchored" data-anchor-id="khung-pháp-lý-quốc-tế-tham-chiếu-về-quyền-riêng-tư-dữ-liệu-y-tế">5.1.2. Khung pháp lý quốc tế tham chiếu về quyền riêng tư dữ liệu y tế</h3>
+<section id="đạo-luật-hipaa-và-tiêu-chuẩn-45-cfr-164.514-hoa-kỳ" class="level4">
+<h4 class="anchored" data-anchor-id="đạo-luật-hipaa-và-tiêu-chuẩn-45-cfr-164.514-hoa-kỳ">5.1.2.1. Đạo luật HIPAA và tiêu chuẩn 45 CFR §164.514 (Hoa Kỳ)</h4>
+<p>Tại Hoa Kỳ, Đạo luật Trách nhiệm giải trình và Cung cấp thông tin Bảo hiểm Y tế (<strong>HIPAA Privacy Rule</strong>) điều chỉnh việc sử dụng và tiết lộ Thông tin Y tế được Bảo vệ (<em>Protected Health Information — PHI</em>) <span class="citation" data-cites="ref_115 ref_120">(<a href="#ref-ref_115" role="doc-biblioref">Health và Services n.d.</a>; <a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>)</span>. Theo điều khoản <strong>45 CFR §164.514</strong>, một tập dữ liệu sức khỏe chỉ được coi là đã khử định danh (<em>de-identified</em>) và không còn chịu sự ràng buộc của quy tắc bảo mật HIPAA khi đáp ứng một trong hai phương pháp sau <span class="citation" data-cites="ref_115">(<a href="#ref-ref_115" role="doc-biblioref">Health và Services n.d.</a>)</span>:</p>
+<ol type="1">
+<li><strong>Phương pháp Bến cảng An toàn (<em>Safe Harbor Method</em> — 45 CFR §164.514(b)(2)):</strong> Yêu cầu loại bỏ đồng thời <strong>18 nhóm định danh</strong> của cá nhân hoặc người thân, hộ gia đình, chủ sử dụng lao động của cá nhân đó:
+<ul>
+<li><em>(A)</em> Họ và tên;</li>
+<li><em>(B)</em> Mọi đơn vị phân cấp địa lý nhỏ hơn cấp bang (địa chỉ đường phố, thành phố, quận/huyện, mã bưu chính ZIP). <em>Ngoại lệ:</em> Được phép giữ lại 3 chữ số đầu tiên của mã ZIP nếu tổng dân số của tất cả các vùng có cùng 3 chữ số đầu đó lớn hơn <span class="math inline">\(20.000\)</span> người theo thống kê điều tra dân số hiện hành; các vùng có dân số <span class="math inline">\(\le 20.000\)</span> phải đổi 3 chữ số đầu thành <code>000</code>;</li>
+<li><em>(C)</em> Mọi yếu tố ngày tháng (ngoại trừ năm) liên quan trực tiếp đến cá nhân (ngày sinh, ngày nhập viện, ngày xuất viện, ngày tử vong); mọi độ tuổi trên <span class="math inline">\(89\)</span> và mọi yếu tố ngày (kể cả năm) cho thấy cá nhân đó trên <span class="math inline">\(89\)</span> tuổi, trừ khi được gộp chung vào một nhóm duy nhất là <em>“90 tuổi trở lên”</em> (<code>90+</code>);</li>
+<li><em>(D)</em> Số điện thoại; <em>(E)</em> Số fax; <em>(F)</em> Địa chỉ thư điện tử (email);</li>
+<li><em>(G)</em> Số an sinh xã hội (SSN); <em>(H)</em> Số hồ sơ bệnh án (MRN); <em>(I)</em> Số thẻ bảo hiểm y tế;</li>
+<li><em>(J)</em> Số tài khoản ngân hàng/tài chính; <em>(K)</em> Số chứng chỉ, giấy phép hành nghề;</li>
+<li><em>(L)</em> Định danh và số sê-ri phương tiện giao thông, bao gồm biển số xe;</li>
+<li><em>(M)</em> Định danh và số sê-ri thiết bị y tế cấy ghép hoặc theo dõi;</li>
+<li><em>(N)</em> Địa chỉ liên kết web (URL); <em>(O)</em> Địa chỉ giao thức mạng (IP);</li>
+<li><em>(P)</em> Định danh sinh trắc học, bao gồm dấu vân tay và giọng nói;</li>
+<li><em>(Q)</em> Ảnh chụp toàn khuôn mặt và các hình ảnh tương tự có thể nhận diện;</li>
+<li><em>(R)</em> Bất kỳ số hiệu, đặc điểm hoặc mã định danh duy nhất nào khác (ngoại trừ mã tái định danh nội bộ do đơn vị lưu trữ cấp theo đúng quy định tại mục (c) của điều khoản).</li>
+<li><strong>Điều kiện đi kèm bắt buộc:</strong> Đơn vị công bố dữ liệu không có hiểu biết thực tế (<em>actual knowledge</em>) rằng thông tin còn lại có thể được sử dụng riêng lẻ hoặc kết hợp với thông tin khác để nhận diện cá nhân trong tập dữ liệu <span class="citation" data-cites="ref_115">(<a href="#ref-ref_115" role="doc-biblioref">Health và Services n.d.</a>)</span>.</li>
+</ul></li>
+<li><strong>Phương pháp Thẩm định Chuyên gia (<em>Expert Determination Method</em> — 45 CFR §164.514(b)(1)):</strong> Một chuyên gia có kiến thức và kinh nghiệm được công nhận về các nguyên lý toán học và thống kê ẩn danh hóa áp dụng các thuật toán biến đổi dữ liệu và lập hồ sơ chứng minh bằng văn bản rằng nguy cơ tái định danh cá nhân từ tập dữ liệu đầu ra là <strong>“cực kỳ nhỏ”</strong> (<em>very small risk</em>) <span class="citation" data-cites="ref_115 ref_120">(<a href="#ref-ref_115" role="doc-biblioref">Health và Services n.d.</a>; <a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>)</span>.</li>
+</ol>
+</section>
+<section id="quy-định-gdpr-châu-âu-phân-định-dữ-liệu-giả-danh-và-ẩn-danh-hoàn-toàn" class="level4">
+<h4 class="anchored" data-anchor-id="quy-định-gdpr-châu-âu-phân-định-dữ-liệu-giả-danh-và-ẩn-danh-hoàn-toàn">5.1.2.2. Quy định GDPR (Châu Âu): Phân định dữ liệu giả danh và ẩn danh hoàn toàn</h4>
+<p>Quy định Bảo vệ Dữ liệu Chung của Liên minh Châu Âu (<strong>GDPR</strong> — Regulation (EU) 2016/679) thiết lập ranh giới pháp lý nghiêm ngặt giữa hai khái niệm kỹ thuật thường bị nhầm lẫn <span class="citation" data-cites="ref_113">(<a href="#ref-ref_113" role="doc-biblioref">Parliament và European Union 2016</a>)</span>:</p>
+<ul>
+<li><p><strong>Dữ liệu giả danh (<em>Pseudonymised Data</em>):</strong> Là dữ liệu cá nhân đã được xử lý sao cho không thể quy gán cho một chủ thể dữ liệu cụ thể nếu không sử dụng thêm thông tin bổ sung (ví dụ: thay thế họ tên bệnh nhân bằng mã nghiên cứu <code>SUBJ-001</code>, nhưng nhóm nghiên cứu vẫn lưu giữ tệp khóa đối chiếu <em>master linking key</em> trong máy chủ bảo mật). <strong>Theo GDPR, dữ liệu giả danh VẪN LÀ DỮ LIỆU CÁ NHÂN</strong> và chịu sự điều chỉnh đầy đủ của mọi nghĩa vụ pháp lý về bảo vệ dữ liệu <span class="citation" data-cites="ref_113">(<a href="#ref-ref_113" role="doc-biblioref">Parliament và European Union 2016</a>)</span>.</p></li>
+<li><p><strong>Dữ liệu ẩn danh hoàn toàn (<em>Anonymised Data</em>):</strong> Là dữ liệu đã bị cắt đứt vĩnh viễn và không thể đảo ngược mọi mối liên kết với cá nhân xác định hoặc có thể xác định được bằng bất kỳ phương tiện hợp lý nào. Chỉ dữ liệu đạt mức ẩn danh hoàn toàn mới nằm ngoài phạm vi điều chỉnh của GDPR <span class="citation" data-cites="ref_113">(<a href="#ref-ref_113" role="doc-biblioref">Parliament và European Union 2016</a>)</span>.</p></li>
+</ul>
+</section>
+</section>
+<section id="theo-dõi-lộ-trình-không-gian-dữ-liệu-y-tế-châu-âu-ehds-và-cập-nhật-pháp-lý-quốc-tế" class="level3 living-update">
+<h3 class="anchored" data-anchor-id="theo-dõi-lộ-trình-không-gian-dữ-liệu-y-tế-châu-âu-ehds-và-cập-nhật-pháp-lý-quốc-tế">Theo dõi lộ trình Không gian Dữ liệu Y tế Châu Âu (EHDS) và cập nhật pháp lý quốc tế</h3>
+<p>Quy định về <strong>Không gian Dữ liệu Y tế Châu Âu (EHDS — Regulation (EU) 2025/327)</strong> có hiệu lực từ ngày 26/03/2025 và áp dụng từng phần theo các mốc thời gian từ năm 2027 đến năm 2035 <span class="citation" data-cites="ref_114">(<a href="#ref-ref_114" role="doc-biblioref">Parliament và European Union 2025</a>)</span>. Lộ trình triển khai chi tiết và các cập nhật quy phạm quốc tế được theo dõi định kỳ tại <strong>Phụ lục Sổ cập nhật pháp lý và đạo đức</strong> (<code>docs/appendices/legal.md</code>).</p>
+</section>
+<section id="dẫn-chiếu-khung-pháp-lý-và-đạo-đức-nghiên-cứu-y-tế-tại-việt-nam" class="level4">
+<h4 class="anchored" data-anchor-id="dẫn-chiếu-khung-pháp-lý-và-đạo-đức-nghiên-cứu-y-tế-tại-việt-nam">5.1.2.3. Dẫn chiếu khung pháp lý và đạo đức nghiên cứu y tế tại Việt Nam</h4>
+<p>Tại Việt Nam, hoạt động thu thập, lưu trữ, khử định danh và chia sẻ dữ liệu y tế phục vụ nghiên cứu khoa học chịu sự điều chỉnh đồng thời của hệ thống pháp luật về khám bệnh, chữa bệnh, bảo vệ dữ liệu cá nhân, quản lý dữ liệu số và quy trình thẩm định của Hội đồng Đạo đức trong nghiên cứu y sinh học (IRB/IEC). Toàn bộ hệ thống quy phạm pháp luật Việt Nam, cơ chế đồng thuận (<em>Informed Consent</em>), thỏa thuận chuyển giao dữ liệu (<em>DTA/DUA</em>) và quy định chuyển dữ liệu y tế nhạy cảm ra nước ngoài được trình bày chuyên sâu tại <strong>Chương 8 (<em>Quản trị và pháp lý dữ liệu y tế Việt Nam</em>)</strong> và cập nhật thường xuyên tại <strong>Phụ lục <code>docs/appendices/legal.md</code></strong>.</p>
+</section>
+<section id="kỹ-thuật-dịch-chuyển-ngày-tháng-ngẫu-nhiên-theo-bệnh-nhân-patient-level-date-shifting" class="level3">
+<h3 class="anchored" data-anchor-id="kỹ-thuật-dịch-chuyển-ngày-tháng-ngẫu-nhiên-theo-bệnh-nhân-patient-level-date-shifting">5.1.3. Kỹ thuật dịch chuyển ngày tháng ngẫu nhiên theo bệnh nhân (<em>Patient-Level Date Shifting</em>)</h3>
+<p>Trong nghiên cứu lâm sàng và dịch tễ học, việc xóa bỏ hoàn toàn các biến ngày tháng (như yêu cầu của phương pháp <em>HIPAA Safe Harbor</em> thông thường) sẽ phá hủy khả năng thực hiện phân tích sống còn (<em>survival analysis</em>), tính toán thời gian từ lúc khởi trị đến khi đạt đáp ứng lâm sàng hoặc đánh giá chuỗi biến cố bất lợi theo thời gian.</p>
+<p>Để khắc phục hạn chế này, kỹ thuật <strong>Dịch chuyển ngày tháng ngẫu nhiên theo từng bệnh nhân (<em>Patient-Level Date Shifting</em>)</strong> được áp dụng rộng rãi <span class="citation" data-cites="ref_120">(<a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>)</span>:</p>
+<ul>
+<li><p>Với mỗi bệnh nhân <span class="math inline">\(i\)</span>, thuật toán sinh một số nguyên dịch chuyển ngẫu nhiên bí mật <span class="math inline">\(\delta_i\)</span> phân phối đều trên một khoảng đối xứng (ví dụ <span class="math inline">\(\delta_i \in [-365, +365]\)</span> ngày).</p></li>
+<li><p>Tất cả các mốc ngày tháng <span class="math inline">\(t_{i,k}\)</span> gắn với bệnh nhân <span class="math inline">\(i\)</span> (ngày sinh, ngày nhập viện, ngày lấy mẫu xét nghiệm, ngày tái khám) đều được cộng cùng một giá trị dịch chuyển <span class="math inline">\(\delta_i\)</span>: <span class="math display">\[t'_{i,k} = t_{i,k} + \delta_i\]</span></p></li>
+<li><p><strong>Tính chất bất biến lâm sàng:</strong> Khoảng thời gian tương đối <span class="math inline">\(\Delta t\)</span> giữa hai sự kiện bất kỳ <span class="math inline">\(k_1\)</span> và <span class="math inline">\(k_2\)</span> của cùng một người bệnh được bảo toàn chính xác <span class="math inline">\(100\%\)</span>: <span class="math display">\[\Delta t' = t'_{i,k_2} - t'_{i,k_1} = (t_{i,k_2} + \delta_i) - (t_{i,k_1} + \delta_i) = t_{i,k_2} - t_{i,k_1} = \Delta t\]</span></p></li>
+<li><p><strong>Giới hạn lưu ý:</strong> Dù xáo trộn mốc thời gian trên lịch để ngăn chặn đối chiếu trực tiếp với sổ tiếp đón bệnh viện, dữ liệu sau khi dịch chuyển ngày vẫn giữ lại thông tin ngày/tháng cụ thể nên <strong>không tự động thỏa mãn chuẩn HIPAA Safe Harbor</strong> (vốn chỉ cho phép giữ lại năm), đồng thời bảng khóa ánh xạ <span class="math inline">\(\delta_i\)</span> phải được bảo mật nghiêm ngặt tương đương dữ liệu giả danh <span class="citation" data-cites="ref_115 ref_120">(<a href="#ref-ref_115" role="doc-biblioref">Health và Services n.d.</a>; <a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>)</span>.</p></li>
+</ul>
+</section>
+<section id="các-mô-hình-ẩn-danh-hóa-dựa-trên-phân-nhóm-tương-đương" class="level3">
+<h3 class="anchored" data-anchor-id="các-mô-hình-ẩn-danh-hóa-dựa-trên-phân-nhóm-tương-đương">5.1.4. Các mô hình ẩn danh hóa dựa trên phân nhóm tương đương</h3>
+<section id="mô-hình-k-anonymity-và-kỹ-thuật-tổng-quát-hóa-ức-chế" class="level4">
+<h4 class="anchored" data-anchor-id="mô-hình-k-anonymity-và-kỹ-thuật-tổng-quát-hóa-ức-chế">5.1.4.1. Mô hình <span class="math inline">\(k\)</span>-Anonymity và kỹ thuật Tổng quát hóa – Ức chế</h4>
+<p>Khái niệm <strong><span class="math inline">\(k\)</span>-Anonymity</strong> do Latanya Sweeney đề xuất năm 2002 cung cấp một thước đo định lượng cho khả năng chống lại tấn công liên kết qua các thuộc tính bán định danh <span class="citation" data-cites="ref_068 ref_120">(<a href="#ref-ref_068" role="doc-biblioref">Sweeney 2002</a>; <a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>)</span>. Một bảng dữ liệu công bố thỏa mãn tính chất <strong><span class="math inline">\(k\)</span>-Anonymity</strong> nếu và chỉ nếu mỗi tổ hợp giá trị của tập thuộc tính bán định danh (<em>Quasi-Identifiers</em>) xuất hiện ở ít nhất <span class="math inline">\(k\)</span> bản ghi khác nhau trong bảng đó.</p>
+<ul>
+<li><p>Tập hợp các bản ghi có cùng tổ hợp giá trị thuộc tính bán định danh tạo thành một <strong>Nhóm tương đương (<em>Equivalence Class</em>)</strong> có kích thước <span class="math inline">\(\ge k\)</span>. Khi đó, xác suất để kẻ tấn công liên kết chính xác một cá nhân bên ngoài với một bản ghi cụ thể trong bảng không vượt quá <span class="math inline">\(1/k\)</span>.</p></li>
+<li><p><strong>Hai kỹ thuật biến đổi dữ liệu để đạt chuẩn <span class="math inline">\(k\)</span>-Anonymity:</strong></p>
+<ol type="1">
+<li><strong>Tổng quát hóa (<em>Generalization</em>):</strong> Thay thế giá trị chi tiết bằng một miền giá trị rộng hơn hoặc bậc phân cấp cao hơn (ví dụ: chuyển tuổi chính xác <code>34</code> thành khoảng <code>[30–39]</code>; chuyển địa chỉ cấp phường/xã thành cấp tỉnh/thành phố).</li>
+<li><strong>Ức chế (<em>Suppression</em>):</strong> Che giấu (thay bằng ký hiệu <code>*</code> hoặc <code>NULL</code>) hoặc loại bỏ các bản ghi cá biệt (<em>outliers</em>) có tổ hợp thuộc tính quá hiếm gặp mà việc tổng quát hóa toàn cục sẽ làm giảm quá mức độ chi tiết của toàn bộ tập dữ liệu.</li>
+</ol></li>
+</ul>
+</section>
+<section id="tấn-công-đồng-nhất-homogeneity-attack-và-mô-hình-l-diversity" class="level4">
+<h4 class="anchored" data-anchor-id="tấn-công-đồng-nhất-homogeneity-attack-và-mô-hình-l-diversity">5.1.4.2. Tấn công đồng nhất (<em>Homogeneity Attack</em>) và mô hình <span class="math inline">\(l\)</span>-Diversity</h4>
+<p>Mặc dù <span class="math inline">\(k\)</span>-Anonymity ngăn chặn việc nhận diện chính xác một hàng dữ liệu của cá nhân, mô hình này vẫn tồn tại lỗ hổng nghiêm trọng trước <strong>Tấn công đồng nhất (<em>Homogeneity Attack</em>)</strong> và <strong>Tấn công bằng tri thức nền (<em>Background Knowledge Attack</em>)</strong> <span class="citation" data-cites="ref_069">(<a href="#ref-ref_069" role="doc-biblioref">Machanavajjhala 2007</a>)</span>. Giả sử một nhóm tương đương có <span class="math inline">\(k = 5\)</span> bệnh nhân nữ, độ tuổi <code>30–39</code>, cư trú tại <code>Hà Nội</code>, nhưng cả <span class="math inline">\(5\)</span> bản ghi trong nhóm này đều có giá trị thuộc tính nhạy cảm là <code>Chẩn đoán: Ung thư vú di căn</code>. Nếu kẻ tấn công biết nạn nhân là nữ, <span class="math inline">\(34\)</span> tuổi, sống tại Hà Nội và có tên trong tập dữ liệu nghiên cứu, kẻ tấn công có thể khẳng định chắc chắn <span class="math inline">\(100\%\)</span> tình trạng bệnh lý của nạn nhân mà không cần xác định dòng dữ liệu cụ thể nào thuộc về ai.</p>
+<p>Để khắc phục điểm yếu này, Machanavajjhala và cộng sự (2007) đề xuất mô hình <strong><span class="math inline">\(l\)</span>-Diversity</strong>, yêu cầu mỗi nhóm tương đương trong bảng dữ liệu không chỉ chứa ít nhất <span class="math inline">\(k\)</span> bản ghi mà còn phải chứa ít nhất <strong><span class="math inline">\(l\)</span> giá trị “đại diện tốt” (<em>well-represented values</em>) khác nhau</strong> cho thuộc tính nhạy cảm (ví dụ theo tiêu chuẩn <em>Entropy <span class="math inline">\(l\)</span>-Diversity</em> hoặc <em>Recursive <span class="math inline">\((c, l)\)</span>-Diversity</em>) <span class="citation" data-cites="ref_069">(<a href="#ref-ref_069" role="doc-biblioref">Machanavajjhala 2007</a>)</span>.</p>
+</section>
+</section>
+<section id="nền-tảng-toán-học-của-riêng-tư-vi-phân-varepsilon-differential-privacy" class="level3">
+<h3 class="anchored" data-anchor-id="nền-tảng-toán-học-của-riêng-tư-vi-phân-varepsilon-differential-privacy">5.1.5. Nền tảng toán học của Riêng tư Vi phân (<span class="math inline">\(\varepsilon\)</span>-Differential Privacy)</h3>
+<p>Khác với <span class="math inline">\(k\)</span>-Anonymity và <span class="math inline">\(l\)</span>-Diversity vốn dựa trên việc biến đổi cấu trúc bảng dữ liệu và dễ bị tổn thương nếu kẻ tấn công sở hữu nguồn dữ liệu phụ trợ bất ngờ, <strong>Riêng tư Vi phân (<em>Differential Privacy — DP</em>)</strong> do Cynthia Dwork (2006/2008) phát triển thiết lập một đảm bảo toán học hình thức về xác suất trên chính cơ chế truy vấn hoặc thuật toán phân tích <span class="citation" data-cites="ref_070 ref_121">(<a href="#ref-ref_070" role="doc-biblioref">Dwork 2008</a>; <a href="#ref-ref_121" role="doc-biblioref">Dwork 2014</a>)</span>.</p>
+<p>Một thuật toán ngẫu nhiên hóa <span class="math inline">\(\mathcal{M}\)</span> thỏa mãn <strong><span class="math inline">\(\varepsilon\)</span>-Differential Privacy</strong> nếu với mọi cặp cơ sở dữ liệu lân cận <span class="math inline">\(D_1\)</span> và <span class="math inline">\(D_2\)</span> chỉ sai khác nhau đúng một bản ghi của một cá nhân duy nhất, và với mọi tập hợp kết quả đầu ra có thể có <span class="math inline">\(S \subseteq \text{Range}(\mathcal{M})\)</span>, bất đẳng thức sau luôn được thỏa mãn <span class="citation" data-cites="ref_070 ref_121">(<a href="#ref-ref_070" role="doc-biblioref">Dwork 2008</a>; <a href="#ref-ref_121" role="doc-biblioref">Dwork 2014</a>)</span>:</p>
+<p><span class="math display">\[\Pr[\mathcal{M}(D_1) \in S] \le e^{\varepsilon} \times \Pr[\mathcal{M}(D_2) \in S]\]</span></p>
+<p>Trong đó: * Tham số <span class="math inline">\(\varepsilon &gt; 0\)</span> được gọi là <strong>Ngân sách riêng tư (<em>Privacy Budget</em>)</strong>: giá trị <span class="math inline">\(\varepsilon\)</span> càng nhỏ thì mức độ bảo vệ quyền riêng tư càng cao (xác suất đầu ra gần như bất biến dù cá nhân đó có tham gia vào nghiên cứu hay không), nhưng đồng thời lượng nhiễu cần bổ sung càng lớn làm giảm độ chính xác của kết quả thống kê. * <strong>Cơ chế thực thi phổ biến:</strong> Bổ sung nhiễu ngẫu nhiên tuân theo <strong>phân phối Laplace</strong> (<span class="math inline">\(\text{Lap}(\Delta f / \varepsilon)\)</span>) hoặc <strong>phân phối Gaussian</strong> vào kết quả của hàm truy vấn thống kê <span class="math inline">\(f(D)\)</span>, với <span class="math inline">\(\Delta f = \max_{D_1, D_2} \|f(D_1) - f(D_2)\|_1\)</span> là <strong>độ nhạy toàn cục (<em>global sensitivity</em>)</strong> của truy vấn <span class="citation" data-cites="ref_121">(<a href="#ref-ref_121" role="doc-biblioref">Dwork 2014</a>)</span>.</p>
+</section>
+<section id="đường-cong-đánh-đổi-bảo-mật-hữu-dụng-privacyutility-trade-off" class="level3 fundamental">
+<h3 class="anchored" data-anchor-id="đường-cong-đánh-đổi-bảo-mật-hữu-dụng-privacyutility-trade-off">Đường cong đánh đổi Bảo mật – Hữu dụng (Privacy–Utility Trade-off)</h3>
+<p>Không tồn tại kỹ thuật khử định danh nào mang lại đồng thời mức độ bảo vệ quyền riêng tư tuyệt đối (<span class="math inline">\(k \to \infty\)</span> hoặc <span class="math inline">\(\varepsilon \to 0\)</span>) và độ chính xác dữ liệu nguyên vẹn <span class="math inline">\(100\%\)</span> <span class="citation" data-cites="ref_120 ref_121">(<a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>; <a href="#ref-ref_121" role="doc-biblioref">Dwork 2014</a>)</span>. Nhiệm vụ cốt lõi của quản trị dữ liệu nghiên cứu y sinh là xác định điểm cân bằng tối ưu trên đường cong <em>Privacy–Utility Trade-off</em> phù hợp với mục đích phân tích khoa học và mức độ kiểm soát của môi trường chia sẻ dữ liệu.</p>
+</section>
+<section id="kiến-trúc-môi-trường-nghiên-cứu-tin-cậy-tres-và-khung-quản-trị-five-safes" class="level3">
+<h3 class="anchored" data-anchor-id="kiến-trúc-môi-trường-nghiên-cứu-tin-cậy-tres-và-khung-quản-trị-five-safes">5.1.6. Kiến trúc Môi trường Nghiên cứu Tin cậy (TREs) và khung quản trị Five Safes</h3>
+<p>Đối với các tập dữ liệu y sinh có độ nhạy cảm cao (như dữ liệu đa hệ gen, hồ sơ bệnh án điện tử chi tiết hoặc hình ảnh y tế độ phân giải cao) mà việc ẩn danh hóa mạnh sẽ phá hủy giá trị nghiên cứu, xu hướng quản trị hiện đại chuyển từ mô hình <em>“gửi dữ liệu cho nhà nghiên cứu”</em> (<em>Data Sharing</em>) sang mô hình <strong>“đưa thuật toán đến dữ liệu” (<em>Code-to-Data / Data Visiting</em>)</strong> thông qua <strong>Môi trường Nghiên cứu Tin cậy (<em>Trusted Research Environments — TREs</em>)</strong> vận hành theo khung <strong>Five Safes</strong> <em>(mô hình quản trị thực hành tham chiếu; nguồn thư mục cụ thể giữ cờ <code>CONTENT_PENDING</code>)</em>:</p>
+<ol type="1">
+<li><strong>Con người an toàn (<em>Safe People</em>):</strong> Chỉ cấp quyền truy cập cho các nhà nghiên cứu đã được xác minh danh tính, hoàn thành chứng chỉ đạo đức nghiên cứu và ký cam kết bảo mật dữ liệu.</li>
+<li><strong>Dự án an toàn (<em>Safe Projects</em>):</strong> Mọi phân tích chỉ được thực thi trong phạm vi mục tiêu khoa học của đề cương đã được Hội đồng Đạo đức (IRB) thẩm định và phê duyệt.</li>
+<li><strong>Môi trường an toàn (<em>Safe Settings</em>):</strong> Nhà nghiên cứu thao tác từ xa qua hạ tầng máy tính ảo cô lập (VDI), bị vô hiệu hóa kết nối Internet ra ngoài, khóa cổng lưu trữ ngoại vi và cấm sao chép dữ liệu thô về máy cá nhân.</li>
+<li><strong>Dữ liệu an toàn (<em>Safe Data</em>):</strong> Dữ liệu nạp vào TRE đã được khử toàn bộ định danh trực tiếp và thay thế bằng mã giả danh nội bộ.</li>
+<li><strong>Đầu ra an toàn (<em>Safe Outputs</em>):</strong> Mọi bảng biểu, mô hình AI hoặc kết quả thống kê trước khi xuất ra khỏi TRE đều phải đi qua cổng kiểm duyệt đầu ra (<em>Air-lock Output Checking</em>) nhằm bảo đảm không tồn tại các ô tần suất quá nhỏ (thường <span class="math inline">\(N &lt; 5\)</span> hoặc <span class="math inline">\(N &lt; 10\)</span>) hoặc tham số quá khớp (<em>overfitted model weights</em>) có thể bị khai thác để tái định danh bệnh nhân.</li>
+</ol>
+</section>
+<section id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-5" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-5">5.1.7. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 5</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nhận định / Chuẩn mực khoa học</th>
+<th style="text-align: left;">Khóa trích dẫn</th>
+<th style="text-align: left;">Loại nguồn</th>
+<th style="text-align: left;">Trạng thái đối chiếu</th>
+<th style="text-align: left;">Ghi chú kiểm soát chất lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Khung phương pháp luận khử định danh dữ liệu sức khỏe cá nhân, phân loại thuộc tính và kỹ thuật <em>Date Shifting</em>.</td>
+<td style="text-align: left;"><code>[@ref_120]</code></td>
+<td style="text-align: left;">Sách chuyên khảo</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Giáo trình chuẩn mực của El Emam (2013).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hai phương pháp khử định danh theo chuẩn HIPAA Privacy Rule (45 CFR §164.514): <em>Safe Harbor</em> (18 định danh) và <em>Expert Determination</em>.</td>
+<td style="text-align: left;"><code>[@ref_115]</code></td>
+<td style="text-align: left;">Văn bản quy phạm Hoa Kỳ</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Chỉ áp dụng trực tiếp tại Hoa Kỳ; dùng làm chuẩn tham chiếu kỹ thuật.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Phân định pháp lý giữa dữ liệu giả danh (<em>Pseudonymised</em>) và ẩn danh hoàn toàn (<em>Anonymised</em>) trong GDPR; lộ trình EHDS.</td>
+<td style="text-align: left;"><code>[@ref_113]</code>, <code>[@ref_114]</code></td>
+<td style="text-align: left;">Quy định Liên minh Châu Âu</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Dữ liệu giả danh vẫn chịu sự điều chỉnh đầy đủ của luật bảo vệ dữ liệu.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mô hình toán học <strong><span class="math inline">\(k\)</span>-Anonymity</strong> chống tấn công liên kết qua các thuộc tính bán định danh (<em>Quasi-Identifiers</em>).</td>
+<td style="text-align: left;"><code>[@ref_068]</code></td>
+<td style="text-align: left;">Bài báo (<em>IJUFKS</em>)</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Công trình nền tảng của Latanya Sweeney (2002).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mô hình <strong><span class="math inline">\(l\)</span>-Diversity</strong> khắc phục lỗ hổng tấn công đồng nhất (<em>Homogeneity Attack</em>) của <span class="math inline">\(k\)</span>-Anonymity.</td>
+<td style="text-align: left;"><code>[@ref_069]</code></td>
+<td style="text-align: left;">Bài báo (<em>ACM TKDD</em>)</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Công trình nền tảng của Machanavajjhala et al.&nbsp;(2007).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nền tảng toán học của <strong><span class="math inline">\(\varepsilon\)</span>-Differential Privacy</strong>, ngân sách riêng tư và cơ chế bổ sung nhiễu Laplace/Gaussian.</td>
+<td style="text-align: left;"><code>[@ref_070]</code>, <code>[@ref_121]</code></td>
+<td style="text-align: left;">Bài báo &amp; Sách chuyên khảo</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Công trình của Dwork (2008) và Dwork &amp; Roth (2014).</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study">5.2. Tình huống nghiên cứu và phân tích thất bại <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="tình-huống-lịch-sử-điển-hình-tấn-công-liên-kết-linkage-attack-tái-định-danh-hồ-sơ-y-tế-gic-massachusetts" class="level3">
+<h3 class="anchored" data-anchor-id="tình-huống-lịch-sử-điển-hình-tấn-công-liên-kết-linkage-attack-tái-định-danh-hồ-sơ-y-tế-gic-massachusetts">5.2.1. Tình huống lịch sử điển hình: Tấn công liên kết (<em>Linkage Attack</em>) tái định danh hồ sơ y tế GIC Massachusetts</h3>
+<ul>
+<li><p><strong>Bối cảnh:</strong> Vào giữa thập niên 1990, Ủy ban Bảo hiểm Nhóm bang Massachusetts (Group Insurance Commission — GIC, Hoa Kỳ) công bố một tập dữ liệu khám chữa bệnh của toàn bộ công chức bang phục vụ mục đích nghiên cứu học thuật. Để bảo vệ quyền riêng tư, cơ quan này đã xóa bỏ toàn bộ các định danh trực tiếp như họ tên, địa chỉ nhà, số an sinh xã hội và mã số hồ sơ bệnh án, đồng thời khẳng định tập dữ liệu đã được ẩn danh hóa an toàn [<span class="citation" data-cites="ref_068">Sweeney (<a href="#ref-ref_068" role="doc-biblioref">2002</a>)</span>; <span class="citation" data-cites="ref_120">El Emam (<a href="#ref-ref_120" role="doc-biblioref">2013</a>)</span>].</p></li>
+<li><p><strong>Diễn biến cuộc tấn công liên kết của Latanya Sweeney:</strong></p>
+<ol type="1">
+<li><p>Tiến sĩ Latanya Sweeney (khi đó là nghiên cứu sinh tại Viện Công nghệ Massachusetts — MIT) biết rằng Thống đốc bang Massachusetts lúc bấy giờ là ông William Weld cư trú tại thành phố Cambridge.</p></li>
+<li><p>Bà đã mua danh sách đăng ký cử tri công khai của thành phố Cambridge với mức phí hành chính <span class="math inline">\(20\text{ USD}\)</span>; danh sách này chứa họ tên, địa chỉ cư trú, mã bưu chính (ZIP code 5 chữ số), ngày tháng năm sinh đầy đủ và giới tính của từng cử tri.</p></li>
+<li><p>Bằng cách thực hiện phép nối cơ sở dữ liệu (<strong>Linkage Attack</strong>) giữa tập hồ sơ y tế của GIC và danh sách cử tri thông qua bộ ba thuộc tính bán định danh chung <code>{Mã ZIP 5 chữ số, Ngày tháng năm sinh đầy đủ, Giới tính}</code>, Sweeney phát hiện chỉ có <strong>duy nhất một bản ghi</strong> trong toàn bộ thành phố Cambridge trùng khớp với tổ hợp thuộc tính của Thống đốc Weld [<span class="citation" data-cites="ref_068">Sweeney (<a href="#ref-ref_068" role="doc-biblioref">2002</a>)</span>; <span class="citation" data-cites="ref_120">El Emam (<a href="#ref-ref_120" role="doc-biblioref">2013</a>)</span>].</p></li>
+<li><p>Từ bản ghi duy nhất đó, toàn bộ lịch sử chẩn đoán bệnh, đơn thuốc điều trị và các đợt nhập viện của Thống đốc đã bị trích xuất chính xác. <em>(Ghi chú biên tập: Bài học cốt lõi của sự cố lịch sử này là việc xóa bỏ định danh trực tiếp không đủ để ngăn chặn tái định danh qua thuộc tính bán định danh; không sử dụng các tỷ lệ phần trăm thống kê quần thể Hoa Kỳ khi chưa đối chiếu trực tiếp nguồn gốc gốc).</em></p></li>
+</ol></li>
+</ul>
+</section>
+<section id="phân-tích-thất-bại-failure-analysis-ba-lỗ-hổng-trong-tư-duy-xóa-tên-là-ẩn-danh" class="level3 advanced-case">
+<h3 class="anchored" data-anchor-id="phân-tích-thất-bại-failure-analysis-ba-lỗ-hổng-trong-tư-duy-xóa-tên-là-ẩn-danh">Phân tích thất bại (Failure Analysis): Ba lỗ hổng trong tư duy “Xóa tên là ẩn danh”</h3>
+<ol type="1">
+<li><p><strong>Đánh giá thấp sức mạnh định danh của bộ ba Quasi-Identifiers:</strong> Ngày sinh đầy đủ, giới tính và mã địa lý chi tiết tạo thành một “dấu vân tay nhân khẩu học” có tính duy nhất rất cao khi kết hợp với dữ liệu công khai bên ngoài.</p></li>
+<li><p><strong>Bỏ qua phân tích tập dữ liệu phụ trợ (<em>Auxiliary Data</em>):</strong> Đơn vị công bố dữ liệu chỉ đánh giá rủi ro nội tại trên bảng dữ liệu y tế mà không tính đến sự tồn tại của các cơ sở dữ liệu công khai (danh sách cử tri, mạng xã hội, hồ sơ hành chính) mà kẻ tấn công có thể dùng để liên kết.</p></li>
+<li><p><strong>Thiếu thước đo định lượng rủi ro trước khi phát hành:</strong> Tập dữ liệu không được kiểm tra kích thước nhóm tương đương (<span class="math inline">\(k\)</span>-Anonymity) trước khi chia sẻ ra ngoài.</p></li>
+</ol>
+</section>
+<section id="tình-huống-giả-định-minh-họa-rò-rỉ-dữ-liệu-sức-khỏe-định-danh-qua-kênh-trao-đổi-phi-chính-thức" class="level3">
+<h3 class="anchored" data-anchor-id="tình-huống-giả-định-minh-họa-rò-rỉ-dữ-liệu-sức-khỏe-định-danh-qua-kênh-trao-đổi-phi-chính-thức">5.2.2. Tình huống giả định minh họa: Rò rỉ dữ liệu sức khỏe định danh qua kênh trao đổi phi chính thức</h3>
+<ul>
+<li><p><strong>Bối cảnh:</strong> Đây là tình huống giả định minh họa mô phỏng một nhóm nghiên cứu tại một bệnh viện triển khai đề tài đánh giá đáp ứng điều trị bệnh mày đay mạn tính kháng trị. Để thuận tiện trao đổi công việc hằng ngày giữa bác sĩ nghiên cứu và điều phối viên lâm sàng (CRC), nhóm đã lập một nhóm trò chuyện trên ứng dụng nhắn tin phổ thông (Zalo/Messenger) và thường xuyên gửi ảnh chụp màn hình danh sách bệnh nhân từ phần mềm bệnh viện kèm kết quả xét nghiệm và số điện thoại liên hệ tái khám.</p></li>
+<li><p><strong>Phân tích sai sót quản trị và bảo mật:</strong></p>
+<ol type="1">
+<li><p><em>Kênh truyền tải không thuộc hạ tầng được kiểm soát:</em> Dữ liệu sức khỏe nhạy cảm được lưu trữ trên máy chủ dịch vụ nhắn tin thương mại bên ngoài ranh giới bảo mật của bệnh viện, không có Thỏa thuận Xử lý Dữ liệu (DPA) và không kiểm soát được thời hạn lưu trữ hay sao lưu tự động trên thiết bị cá nhân.</p></li>
+<li><p><em>Lộ lọt định danh trực tiếp không cần thiết:</em> Việc điều phối lịch tái khám hoàn toàn có thể thực hiện thông qua <strong>Mã nghiên cứu giả danh (<code>Subject_ID</code>)</strong> trên hệ thống REDCap nội viện thay vì gửi kèm họ tên, số điện thoại và chẩn đoán qua tin nhắn.</p></li>
+<li><p><em>Biện pháp khắc phục:</em> Chấm dứt ngay việc trao đổi dữ liệu lâm sàng qua ứng dụng nhắn tin cá nhân; thu hồi và xóa vĩnh viễn các tệp tin đã gửi; thiết lập kênh giao tiếp nội bộ bảo mật và đối chiếu tuân thủ pháp lý bảo vệ dữ liệu sức khỏe tại <strong>Chương 8</strong> và <strong>Phụ lục <code>docs/appendices/legal.md</code></strong>.</p></li>
+</ol></li>
+</ul>
+</section>
+<section id="liên-kết-thực-tiễn-quy-trình-khử-định-danh-ảnh-lâm-sàng-và-ghi-chú-triển-khai" class="level3">
+<h3 class="anchored" data-anchor-id="liên-kết-thực-tiễn-quy-trình-khử-định-danh-ảnh-lâm-sàng-và-ghi-chú-triển-khai">5.2.3. Liên kết thực tiễn: Quy trình khử định danh ảnh lâm sàng và ghi chú triển khai</h3>
+<p>Để đối chiếu cách thức vận hành quy trình khử định danh đa lớp (xóa siêu dữ liệu EXIF/DICOM, cắt vùng nhận diện khuôn mặt đối với ảnh tổn thương da liễu và quản lý khóa liên kết tách biệt) trong dự án nghiên cứu thực tế tại Việt Nam, độc giả tham khảo chi tiết tại <strong>Phụ lục <code>docs/appendices/privacy-lab-notes.md</code></strong> và <strong>Phụ lục <code>docs/appendices/case-study-drmayday.md</code></strong>.</p>
+</section>
+</section>
+<section id="thực-hành-phòng-máy-lab-5-đường-ống-khử-định-danh-và-đo-lường-k-anonymity-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="thực-hành-phòng-máy-lab-5-đường-ống-khử-định-danh-và-đo-lường-k-anonymity-nâng-cao-case-study">5.3. Thực hành phòng máy (Lab 5): Đường ống khử định danh và đo lường <span class="math inline">\(k\)</span>-Anonymity <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="bối-cảnh-bài-toán-và-đặc-tả-tập-dữ-liệu-định-danh-thô-tổng-hợp" class="level3">
+<h3 class="anchored" data-anchor-id="bối-cảnh-bài-toán-và-đặc-tả-tập-dữ-liệu-định-danh-thô-tổng-hợp">5.3.1. Bối cảnh bài toán và đặc tả tập dữ liệu định danh thô tổng hợp</h3>
+<blockquote class="blockquote">
+<p><strong>Lưu ý đạo đức dữ liệu:</strong> Tập dữ liệu <code>csu_raw_identifiable_lab5.csv</code> sử dụng dưới đây là <strong>dữ liệu tổng hợp mô phỏng (<em>synthetic data</em>)</strong> với tên gọi, số định danh và ngày tháng giả định hoàn toàn, không chứa thông tin của bất kỳ cá nhân có thật nào. Ngoài ra, bài thực hành này nhằm minh họa kỹ thuật cài đặt <em>Patient-Level Date Shifting</em> và đo lường <span class="math inline">\(k\)</span>-Anonymity; vì đầu ra vẫn giữ lại cột thành phố (<code>city</code>) và ngày tháng đã dịch chuyển nên <strong>không được coi là đạt chuẩn HIPAA Safe Harbor đầy đủ</strong>.</p>
+</blockquote>
+<ul>
+<li><p><strong>Nhiệm vụ thực hành:</strong></p>
+<ol type="1">
+<li><p>Phân loại các cột dữ liệu thành 3 nhóm: Định danh trực tiếp (<em>Direct Identifiers</em>), Thuộc tính bán định danh (<em>Quasi-Identifiers</em>) và Thuộc tính nhạy cảm (<em>Sensitive Attributes</em>).</p></li>
+<li><p>Cài đặt đường ống Python tự động thực hiện: (i) loại bỏ định danh trực tiếp; (ii) tính tuổi và áp dụng quy tắc tổng quát hóa đỉnh (<em>Top-coding</em>: chuyển tuổi <span class="math inline">\(&gt; 89\)</span> thành <code>90+</code>) cùng phân nhóm tuổi 10 năm; và (iii) thực thi thuật toán <strong>Dịch chuyển ngày tháng ngẫu nhiên theo từng bệnh nhân (<em>Patient-Level Date Shifting</em>)</strong> trong biên độ <span class="math inline">\([-180, +180]\)</span> ngày.</p></li>
+<li><p>Kiểm chứng tính toàn vẹn lâm sàng bằng cách chứng minh khoảng cách thời gian (<span class="math inline">\(\Delta t\)</span>) giữa lần khám ban đầu và lần tái khám được bảo toàn chính xác <span class="math inline">\(100\%\)</span>.</p></li>
+<li><p>Tính toán chỉ số <span class="math inline">\(k\)</span>-Anonymity trên tổ hợp các thuộc tính bán định danh <code>{gender, age_group, city}</code>.</p></li>
+</ol></li>
+</ul>
+<p>Dưới đây là nội dung tập dữ liệu mẫu đầu vào <code>csu_raw_identifiable_lab5.csv</code>:</p>
+<pre class="csv"><code>record_id,patient_name,national_id,phone_number,dob,gender,city,zip_code,initial_visit_date,followup_visit_date,diagnosis,uas7_score
+101,Nguyen Van An,001085001234,0912345678,1985-04-12,M,Hanoi,10000,2025-01-10,2025-04-10,Chronic Urticaria,34
+102,Tran Thi Binh,001192005678,0987654321,1992-09-25,F,Hanoi,10000,2025-02-15,2025-05-15,Chronic Urticaria,22
+103,Le Van Cuong,079032009876,0903123456,1932-11-03,M,HCMC,70000,2025-01-20,2025-04-20,Chronic Urticaria,40
+104,Pham Thi Dung,001088002468,0918987654,1988-06-18,F,Danang,55000,2025-03-01,2025-06-01,Chronic Urticaria,18
+105,Hoang Van Em,001085009999,0977112233,1985-12-05,M,Hanoi,10000,2025-02-01,2025-05-01,Chronic Urticaria,28</code></pre>
+</section>
+<section id="mã-nguồn-python-thực-thi-đường-ống-khử-định-danh-và-kiểm-định-k-anonymity" class="level3">
+<h3 class="anchored" data-anchor-id="mã-nguồn-python-thực-thi-đường-ống-khử-định-danh-và-kiểm-định-k-anonymity">5.3.2. Mã nguồn Python thực thi đường ống khử định danh và kiểm định <span class="math inline">\(k\)</span>-Anonymity</h3>
+<p>Đoạn mã dưới đây (<code>labs/ch05_deid_pipeline/deidentify_csu_lab5.py</code>) thực hiện trọn vẹn quy trình khử định danh, kiểm tra bất biến thời gian lâm sàng và đo lường kích thước các nhóm tương đương:</p>
+<pre class="text"><code>"""
+Mô-đun thực hành Lab 5: Đường ống Khử định danh Dữ liệu Y sinh (De-identification Pipeline)
+Sách chuyên khảo: Quản lý Dữ liệu Nghiên cứu Y sinh (Biomedical RDM)
+Lưu ý: Mã nguồn minh họa kỹ thuật Date Shifting &amp; k-Anonymity; đầu ra giữ city và ngày dịch chuyển
+nên không tự động đạt chuẩn HIPAA Safe Harbor đầy đủ.
+"""
+
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+# -------------------------------------------------------------------------
+# 1. NẠP DỮ LIỆU THÔ ĐỊNH DANH TỔNG HỢP
+# -------------------------------------------------------------------------
+input_file = Path("csu_raw_identifiable_lab5.csv")
+df = pd.read_csv(input_file)
+print(f"Tổng số bản ghi đầu vào: {len(df)}")
+
+# -------------------------------------------------------------------------
+# 2. BƯỚC 1: LOẠI BỎ ĐỊNH DANH TRỰC TIẾP (DIRECT IDENTIFIERS REMOVAL)
+# -------------------------------------------------------------------------
+direct_identifiers = ["patient_name", "national_id", "phone_number", "zip_code"]
+df_clean = df.drop(columns=direct_identifiers).copy()
+print(f"Đã loại bỏ các thuộc tính định danh trực tiếp: {direct_identifiers}")
+
+# -------------------------------------------------------------------------
+# 3. BƯỚC 2: TÍNH TUỔI VÀ TỔNG QUÁT HÓA (AGE TOP-CODING &amp; BINNING)
+# -------------------------------------------------------------------------
+df_clean["dob_dt"] = pd.to_datetime(df_clean["dob"])
+ref_date = pd.to_datetime("2026-01-01")
+df_clean["age_years"] = ((ref_date - df_clean["dob_dt"]).dt.days // 365.25).astype(int)
+
+# Che giấu độ tuổi &gt; 89 thành nhóm '90+'
+df_clean["age_display"] = df_clean["age_years"].apply(lambda x: "90+" if x &gt; 89 else str(x))
+
+# Phân nhóm tuổi (Generalization) để giảm tính duy nhất của Quasi-Identifiers
+bins = [0, 18, 30, 45, 60, 75, 89, 130]
+labels = ["&lt;18", "18-29", "30-44", "45-59", "60-74", "75-89", "90+"]
+df_clean["age_group"] = pd.cut(df_clean["age_years"], bins=bins, labels=labels, right=True)
+
+# -------------------------------------------------------------------------
+# 4. BƯỚC 3: DỊCH CHUYỂN NGÀY NGẪU NHIÊN THEO BỆNH NHÂN (DATE SHIFTING)
+#    Lưu ý: Seed cố định chỉ phục vụ tái lập bài Lab; trong thực tế phải dùng
+#    bộ sinh số ngẫu nhiên an toàn mật mã (secrets / os.urandom).
+# -------------------------------------------------------------------------
+rng = np.random.default_rng(seed=42)
+unique_records = df_clean["record_id"].unique()
+shift_days_map = {rec_id: int(rng.integers(-180, 181)) for rec_id in unique_records}
+df_clean["shift_days"] = df_clean["record_id"].map(shift_days_map)
+
+date_columns = ["dob", "initial_visit_date", "followup_visit_date"]
+for col in date_columns:
+    df_clean[col + "_dt"] = pd.to_datetime(df_clean[col])
+    df_clean[col + "_shifted"] = df_clean[col + "_dt"] + pd.to_timedelta(df_clean["shift_days"], unit="D")
+    df_clean[col + "_shifted_str"] = df_clean[col + "_shifted"].dt.strftime("%Y-%m-%d")
+
+# -------------------------------------------------------------------------
+# 5. BƯỚC 4: KIỂM CHỨNG BẤT BIẾN KHOẢNG THỜI GIAN LÂM SÀNG
+# -------------------------------------------------------------------------
+df_clean["gap_original"] = (
+    pd.to_datetime(df_clean["followup_visit_date"]) - pd.to_datetime(df_clean["initial_visit_date"])
+).dt.days
+df_clean["gap_shifted"] = (
+    df_clean["followup_visit_date_shifted"] - df_clean["initial_visit_date_shifted"]
+).dt.days
+
+is_gap_preserved = bool((df_clean["gap_original"] == df_clean["gap_shifted"]).all())
+print(f"Khoảng thời gian theo dõi lâm sàng được bảo toàn 100%: {is_gap_preserved}")
+
+# -------------------------------------------------------------------------
+# 6. BƯỚC 5: ĐO LƯỜNG CHỈ SỐ k-ANONYMITY TRÊN QUASI-IDENTIFIERS
+# -------------------------------------------------------------------------
+qi_columns = ["gender", "age_group", "city"]
+grouped_qi = df_clean.groupby(qi_columns, observed=False).size().reset_index(name="equivalence_class_size")
+non_empty_classes = grouped_qi[grouped_qi["equivalence_class_size"] &gt; 0].sort_values(
+    by="equivalence_class_size"
+)
+k_anonymity_value = int(non_empty_classes["equivalence_class_size"].min())
+
+print("\n--- BÁO CÁO ĐO LƯỜNG k-ANONYMITY ---")
+print(f"Tập thuộc tính bán định danh (QIs): {qi_columns}")
+print(f"Giá trị k-Anonymity tối thiểu đạt được của tập dữ liệu: k = {k_anonymity_value}")
+print("Chi tiết các nhóm tương đương hiện có:")
+print(non_empty_classes.to_string(index=False))
+
+# -------------------------------------------------------------------------
+# 7. XUẤT TỆP DỮ LIỆU ĐÃ XỬ LÝ (KHÔNG KÈM CỘT shift_days BÍ MẬT)
+# -------------------------------------------------------------------------
+final_columns = [
+    "record_id",
+    "gender",
+    "city",
+    "age_display",
+    "age_group",
+    "initial_visit_date_shifted_str",
+    "followup_visit_date_shifted_str",
+    "diagnosis",
+    "uas7_score",
+]
+df_deidentified = df_clean[final_columns].rename(
+    columns={
+        "initial_visit_date_shifted_str": "initial_visit_date",
+        "followup_visit_date_shifted_str": "followup_visit_date",
+    }
+)
+
+output_file = Path("csu_deidentified_lab5.csv")
+df_deidentified.to_csv(output_file, index=False, encoding="utf-8")
+print(f"\nĐã xuất tệp dữ liệu sau xử lý tại: {output_file}")</code></pre>
+</section>
+<section id="rubric-tự-đối-chiếu-kết-quả-thực-hành-lab-5-thang-điểm-20" class="level3">
+<h3 class="anchored" data-anchor-id="rubric-tự-đối-chiếu-kết-quả-thực-hành-lab-5-thang-điểm-20">5.3.3. Rubric tự đối chiếu kết quả thực hành Lab 5 (Thang điểm 20)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 23%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tiêu chí đánh giá</th>
+<th style="text-align: center;">Trọng số</th>
+<th style="text-align: left;">Mức đạt chuẩn tối đa (100% điểm)</th>
+<th style="text-align: left;">Mức đạt trung bình (50% điểm)</th>
+<th style="text-align: left;">Mức chưa đạt (0% điểm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Phân loại thuộc tính định danh</strong></td>
+<td style="text-align: center;"><strong>4 điểm</strong></td>
+<td style="text-align: left;">Phân định chính xác 100% định danh trực tiếp, bán định danh (<em>Quasi-Identifiers</em>) và thuộc tính nhạy cảm; giải thích rõ vai trò của từng nhóm.</td>
+<td style="text-align: left;">Nhận diện được họ tên và số điện thoại nhưng bỏ sót ngày khám và đơn vị địa lý trong danh mục QIs.</td>
+<td style="text-align: left;">Không phân biệt được <em>Direct Identifiers</em> với <em>Quasi-Identifiers</em>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Thuật toán <em>Patient-Level Date Shifting</em></strong></td>
+<td style="text-align: center;"><strong>5 điểm</strong></td>
+<td style="text-align: left;">Sinh hệ số dịch chuyển ngẫu nhiên riêng biệt <span class="math inline">\(\delta_i\)</span> cho từng bệnh nhân và chứng minh khoảng cách ngày lâm sàng (<span class="math inline">\(\Delta t\)</span>) bảo toàn chính xác <span class="math inline">\(100\%\)</span>.</td>
+<td style="text-align: left;">Cộng cùng một hằng số ngày cố định cho toàn bộ bệnh nhân hoặc làm sai lệch khoảng cách giữa các lần khám.</td>
+<td style="text-align: left;">Xóa bỏ toàn bộ biến ngày tháng hoặc không thực hiện dịch chuyển ngày.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Tổng quát hóa &amp; <em>Top-coding</em> tuổi</strong></td>
+<td style="text-align: center;"><strong>4 điểm</strong></td>
+<td style="text-align: left;">Chuyển đúng độ tuổi <span class="math inline">\(&gt; 89\)</span> thành nhóm <code>'90+'</code> và xây dựng các khoảng nhóm tuổi (<code>age_group</code>) hợp lý phục vụ phân tích dịch tễ.</td>
+<td style="text-align: left;">Có tính toán tuổi từ ngày sinh nhưng quên áp dụng quy tắc che giấu độ tuổi <span class="math inline">\(&gt; 89\)</span>.</td>
+<td style="text-align: left;">Giữ nguyên ngày tháng năm sinh gốc trong tệp xuất ra.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. Đo lường chỉ số <span class="math inline">\(k\)</span>-Anonymity</strong></td>
+<td style="text-align: center;"><strong>4 điểm</strong></td>
+<td style="text-align: left;">Tính toán chính xác giá trị <span class="math inline">\(k\)</span> tối thiểu trên tổ hợp QIs, chỉ ra nhóm tương đương nhỏ nhất (<span class="math inline">\(k = 1\)</span> trên mẫu 5 bản ghi) và đề xuất biện pháp tăng <span class="math inline">\(k\)</span> bằng tổng quát hóa/ức chế.</td>
+<td style="text-align: left;">Tính được kích thước nhóm nhưng chưa diễn giải được ý nghĩa rủi ro tái định danh khi <span class="math inline">\(k = 1\)</span>.</td>
+<td style="text-align: left;">Không tính toán được chỉ số <span class="math inline">\(k\)</span>-Anonymity.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>5. Nhận diện giới hạn tuân thủ</strong></td>
+<td style="text-align: center;"><strong>3 điểm</strong></td>
+<td style="text-align: left;">Phân tích rõ vì sao đầu ra bài Lab (còn giữ <code>city</code> và ngày dịch chuyển) chưa đạt chuẩn <em>HIPAA Safe Harbor</em> đầy đủ và đối chiếu đúng nguyên tắc bảo vệ dữ liệu y tế tại <strong>Chương 8</strong>.</td>
+<td style="text-align: left;">Nêu được khái niệm bảo mật chung nhưng chưa chỉ ra điểm khác biệt giữa đầu ra bài Lab và yêu cầu quy phạm.</td>
+<td style="text-align: left;">Khẳng định sai rằng đầu ra bài Lab đã ẩn danh tuyệt đối trong mọi bối cảnh.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study">5.4. Cạm bẫy, thực hành tốt và hướng mở <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" class="level3">
+<h3 class="anchored" data-anchor-id="đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị">5.4.1. Đối chiếu 6 cặp cạm bẫy thường gặp và thực hành tốt khuyến nghị</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">STT</th>
+<th style="text-align: left;">Cạm bẫy thường gặp (<em>Pitfalls</em>)</th>
+<th style="text-align: left;">Hệ quả trong nghiên cứu y sinh</th>
+<th style="text-align: left;">Thực hành tốt khuyến nghị (<em>Best Practices</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>Cho rằng xóa bỏ họ tên, số CCCD và số điện thoại là đã “ẩn danh hoàn toàn” tập dữ liệu.</strong></td>
+<td style="text-align: left;">Dữ liệu vẫn có thể bị tái định danh dễ dàng thông qua tấn công liên kết (<em>Linkage Attack</em>) bằng ngày sinh, giới tính và địa bàn cư trú.</td>
+<td style="text-align: left;">Kiểm toán toàn diện các thuộc tính bán định danh (<em>Quasi-Identifiers</em>), đo lường <span class="math inline">\(k\)</span>-Anonymity / <span class="math inline">\(l\)</span>-Diversity và phân biệt rõ dữ liệu giả danh với ẩn danh hoàn toàn.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>Sử dụng cùng một hằng số dịch chuyển ngày cố định</strong> (ví dụ cộng đúng <span class="math inline">\(100\)</span> ngày) cho tất cả bệnh nhân trong bảng.</td>
+<td style="text-align: left;">Nếu kẻ tấn công biết chính xác ngày nhập viện của một bệnh nhân bất kỳ, kẻ đó suy ra ngay hằng số dịch chuyển và giải mã toàn bộ mốc thời gian của cả tập dữ liệu.</td>
+<td style="text-align: left;">Sinh số nguyên dịch chuyển ngẫu nhiên độc lập <span class="math inline">\(\delta_i\)</span> cho từng cá nhân bằng bộ sinh số ngẫu nhiên an toàn mật mã (<em>CSPRNG</em>) và lưu tách biệt bảng khóa dịch chuyển.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3</strong></td>
+<td style="text-align: left;"><strong>Khử định danh dữ liệu bảng nhưng quên làm sạch siêu dữ liệu ảnh y tế (DICOM) và ghi chú lâm sàng tự do.</strong></td>
+<td style="text-align: left;">Tên bệnh nhân, ngày sinh và mã hồ sơ vẫn nằm nguyên trong thẻ tiêu đề DICOM (<code>PatientName</code>, <code>PatientID</code>) hoặc chữ ký bác sĩ cuối văn bản bệnh án.</td>
+<td style="text-align: left;">Áp dụng đường ống khử định danh đa phương thức: quét và xóa thẻ định danh DICOM (<em>DICOM Header Scrubbing</em>) và dùng mô hình nhận diện thực thể y khoa (Clinical NER) lọc văn bản tự do.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4</strong></td>
+<td style="text-align: left;"><strong>Dùng hàm băm mật mã thông thường (MD5/SHA-256 không muối) trên số CCCD hoặc mã bảo hiểm y tế.</strong></td>
+<td style="text-align: left;">Do không gian số CCCD hữu hạn, kẻ tấn công có thể băm toàn bộ dải số có thể có (<em>Rainbow Table / Brute-force Attack</em>) để khôi phục danh tính gốc trong vài giây.</td>
+<td style="text-align: left;">Bắt buộc sử dụng hàm băm mật mã kết hợp chuỗi muối bí mật độ dài lớn (<em>Salted HMAC-SHA256</em>) hoặc cấp mã giả danh ngẫu nhiên hoàn toàn (<em>Random UUID</em>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>5</strong></td>
+<td style="text-align: left;"><strong>Đẩy mức ẩn danh hóa lên quá cực đoan</strong> (xóa hết biến tuổi, địa lý, thời gian) khi chia sẻ dữ liệu trong nội bộ nhóm nghiên cứu được phê duyệt.</td>
+<td style="text-align: left;">Phá hủy hoàn toàn giá trị phân tích dịch tễ học và biến thiên lâm sàng (<em>Data Utility</em> sụp đổ).</td>
+<td style="text-align: left;">Áp dụng mô hình phân tầng truy cập: giữ độ chi tiết dữ liệu trong <strong>Môi trường Nghiên cứu Tin cậy (TRE)</strong> có kiểm soát chặt chẽ thay vì công bố công khai dữ liệu đã bị làm méo quá mức.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>6</strong></td>
+<td style="text-align: left;"><strong>Xuất các bảng thống kê tổng hợp hoặc trọng số mô hình học sâu ra khỏi TRE mà không kiểm duyệt đầu ra.</strong></td>
+<td style="text-align: left;">Các ô bảng chéo có cỡ mẫu quá nhỏ (<span class="math inline">\(N = 1\)</span> hoặc <span class="math inline">\(N = 2\)</span>) hoặc mô hình học sâu ghi nhớ dữ liệu huấn luyện (<em>Membership Inference Attack</em>) làm lộ thông tin cá nhân.</td>
+<td style="text-align: left;">Thực thi quy trình kiểm duyệt đầu ra (<em>Air-lock Output Checking</em>), áp dụng ngưỡng chặn ô nhỏ (<em>Small Cell Suppression</em>, ví dụ <span class="math inline">\(N &lt; 5\)</span>) và huấn luyện mô hình với <strong>Differential Privacy (DP-SGD)</strong>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cầu-nối-lâm-sàng-kỹ-thuật-bảo-vệ-quyền-riêng-tư-cho-nhóm-bệnh-hiếm-tại-bệnh-viện" class="level3 clinical-bridge">
+<h3 class="anchored" data-anchor-id="cầu-nối-lâm-sàng-kỹ-thuật-bảo-vệ-quyền-riêng-tư-cho-nhóm-bệnh-hiếm-tại-bệnh-viện">Cầu nối Lâm sàng – Kỹ thuật: Bảo vệ quyền riêng tư cho nhóm bệnh hiếm tại Bệnh viện</h3>
+<p>Trong nghiên cứu các bệnh lý hiếm gặp hoặc biến cố bất lợi đặc thù tại một bệnh viện chuyên khoa, chỉ cần kết hợp thông tin <em>“bệnh nhân nam, 78 tuổi, mắc bệnh hiếm X điều trị tại Khoa Y”</em> là đủ để nhận diện chính xác người bệnh trong thực tế lâm sàng, ngay cả khi đã xóa hết định danh trực tiếp. Bác sĩ chuyên khoa cần cảnh báo sớm cho kỹ sư dữ liệu về các đặc điểm lâm sàng có tính nhận diện cao này để áp dụng biện pháp tổng quát hóa phù hợp hoặc đưa toàn bộ quá trình phân tích vào môi trường cô lập <strong>TRE</strong>.</p>
+</section>
+<section id="giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" class="level3">
+<h3 class="anchored" data-anchor-id="giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở">5.4.2. Giới hạn hiện tại và hướng nghiên cứu mở</h3>
+<ol type="1">
+<li><p><strong>Giới hạn của các phương pháp ẩn danh hóa truyền thống trước dữ liệu lớn đa chiều:</strong> Khi số chiều thuộc tính bán định danh tăng cao (như dữ liệu đa hệ gen, chuỗi thời gian sinh hiệu liên tục hoặc hình ảnh y tế 3D), việc áp dụng <span class="math inline">\(k\)</span>-Anonymity truyền thống thường dẫn đến hiện tượng “lời nguyền số chiều” (<em>curse of dimensionality</em>), làm mất mát quá nhiều thông tin hữu dụng [<span class="citation" data-cites="ref_120">El Emam (<a href="#ref-ref_120" role="doc-biblioref">2013</a>)</span>; <span class="citation" data-cites="ref_121">Dwork (<a href="#ref-ref_121" role="doc-biblioref">2014</a>)</span>].</p></li>
+<li><p><strong>Hướng nghiên cứu mở:</strong></p>
+<ul>
+<li><p><strong>Dữ liệu tổng hợp bảo toàn riêng tư (<em>Privacy-Preserving Synthetic Data</em>):</strong> Kết hợp các mô hình sinh sâu (GANs, Diffusion Models, LLMs) với đảm bảo toán học <strong><span class="math inline">\(\varepsilon\)</span>-Differential Privacy</strong> để tạo ra các tập dữ liệu bệnh nhân nhân tạo giữ nguyên phân phối thống kê đa biến nhưng không ánh xạ 1-1 tới bất kỳ cá nhân thật nào [<span class="citation" data-cites="ref_121">Dwork (<a href="#ref-ref_121" role="doc-biblioref">2014</a>)</span>].</p></li>
+<li><p><strong>Học liên kết (<em>Federated Learning</em>) kết hợp Tính toán đa bên an toàn (<em>Secure Multi-Party Computation — SMPC</em>):</strong> Cho phép nhiều bệnh viện cùng huấn luyện chung một mô hình AI y tế thông qua trao đổi tham số cập nhật đã được mã hóa hoặc bổ sung nhiễu vi phân mà không cần tập trung dữ liệu bệnh án thô.</p></li>
+</ul></li>
+</ol>
+</section>
+<section id="nhật-ký-cập-nhật-chương-changelog" class="level3">
+<h3 class="anchored" data-anchor-id="nhật-ký-cập-nhật-chương-changelog">5.4.3. Nhật ký cập nhật chương (<code>Changelog</code>)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Phiên bản</th>
+<th style="text-align: left;">Ngày cập nhật</th>
+<th style="text-align: left;">Tóm tắt nội dung thay đổi</th>
+<th style="text-align: left;">Người thực hiện</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>1.0.0</code></td>
+<td style="text-align: left;"><code>2026-11-26</code></td>
+<td style="text-align: left;">Bản sơ thảo 7 mục bao gồm HIPAA, GDPR, pháp lý Việt Nam, <span class="math inline">\(k\)</span>-Anonymity, <span class="math inline">\(l\)</span>-Diversity, Differential Privacy, Five Safes/TRE và Lab 5 Python.</td>
+<td style="text-align: left;">TS. Hoàng Quang Huy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>2.0.0</code></td>
+<td style="text-align: left;"><code>2026-11-27</code></td>
+<td style="text-align: left;">Tái cấu trúc sang mô hình hình cây 2 tầng (<code>[Cơ sở]</code> và <code>[Nâng cao &amp; Case Study]</code>); chuẩn hóa đánh số phân cấp thập phân gắn tiền tố số chương (<code>5.1.</code>, <code>5.1.1.</code>); cắt tách toàn bộ mục pháp lý Việt Nam (<code>3.3</code> cũ) sang <strong>Chương 8</strong> và thay thế bằng đoạn dẫn chiếu liên chương (<code>5.1.2.3.</code>); bổ sung 6 cặp Cạm bẫy – Thực hành tốt, Bảng tổng hợp bằng chứng khoa học và hai giáo trình nền tảng <code>[@ref_120]</code>, <code>[@ref_121]</code>.</td>
+<td style="text-align: left;">TS. Hoàng Quang Huy</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tổng-kết-thảo-luận-và-thuật-ngữ-mới" class="level2">
+<h2 class="anchored" data-anchor-id="tổng-kết-thảo-luận-và-thuật-ngữ-mới">5.5. Tổng kết, thảo luận và thuật ngữ mới</h2>
+<section id="tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-5" class="level3">
+<h3 class="anchored" data-anchor-id="tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-5">5.5.1. Tóm tắt các luận điểm cốt lõi của Chương 5</h3>
+<ol type="1">
+<li><p><strong>Xóa định danh trực tiếp không đồng nghĩa với ẩn danh hoàn toàn:</strong> Tấn công liên kết (<em>Linkage Attack</em>) qua các thuộc tính bán định danh (<em>Quasi-Identifiers</em>) như ngày sinh, giới tính và địa bàn cư trú có thể tái định danh cá nhân nếu không được tổng quát hóa và kiểm chứng định lượng [<span class="citation" data-cites="ref_068">Sweeney (<a href="#ref-ref_068" role="doc-biblioref">2002</a>)</span>; <span class="citation" data-cites="ref_120">El Emam (<a href="#ref-ref_120" role="doc-biblioref">2013</a>)</span>].</p></li>
+<li><p><strong>Phân biệt rạch ròi Dữ liệu giả danh (<em>Pseudonymised</em>) và Dữ liệu ẩn danh (<em>Anonymised</em>):</strong> Chừng nào nhóm nghiên cứu còn lưu giữ khóa liên kết đối chiếu với danh tính người bệnh, tập dữ liệu vẫn là dữ liệu cá nhân nhạy cảm và phải tuân thủ đầy đủ nghĩa vụ bảo vệ dữ liệu theo chuẩn mực quốc tế (GDPR) cũng như pháp luật Việt Nam (<strong>Chương 8</strong>) [<span class="citation" data-cites="ref_113">Parliament và European Union (<a href="#ref-ref_113" role="doc-biblioref">2016</a>)</span>].</p></li>
+<li><p><strong>Các mô hình bảo vệ toán học giải quyết các cấp độ rủi ro khác nhau:</strong> <span class="math inline">\(k\)</span>-Anonymity chống liên kết định danh qua nhóm tương đương; <span class="math inline">\(l\)</span>-Diversity chống suy diễn thuộc tính nhạy cảm qua tấn công đồng nhất; còn <span class="math inline">\(\varepsilon\)</span>-Differential Privacy cung cấp đảm bảo xác suất hình thức độc lập với tri thức phụ trợ của kẻ tấn công [<span class="citation" data-cites="ref_068">Sweeney (<a href="#ref-ref_068" role="doc-biblioref">2002</a>)</span>; <span class="citation" data-cites="ref_069">Machanavajjhala (<a href="#ref-ref_069" role="doc-biblioref">2007</a>)</span>; <span class="citation" data-cites="ref_070">Dwork (<a href="#ref-ref_070" role="doc-biblioref">2008</a>)</span>; <span class="citation" data-cites="ref_121">Dwork (<a href="#ref-ref_121" role="doc-biblioref">2014</a>)</span>].</p></li>
+<li><p><strong>Môi trường Nghiên cứu Tin cậy (TREs) và khung Five Safes</strong> hiện thực hóa nguyên tắc <em>“đưa thuật toán đến dữ liệu”</em> (<em>Code-to-Data</em>), giúp cân bằng tối ưu giữa an toàn quyền riêng tư người bệnh và giá trị khai thác khoa học trên đường cong <em>Privacy–Utility Trade-off</em>.</p></li>
+</ol>
+</section>
+<section id="câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao" class="level3">
+<h3 class="anchored" data-anchor-id="câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao">5.5.2. Câu hỏi thảo luận và bài tập tình huống nâng cao</h3>
+<ol type="1">
+<li><p><strong>Câu hỏi thảo luận 1 (Phân biệt giả danh và ẩn danh):</strong> Một nghiên cứu viên khẳng định rằng: <em>“Sau khi tôi xóa cột Họ tên, Số CCCD và Số điện thoại khỏi bảng dữ liệu và thay bằng mã <code>BN001</code>, <code>BN002</code>…, tập dữ liệu đã ẩn danh hoàn toàn và có thể công bố công khai trên Internet”</em>. Hãy phản biện nhận định này dựa trên khái niệm thuộc tính bán định danh (<em>Quasi-Identifiers</em>), nguy cơ tấn công liên kết và sự phân định giữa dữ liệu giả danh với dữ liệu ẩn danh hoàn toàn.</p></li>
+<li><p><strong>Câu hỏi thảo luận 2 (Đánh đổi Bảo mật – Hữu dụng):</strong> Vì sao trong mô hình <span class="math inline">\(k\)</span>-Anonymity, việc tăng tham số <span class="math inline">\(k\)</span> lên mức quá lớn (ví dụ <span class="math inline">\(k = 50\)</span>) sẽ làm giảm nguy cơ tái định danh nhưng đồng thời có thể làm suy giảm nghiêm trọng giá trị phân tích dịch tễ học của tập dữ liệu? Nhà quản trị dữ liệu cần lựa chọn giải pháp kiến trúc nào khi cần nghiên cứu trên các biến số lâm sàng chi tiết?</p></li>
+<li><p><strong>Bài tập tình huống nâng cao (Kiểm toán kiến trúc chia sẻ dữ liệu hợp tác Viện – Doanh nghiệp):</strong> Một bệnh viện đa khoa dự định hợp tác với một doanh nghiệp công nghệ y tế để phát triển thuật toán trí tuệ nhân tạo hỗ trợ sàng lọc tổn thương da liễu từ <span class="math inline">\(10.000\)</span> hồ sơ bệnh án điện tử và <span class="math inline">\(20.000\)</span> ảnh chụp lâm sàng. Phía doanh nghiệp đề xuất: <em>“Bệnh viện hãy xuất toàn bộ dữ liệu gốc sang máy chủ đám mây của công ty, chúng tôi sẽ tự chạy công cụ khử định danh và ký thỏa thuận bảo mật thông tin (NDA)”</em>. Dưới góc độ Cán bộ Bảo vệ Dữ liệu và <em>Data Steward</em> của bệnh viện:</p>
+<ul>
+<li><p>Hãy chỉ ra ít nhất 3 rủi ro kỹ thuật và an ninh dữ liệu nghiêm trọng của phương án trên (đối chiếu đồng thời hành lang pháp lý bảo vệ dữ liệu y tế Việt Nam tại <strong>Chương 8</strong> và Phụ lục <code>docs/appendices/legal.md</code>).</p></li>
+<li><p>Hãy thiết kế kiến trúc thay thế an toàn dựa trên quy trình khử định danh tại nguồn trong hạ tầng bệnh viện (<em>In-hospital De-identification Pipeline</em>) kết hợp <strong>Môi trường Nghiên cứu Tin cậy (TRE)</strong> và kiểm duyệt đầu ra (<em>Air-lock</em>).</p></li>
+</ul></li>
+</ol>
+</section>
+<section id="bảng-thuật-ngữ-mới-của-chương" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-thuật-ngữ-mới-của-chương">5.5.3. Bảng thuật ngữ mới của chương</h3>
+<p><em>(Đồng bộ với cơ sở dữ liệu thuật ngữ chuẩn <code>editorial/glossary.yml</code>)</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Thuật ngữ tiếng Việt</th>
+<th style="text-align: left;">Thuật ngữ tiếng Anh</th>
+<th style="text-align: left;">Viết tắt</th>
+<th style="text-align: left;">Phân tầng</th>
+<th style="text-align: left;">Định nghĩa chuẩn hóa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Khử định danh dữ liệu</strong></td>
+<td style="text-align: left;">Data De-identification</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Quá trình loại bỏ, mã hóa hoặc tổng quát hóa các thông tin định danh cá nhân trong tập dữ liệu y tế nhằm ngăn chặn việc nhận diện chủ thể dữ liệu.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Thuộc tính bán định danh</strong></td>
+<td style="text-align: left;">Quasi-Identifiers</td>
+<td style="text-align: left;">QIs</td>
+<td style="text-align: left;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Các biến số không định danh trực tiếp từng cá nhân riêng lẻ nhưng khi kết hợp với nhau (như ngày sinh, giới tính, địa bàn cư trú) có thể liên kết với nguồn dữ liệu ngoài để tái định danh.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Dữ liệu giả danh</strong></td>
+<td style="text-align: left;">Pseudonymised Data</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Dữ liệu cá nhân đã thay thế định danh trực tiếp bằng mã giả danh nhưng vẫn tồn tại bảng khóa liên kết tách biệt cho phép khôi phục danh tính khi được ủy quyền.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Tính ẩn danh bậc <span class="math inline">\(k\)</span></strong></td>
+<td style="text-align: left;"><span class="math inline">\(k\)</span>-Anonymity</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Mô hình ẩn danh hóa yêu cầu mỗi tổ hợp giá trị thuộc tính bán định danh phải xuất hiện ở ít nhất <span class="math inline">\(k\)</span> bản ghi khác nhau (tạo thành một nhóm tương đương kích thước <span class="math inline">\(\ge k\)</span>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Riêng tư vi phân</strong></td>
+<td style="text-align: left;">Differential Privacy</td>
+<td style="text-align: left;">DP</td>
+<td style="text-align: left;"><code>[Nâng cao]</code></td>
+<td style="text-align: left;">Khung đảm bảo toán học hình thức bảo đảm kết quả đầu ra của thuật toán phân tích hầu như không thay đổi (giới hạn bởi ngân sách <span class="math inline">\(\varepsilon\)</span>) dù có hay không sự hiện diện của bất kỳ cá nhân đơn lẻ nào.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Môi trường nghiên cứu tin cậy</strong></td>
+<td style="text-align: left;">Trusted Research Environment</td>
+<td style="text-align: left;">TRE</td>
+<td style="text-align: left;"><code>[Nâng cao]</code></td>
+<td style="text-align: left;">Hạ tầng tính toán cô lập và được kiểm soát chặt chẽ vận hành theo nguyên tắc <em>“đưa thuật toán đến dữ liệu”</em> (<em>Code-to-Data</em>) và khung quản trị Five Safes.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tài-liệu-tham-khảo" class="level2">
+<h2 class="anchored" data-anchor-id="tài-liệu-tham-khảo">Tài liệu tham khảo</h2>
+<ul>
+<li><p><code>[@ref_068]</code> Sweeney, L. (2002). <span class="math inline">\(k\)</span>-Anonymity: A model for protecting privacy. <em>International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems</em>, 10(5), 557–570. https://doi.org/10.1142/S0218488502001648</p></li>
+<li><p><code>[@ref_069]</code> Machanavajjhala, A., Kifer, D., Gehrke, J., &amp; Venkitasubramaniam, M. (2007). <span class="math inline">\(\ell\)</span>-Diversity: Privacy beyond <span class="math inline">\(k\)</span>-anonymity. <em>ACM Transactions on Knowledge Discovery from Data</em>, 1(1), Article 3. https://doi.org/10.1145/1217299.1217302</p></li>
+<li><p><code>[@ref_070]</code> Dwork, C. (2008). Differential privacy: A survey of results. In M. Agrawal, D. Du, Z. Duan, &amp; A. Li (Eds.), <em>Theory and Applications of Models of Computation (TAMC 2008)</em> (Lecture Notes in Computer Science, Vol. 4978, pp.&nbsp;1–19). Springer. https://doi.org/10.1007/978-3-540-79228-4_1</p></li>
+<li><p><code>[@ref_113]</code> European Parliament &amp; Council of the European Union. (2016). <em>Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (General Data Protection Regulation — GDPR)</em>. Official Journal of the European Union.</p></li>
+<li><p><code>[@ref_114]</code> European Parliament &amp; Council of the European Union. (2025). <em>Regulation (EU) 2025/327 of the European Parliament and of the Council of 11 February 2025 on the European Health Data Space (EHDS)</em>. Official Journal of the European Union.</p></li>
+<li><p><code>[@ref_115]</code> U.S. Department of Health and Human Services. (n.d.). <em>Title 45 Code of Federal Regulations § 164.514 — Other requirements relating to uses and disclosures of protected health information (HIPAA Privacy Rule)</em>. U.S. Government Publishing Office.</p></li>
+<li><p><code>[@ref_120]</code> El Emam, K. (2013). <em>Guide to the De-Identification of Personal Health Information</em>. CRC Press. https://doi.org/10.1201/b14764</p></li>
+<li><p><code>[@ref_121]</code> Dwork, C., &amp; Roth, A. (2014). The algorithmic foundations of differential privacy. <em>Foundations and Trends in Theoretical Computer Science</em>, 9(3–4), 211–407. https://doi.org/10.1561/0400000042</p></li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ref_121" class="csl-entry" role="listitem">
+Dwork, &amp; Roth, C. 2014. <span>“The algorithmic foundations of differential privacy”</span>. <em>Foundations and Trends in Theoretical Computer Science</em> 9 (3–4): 211–407. <a href="https://doi.org/10.1561/0400000042">https://doi.org/10.1561/0400000042</a>.
+</div>
+<div id="ref-ref_070" class="csl-entry" role="listitem">
+Dwork, C. 2008. <em>Differential privacy: A survey of results</em>. Springer. <a href="https://doi.org/10.1007/978-3-540-79228-4\_1">https://doi.org/10.1007/978-3-540-79228-4\_1</a>.
+</div>
+<div id="ref-ref_120" class="csl-entry" role="listitem">
+El Emam, K. 2013. <em>Guide to the De-Identification of Personal Health Information</em>. Auerbach Publications (CRC Press). <a href="https://doi.org/10.1201/b14764">https://doi.org/10.1201/b14764</a>.
+</div>
+<div id="ref-ref_115" class="csl-entry" role="listitem">
+Health, United States Department of, và Human Services. n.d. <em>45 CFR 164.514 — Other requirements relating to uses and disclosures of protected health information</em>. <a href="https://www.ecfr.gov/current/title-45/section-164.514">https://www.ecfr.gov/current/title-45/section-164.514</a>.
+</div>
+<div id="ref-ref_069" class="csl-entry" role="listitem">
+Machanavajjhala, Kifer, A. 2007. <span>“ℓ-Diversity: Privacy beyond k-anonymity”</span>. <em>ACM Transactions on Knowledge Discovery from Data</em> 1: Article. <a href="https://doi.org/10.1145/1217299.1217302">https://doi.org/10.1145/1217299.1217302</a>.
+</div>
+<div id="ref-ref_113" class="csl-entry" role="listitem">
+Parliament, European, và Council of the European Union. 2016. <em>Regulation (EU) 2016/679 (General Data Protection Regulation)</em>. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a>.
+</div>
+<div id="ref-ref_114" class="csl-entry" role="listitem">
+Parliament, European, và Council of the European Union. 2025. <em>Regulation (EU) 2025/327 on the European Health Data Space</em>. <a href="https://eur-lex.europa.eu/eli/reg/2025/327/oj">https://eur-lex.europa.eu/eli/reg/2025/327/oj</a>.
+</div>
+<div id="ref-ref_068" class="csl-entry" role="listitem">
+Sweeney, L. 2002. <span>“k-Anonymity: A model for protecting privacy”</span>. <em>International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems</em> 10: 557–70. <a href="https://doi.org/10.1142/s0218488502001648">https://doi.org/10.1142/s0218488502001648</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../docs/chapters/ch04_quality_and_imputation.html" class="pagination-link" aria-label="Chất lượng dữ liệu và xử lý dữ liệu khuyết">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Chất lượng dữ liệu và xử lý dữ liệu khuyết</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../docs/chapters/ch06_fair_and_ai_ready.html" class="pagination-link" aria-label="Nguyên tắc FAIR, kho lưu trữ và dữ liệu sẵn sàng cho AI">
+        <span class="nav-page-text"><span class="chapter-title">Nguyên tắc FAIR, kho lưu trữ và dữ liệu sẵn sàng cho AI</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

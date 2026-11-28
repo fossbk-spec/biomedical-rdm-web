@@ -1,0 +1,20 @@
+.preview-banner {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 2000;
+  padding: .55rem 1rem;
+  background: #fff3cd;
+  border-bottom: 1px solid #d39e00;
+  color: #5c4400;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-align: center;
+}
+
+body { padding-top: 2.6rem; }
+table { width: 100%; }
+blockquote {
+  border-left: .3rem solid #4c78a8;
+  background: #f5f8fb;
+  padding: .75rem 1rem;
+}

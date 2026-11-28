@@ -1,0 +1,151 @@
+{
+  "mode": "preview",
+  "manifest_id": "preview-2026-11-28-b40f20443f9d",
+  "warnings": [
+    "docs/chapters/ch02_collection_and_redcap.md: cảnh báo khóa trích dẫn ref_117 đang ở trạng thái chờ (PENDING)",
+    "docs/chapters/ch03_standards_cdisc_fhir_omop.md: cảnh báo khóa trích dẫn ref_117 đang ở trạng thái chờ (PENDING)",
+    "docs/chapters/ch04_quality_and_imputation.md: cảnh báo khóa trích dẫn ref_030 đang ở trạng thái chờ (PENDING)",
+    "docs/chapters/ch05_privacy_and_deidentification.md: cảnh báo khóa trích dẫn ref_068 đang ở trạng thái chờ (PENDING)",
+    "docs/chapters/ch07_reproducibility_and_software.md: cảnh báo khóa trích dẫn ref_100 đang ở trạng thái chờ (PENDING)",
+    "docs/chapters/ch07_reproducibility_and_software.md: cảnh báo khóa trích dẫn ref_101 đang ở trạng thái chờ (PENDING)",
+    "docs/chapters/ch09_integration_and_synthesis.md: cảnh báo khóa trích dẫn ref_030 đang ở trạng thái chờ (PENDING)",
+    "docs/chapters/ch09_integration_and_synthesis.md: cảnh báo khóa trích dẫn ref_068 đang ở trạng thái chờ (PENDING)",
+    "docs/chapters/ch09_integration_and_synthesis.md: cảnh báo khóa trích dẫn ref_100 đang ở trạng thái chờ (PENDING)"
+  ],
+  "preview_status_sha256": "21db5eb3d55f8b2afa5b1476f8c50dd6763e7a6062a06d619526c1ecaaad1a25",
+  "files": [
+    {
+      "path": "docs/appendices/case-study-drmayday.md",
+      "source_sha256": "047d0aba6550f99f00de945ef2054d4e9307dca1c84fc1f2620e2c2fef10413c",
+      "output_sha256": "047d0aba6550f99f00de945ef2054d4e9307dca1c84fc1f2620e2c2fef10413c",
+      "bytes": 60693,
+      "changed": false
+    },
+    {
+      "path": "docs/appendices/fhir-omop-lab-notes.md",
+      "source_sha256": "cb17f1d5ba5e082ef3bcf0a8f82d9ff378bb31f8780bba838d0a9f59000e4e0a",
+      "output_sha256": "cb17f1d5ba5e082ef3bcf0a8f82d9ff378bb31f8780bba838d0a9f59000e4e0a",
+      "bytes": 3204,
+      "changed": false
+    },
+    {
+      "path": "docs/appendices/funder-templates.md",
+      "source_sha256": "6e5a5fc7504b0f120982f8a09e6156c26898dd2ae573b842c94414a9bf2aab8f",
+      "output_sha256": "6e5a5fc7504b0f120982f8a09e6156c26898dd2ae573b842c94414a9bf2aab8f",
+      "bytes": 9786,
+      "changed": false
+    },
+    {
+      "path": "docs/appendices/legal.md",
+      "source_sha256": "c602c3140eb7337f3d3ec8e35471ec71f8d06555ac5b0007b5750b3e778afa9c",
+      "output_sha256": "c602c3140eb7337f3d3ec8e35471ec71f8d06555ac5b0007b5750b3e778afa9c",
+      "bytes": 7851,
+      "changed": false
+    },
+    {
+      "path": "docs/appendices/privacy-lab-notes.md",
+      "source_sha256": "d0eff60db0d630ab8823367a7a8e9cfb9b3c71f8fb17a360eeaeb653f4d9d246",
+      "output_sha256": "d0eff60db0d630ab8823367a7a8e9cfb9b3c71f8fb17a360eeaeb653f4d9d246",
+      "bytes": 2168,
+      "changed": false
+    },
+    {
+      "path": "docs/appendices/quality-ai-lab-notes.md",
+      "source_sha256": "6adfe5dfed4e689090ce875a11772af2dad3d03756776d7b9c9e1a418fdb5ef2",
+      "output_sha256": "6adfe5dfed4e689090ce875a11772af2dad3d03756776d7b9c9e1a418fdb5ef2",
+      "bytes": 3823,
+      "changed": false
+    },
+    {
+      "path": "docs/appendices/redcap-lab-notes.md",
+      "source_sha256": "4cc155543d3c0fd847ad5fb3f052db2244855484bb6c5df4afb3d3a9b7fb24d7",
+      "output_sha256": "4cc155543d3c0fd847ad5fb3f052db2244855484bb6c5df4afb3d3a9b7fb24d7",
+      "bytes": 1079,
+      "changed": false
+    },
+    {
+      "path": "docs/appendices/retention.md",
+      "source_sha256": "1b4cc2cdfaf4c082dd49d3b86c21f390948faed6cfb6b05bc860669f2cbb234b",
+      "output_sha256": "1b4cc2cdfaf4c082dd49d3b86c21f390948faed6cfb6b05bc860669f2cbb234b",
+      "bytes": 2984,
+      "changed": false
+    },
+    {
+      "path": "docs/appendices/standards.md",
+      "source_sha256": "03956689f5e2f08ee9abff66930698733357720894e2962dba62eaaa8b86bdb6",
+      "output_sha256": "03956689f5e2f08ee9abff66930698733357720894e2962dba62eaaa8b86bdb6",
+      "bytes": 4435,
+      "changed": false
+    },
+    {
+      "path": "docs/chapters/ch01_overview_and_dmp.md",
+      "source_sha256": "27b3253f6ca5cd1cc92ded008dd070d02e0a29ce8ea9b8f2dafa9bdcc217cb1d",
+      "output_sha256": "3b0eabb5eb50b044399d326722f1b5ce4d4f2ee1e52ac87b3a37359a6a70d38c",
+      "bytes": 79533,
+      "changed": true
+    },
+    {
+      "path": "docs/chapters/ch02_collection_and_redcap.md",
+      "source_sha256": "4c564a12c881d1246c852aea9a8c00122d3bc6a24cf1809c564c28ac607266e6",
+      "output_sha256": "b40cba207bf991f5f1d3b2955595a8119c5fa801d5c0dfbdbaef17e55459c250",
+      "bytes": 92820,
+      "changed": true
+    },
+    {
+      "path": "docs/chapters/ch03_standards_cdisc_fhir_omop.md",
+      "source_sha256": "0a5f24b2933177b74c3e1eec4a07924c58c10d7ccb5728f9110f31e14c28a2b0",
+      "output_sha256": "5f2b1613d8396a35a6c7a44588137b1e88ad661aa770ca625f764a29e3645818",
+      "bytes": 33033,
+      "changed": true
+    },
+    {
+      "path": "docs/chapters/ch04_quality_and_imputation.md",
+      "source_sha256": "1f6a6f8afadd011169fdd830a1ba3c78660bd146411a1c9be42f941e1047bf31",
+      "output_sha256": "09113d7b3f8efc65223bcc865827a430256c9e667f57b880c1f15400d0962e1b",
+      "bytes": 63102,
+      "changed": true
+    },
+    {
+      "path": "docs/chapters/ch05_privacy_and_deidentification.md",
+      "source_sha256": "9dcb7e5628968ae9577f8e46dd1d574e591d33bd1545da7d9b34e0aac6c26b61",
+      "output_sha256": "a6ae5ad67d264a3f69720464fd03b2a07d4aebaedf06e2e5106661c31f9cf2c0",
+      "bytes": 61883,
+      "changed": true
+    },
+    {
+      "path": "docs/chapters/ch06_fair_and_ai_ready.md",
+      "source_sha256": "5155a8b6c5ac5636e90a15dc3b1277b5ebea492ca414a21b0fd73cb9d307fc3f",
+      "output_sha256": "31965040bc50be47beb79c77db451af0cfed38ae6f0a03061e4407ddd0f75346",
+      "bytes": 68173,
+      "changed": true
+    },
+    {
+      "path": "docs/chapters/ch07_reproducibility_and_software.md",
+      "source_sha256": "73948776992f08a982ba9d1ca7ecefc00c059895fda94c4fe2bb45f2e0afe534",
+      "output_sha256": "57fdde29f3534a8424db6e64b612d7c1d291b3a0963c0d109a6ed35abc7ff35b",
+      "bytes": 59006,
+      "changed": true
+    },
+    {
+      "path": "docs/chapters/ch08_vietnam_governance_and_law.md",
+      "source_sha256": "78319c48c9a52c5b7dd731362a47575439f02416359ee3e39e86322094f7c352",
+      "output_sha256": "da50db26518ac6b5e34c9508698f5a07a7ff2a934e9f51f14259ecab651482b5",
+      "bytes": 61828,
+      "changed": true
+    },
+    {
+      "path": "docs/chapters/ch09_integration_and_synthesis.md",
+      "source_sha256": "4d4563cee329a743aa196bc9dbac965e4ea5a2283227011fe0eebd9690b865c3",
+      "output_sha256": "10f38470ba8f31b412de90e8b6a47de99580db4c7e5f6a1a411d6019c47845a5",
+      "bytes": 72548,
+      "changed": true
+    },
+    {
+      "path": "references/references.bib",
+      "source_sha256": "2f3d8db09e3e0a0ba5b28e580a0c31a804d85b88a89f549f1d3f0adb0d130aed",
+      "output_sha256": "752652b959aa9c689d61a2b07f2914c0bd5347d7366d9f4537ef73ceb3d6245b",
+      "bytes": 42354,
+      "changed": true
+    }
+  ]
+}

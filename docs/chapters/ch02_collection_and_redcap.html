@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap) – Quản lý dữ liệu nghiên cứu y sinh</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../docs/chapters/ch03_standards_cdisc_fhir_omop.html" rel="next">
+<link href="../../docs/chapters/ch01_overview_and_dmp.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/chapters/ch02_collection_and_redcap.html"><span class="chapter-title">Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Quản lý dữ liệu nghiên cứu y sinh</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quản lý dữ liệu nghiên cứu y sinh</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../PREVIEW-STATUS.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PREVIEW-STATUS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch01_overview_and_dmp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch02_collection_and_redcap.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch03_standards_cdisc_fhir_omop.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chuẩn hóa dữ liệu y tế quốc tế: CDISC, HL7 FHIR và OMOP CDM (OHDSI)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch04_quality_and_imputation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chất lượng dữ liệu và xử lý dữ liệu khuyết</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch05_privacy_and_deidentification.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Bảo mật dữ liệu y tế và khử định danh (De-identification)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch06_fair_and_ai_ready.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nguyên tắc FAIR, kho lưu trữ và dữ liệu sẵn sàng cho AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch07_reproducibility_and_software.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tái lập tính toán và phần mềm nghiên cứu</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch08_vietnam_governance_and_law.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quản trị, đạo đức và khung pháp lý dữ liệu y tế tại Việt Nam</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch09_integration_and_synthesis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tích hợp kiến trúc quản lý dữ liệu y sinh đầu-cuối, lập kế hoạch DMSP và đồ án tổng hợp</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/case-study-drmayday.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục: Case Study — Quản trị dữ liệu cho dự án DrMayDay (mày đay, Bệnh viện Da liễu Trung ương)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/fhir-omop-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú lab FHIR–OMOP cho chương 3</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/funder-templates.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Yêu cầu và mẫu nhà tài trợ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/legal.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Pháp lý và định hướng chính sách</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/privacy-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú Lab 5: khử định danh minh họa</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/quality-ai-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú Lab 4 và Lab 6: chất lượng, FAIR và AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/redcap-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú lab REDCap</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/retention.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Thời hạn lưu trữ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/standards.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Chuẩn, công cụ và kho</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chương-2.-thu-thập-dữ-liệu-lâm-sàng-nguyên-tắc-alcoa-gcp-và-hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-redcap" id="toc-chương-2.-thu-thập-dữ-liệu-lâm-sàng-nguyên-tắc-alcoa-gcp-và-hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-redcap" class="nav-link active" data-scroll-target="#chương-2.-thu-thập-dữ-liệu-lâm-sàng-nguyên-tắc-alcoa-gcp-và-hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-redcap">Chương 2. Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap)</a>
+  <ul class="collapse">
+  <li><a href="#lời-mở-đầu" id="toc-lời-mở-đầu" class="nav-link" data-scroll-target="#lời-mở-đầu">Lời mở đầu</a>
+  <ul class="collapse">
+  <li><a href="#mục-tiêu-năng-lực-phân-hóa-liên-ngành" id="toc-mục-tiêu-năng-lực-phân-hóa-liên-ngành" class="nav-link" data-scroll-target="#mục-tiêu-năng-lực-phân-hóa-liên-ngành">Mục tiêu năng lực phân hóa liên ngành</a></li>
+  <li><a href="#bản-đồ-khái-niệm-tổng-quan" id="toc-bản-đồ-khái-niệm-tổng-quan" class="nav-link" data-scroll-target="#bản-đồ-khái-niệm-tổng-quan">Bản đồ khái niệm tổng quan</a></li>
+  </ul></li>
+  <li><a href="#cơ-sở-lý-thuyết-và-chuẩn-mực-thu-thập-dữ-liệu-cơ-sở" id="toc-cơ-sở-lý-thuyết-và-chuẩn-mực-thu-thập-dữ-liệu-cơ-sở" class="nav-link" data-scroll-target="#cơ-sở-lý-thuyết-và-chuẩn-mực-thu-thập-dữ-liệu-cơ-sở">2.1. Cơ sở lý thuyết và chuẩn mực thu thập dữ liệu <code>[Cơ sở]</code></a>
+  <ul class="collapse">
+  <li><a href="#khủng-hoảng-toàn-vẹn-dữ-liệu-tại-nguồn-và-giới-hạn-của-văn-hóa-bảng-tính" id="toc-khủng-hoảng-toàn-vẹn-dữ-liệu-tại-nguồn-và-giới-hạn-của-văn-hóa-bảng-tính" class="nav-link" data-scroll-target="#khủng-hoảng-toàn-vẹn-dữ-liệu-tại-nguồn-và-giới-hạn-của-văn-hóa-bảng-tính">2.1.1. Khủng hoảng toàn vẹn dữ liệu tại nguồn và giới hạn của “Văn hóa Bảng tính”</a></li>
+  <li><a href="#khung-toàn-vẹn-dữ-liệu-alcoa-alcoa-và-alcoa" id="toc-khung-toàn-vẹn-dữ-liệu-alcoa-alcoa-và-alcoa" class="nav-link" data-scroll-target="#khung-toàn-vẹn-dữ-liệu-alcoa-alcoa-và-alcoa">2.1.2. Khung toàn vẹn dữ liệu: ALCOA, ALCOA+ và ALCOA++</a></li>
+  <li><a href="#nguyên-lý-nền-tảng-về-toàn-vẹn-dữ-liệu-điện-tử-alcoa" id="toc-nguyên-lý-nền-tảng-về-toàn-vẹn-dữ-liệu-điện-tử-alcoa" class="nav-link" data-scroll-target="#nguyên-lý-nền-tảng-về-toàn-vẹn-dữ-liệu-điện-tử-alcoa">Nguyên lý nền tảng về Toàn vẹn Dữ liệu Điện tử (ALCOA++)</a></li>
+  <li><a href="#các-chuẩn-mực-quốc-tế-điều-chỉnh-hoạt-động-thu-thập-dữ-liệu-lâm-sàng" id="toc-các-chuẩn-mực-quốc-tế-điều-chỉnh-hoạt-động-thu-thập-dữ-liệu-lâm-sàng" class="nav-link" data-scroll-target="#các-chuẩn-mực-quốc-tế-điều-chỉnh-hoạt-động-thu-thập-dữ-liệu-lâm-sàng">2.1.3. Các chuẩn mực quốc tế điều chỉnh hoạt động thu thập dữ liệu lâm sàng</a></li>
+  <li><a href="#hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-và-nền-tảng-redcap" id="toc-hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-và-nền-tảng-redcap" class="nav-link" data-scroll-target="#hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-và-nền-tảng-redcap">2.1.4. Hệ thống Thu thập Dữ liệu Điện tử (EDC) và nền tảng REDCap</a></li>
+  <li><a href="#cầu-nối-lâm-sàng-kỹ-thuật-tại-sao-phải-tách-biệt-mã-số-lưu-trữ-và-nhãn-hiển-thị" id="toc-cầu-nối-lâm-sàng-kỹ-thuật-tại-sao-phải-tách-biệt-mã-số-lưu-trữ-và-nhãn-hiển-thị" class="nav-link" data-scroll-target="#cầu-nối-lâm-sàng-kỹ-thuật-tại-sao-phải-tách-biệt-mã-số-lưu-trữ-và-nhãn-hiển-thị">Cầu nối Lâm sàng – Kỹ thuật: Tại sao phải tách biệt “Mã số lưu trữ” và “Nhãn hiển thị”?</a></li>
+  <li><a href="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-2" id="toc-bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-2" class="nav-link" data-scroll-target="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-2">2.1.5. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 2</a></li>
+  <li><a href="#khung-toàn-vẹn-dữ-liệu-alcoa-alcoa-và-alcoa-hoàn-chỉnh" id="toc-khung-toàn-vẹn-dữ-liệu-alcoa-alcoa-và-alcoa-hoàn-chỉnh" class="nav-link" data-scroll-target="#khung-toàn-vẹn-dữ-liệu-alcoa-alcoa-và-alcoa-hoàn-chỉnh">2.1.2. Khung toàn vẹn dữ liệu: ALCOA, ALCOA+ và ALCOA++ (Hoàn chỉnh)</a></li>
+  <li><a href="#nguyên-lý-bất-biến-của-toàn-vẹn-dữ-liệu-tại-nguồn-alcoa" id="toc-nguyên-lý-bất-biến-của-toàn-vẹn-dữ-liệu-tại-nguồn-alcoa" class="nav-link" data-scroll-target="#nguyên-lý-bất-biến-của-toàn-vẹn-dữ-liệu-tại-nguồn-alcoa">Nguyên lý bất biến của Toàn vẹn Dữ liệu Tại Nguồn (ALCOA++)</a></li>
+  <li><a href="#các-chuẩn-mực-quốc-tế-điều-chỉnh-hoạt-động-thu-thập-dữ-liệu-lâm-sàng-1" id="toc-các-chuẩn-mực-quốc-tế-điều-chỉnh-hoạt-động-thu-thập-dữ-liệu-lâm-sàng-1" class="nav-link" data-scroll-target="#các-chuẩn-mực-quốc-tế-điều-chỉnh-hoạt-động-thu-thập-dữ-liệu-lâm-sàng-1">2.1.3. Các chuẩn mực quốc tế điều chỉnh hoạt động thu thập dữ liệu lâm sàng</a></li>
+  <li><a href="#hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-và-nền-tảng-redcap-1" id="toc-hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-và-nền-tảng-redcap-1" class="nav-link" data-scroll-target="#hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-và-nền-tảng-redcap-1">2.1.4. Hệ thống Thu thập Dữ liệu Điện tử (EDC) và nền tảng REDCap</a></li>
+  <li><a href="#cầu-nối-lâm-sàng-kỹ-thuật-mã-hóa-danh-mục-mã-số-nhãn-hiển-thị-trong-ecrf" id="toc-cầu-nối-lâm-sàng-kỹ-thuật-mã-hóa-danh-mục-mã-số-nhãn-hiển-thị-trong-ecrf" class="nav-link" data-scroll-target="#cầu-nối-lâm-sàng-kỹ-thuật-mã-hóa-danh-mục-mã-số-nhãn-hiển-thị-trong-ecrf">Cầu nối Lâm sàng – Kỹ thuật: Mã hóa danh mục (<code>Mã số, Nhãn hiển thị</code>) trong eCRF</a></li>
+  <li><a href="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-2-1" id="toc-bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-2-1" class="nav-link" data-scroll-target="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-2-1">2.1.5. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 2</a></li>
+  </ul></li>
+  <li><a href="#tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" id="toc-tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" class="nav-link" data-scroll-target="#tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study">2.2. Tình huống nghiên cứu và phân tích thất bại <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#tình-huống-giả-định-minh-họa-1-sai-lệch-định-dạng-ngày-tháng-và-trượt-dòng-sắp-xếp-trên-bảng-tính-excel" id="toc-tình-huống-giả-định-minh-họa-1-sai-lệch-định-dạng-ngày-tháng-và-trượt-dòng-sắp-xếp-trên-bảng-tính-excel" class="nav-link" data-scroll-target="#tình-huống-giả-định-minh-họa-1-sai-lệch-định-dạng-ngày-tháng-và-trượt-dòng-sắp-xếp-trên-bảng-tính-excel">2.2.1. Tình huống giả định minh họa 1: Sai lệch định dạng ngày tháng và trượt dòng sắp xếp trên bảng tính Excel</a></li>
+  <li><a href="#phân-tích-thất-bại-failure-analysis-sụp-đổ-toàn-vẹn-dữ-liệu-trên-bảng-tính-không-kiểm-soát" id="toc-phân-tích-thất-bại-failure-analysis-sụp-đổ-toàn-vẹn-dữ-liệu-trên-bảng-tính-không-kiểm-soát" class="nav-link" data-scroll-target="#phân-tích-thất-bại-failure-analysis-sụp-đổ-toàn-vẹn-dữ-liệu-trên-bảng-tính-không-kiểm-soát">Phân tích thất bại (Failure Analysis): Sụp đổ toàn vẹn dữ liệu trên bảng tính không kiểm soát</a></li>
+  <li><a href="#tình-huống-giả-định-minh-họa-2-rủi-ro-dùng-chung-tài-khoản-và-thiếu-vết-kiểm-toán-bất-biến" id="toc-tình-huống-giả-định-minh-họa-2-rủi-ro-dùng-chung-tài-khoản-và-thiếu-vết-kiểm-toán-bất-biến" class="nav-link" data-scroll-target="#tình-huống-giả-định-minh-họa-2-rủi-ro-dùng-chung-tài-khoản-và-thiếu-vết-kiểm-toán-bất-biến">2.2.2. Tình huống giả định minh họa 2: Rủi ro dùng chung tài khoản và thiếu vết kiểm toán bất biến</a></li>
+  <li><a href="#liên-kết-thực-tiễn-thu-thập-dữ-liệu-lâm-sàng-đa-luồng-trong-dự-án-nghiên-cứu-da-liễu" id="toc-liên-kết-thực-tiễn-thu-thập-dữ-liệu-lâm-sàng-đa-luồng-trong-dự-án-nghiên-cứu-da-liễu" class="nav-link" data-scroll-target="#liên-kết-thực-tiễn-thu-thập-dữ-liệu-lâm-sàng-đa-luồng-trong-dự-án-nghiên-cứu-da-liễu">2.2.3. Liên kết thực tiễn: Thu thập dữ liệu lâm sàng đa luồng trong dự án nghiên cứu da liễu</a></li>
+  </ul></li>
+  <li><a href="#thực-hành-phòng-máy-lab-2-thiết-kế-dự-án-và-từ-điển-dữ-liệu-redcap-nâng-cao-case-study" id="toc-thực-hành-phòng-máy-lab-2-thiết-kế-dự-án-và-từ-điển-dữ-liệu-redcap-nâng-cao-case-study" class="nav-link" data-scroll-target="#thực-hành-phòng-máy-lab-2-thiết-kế-dự-án-và-từ-điển-dữ-liệu-redcap-nâng-cao-case-study">2.3. Thực hành phòng máy (Lab 2): Thiết kế dự án và từ điển dữ liệu REDCap <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#bối-cảnh-nghiên-cứu-mô-phỏng-và-đặc-tả-biến-số-lâm-sàng" id="toc-bối-cảnh-nghiên-cứu-mô-phỏng-và-đặc-tả-biến-số-lâm-sàng" class="nav-link" data-scroll-target="#bối-cảnh-nghiên-cứu-mô-phỏng-và-đặc-tả-biến-số-lâm-sàng">2.3.1. Bối cảnh nghiên cứu mô phỏng và đặc tả biến số lâm sàng</a></li>
+  <li><a href="#lưu-ý-về-phiên-bản-cấu-hình-redcap-và-xuất-dữ-liệu-khử-định-danh" id="toc-lưu-ý-về-phiên-bản-cấu-hình-redcap-và-xuất-dữ-liệu-khử-định-danh" class="nav-link" data-scroll-target="#lưu-ý-về-phiên-bản-cấu-hình-redcap-và-xuất-dữ-liệu-khử-định-danh">Lưu ý về phiên bản cấu hình REDCap và xuất dữ liệu khử định danh</a></li>
+  <li><a href="#quy-trình-6-bước-triển-khai-dự-án-phân-quyền-rbac-và-kiểm-thử-audit-trail-trên-redcap" id="toc-quy-trình-6-bước-triển-khai-dự-án-phân-quyền-rbac-và-kiểm-thử-audit-trail-trên-redcap" class="nav-link" data-scroll-target="#quy-trình-6-bước-triển-khai-dự-án-phân-quyền-rbac-và-kiểm-thử-audit-trail-trên-redcap">2.3.2. Quy trình 6 bước triển khai dự án, phân quyền RBAC và kiểm thử Audit Trail trên REDCap</a></li>
+  <li><a href="#mẫu-tệp-từ-điển-dữ-liệu-18-cột-cốt-lõi-redcap_dict_min.csv" id="toc-mẫu-tệp-từ-điển-dữ-liệu-18-cột-cốt-lõi-redcap_dict_min.csv" class="nav-link" data-scroll-target="#mẫu-tệp-từ-điển-dữ-liệu-18-cột-cốt-lõi-redcap_dict_min.csv">2.3.3. Mẫu tệp Từ điển Dữ liệu 18 cột cốt lõi (<code>redcap_dict_min.csv</code>)</a></li>
+  <li><a href="#rubric-tự-đối-chiếu-kết-quả-thực-hành-lab-2-thang-điểm-20" id="toc-rubric-tự-đối-chiếu-kết-quả-thực-hành-lab-2-thang-điểm-20" class="nav-link" data-scroll-target="#rubric-tự-đối-chiếu-kết-quả-thực-hành-lab-2-thang-điểm-20">2.3.4. Rubric tự đối chiếu kết quả thực hành Lab 2 (Thang điểm 20)</a></li>
+  </ul></li>
+  <li><a href="#cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" id="toc-cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" class="nav-link" data-scroll-target="#cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study">2.4. Cạm bẫy, thực hành tốt và hướng mở <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" id="toc-đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" class="nav-link" data-scroll-target="#đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị">2.4.1. Đối chiếu 6 cặp cạm bẫy thường gặp và thực hành tốt khuyến nghị</a></li>
+  <li><a href="#giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" id="toc-giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" class="nav-link" data-scroll-target="#giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở">2.4.2. Giới hạn hiện tại và hướng nghiên cứu mở</a></li>
+  <li><a href="#nhật-ký-cập-nhật-chương-changelog" id="toc-nhật-ký-cập-nhật-chương-changelog" class="nav-link" data-scroll-target="#nhật-ký-cập-nhật-chương-changelog">2.4.3. Nhật ký cập nhật chương (<code>Changelog</code>)</a></li>
+  </ul></li>
+  <li><a href="#tổng-kết-thảo-luận-và-thuật-ngữ-mới" id="toc-tổng-kết-thảo-luận-và-thuật-ngữ-mới" class="nav-link" data-scroll-target="#tổng-kết-thảo-luận-và-thuật-ngữ-mới">2.5. Tổng kết, thảo luận và thuật ngữ mới</a>
+  <ul class="collapse">
+  <li><a href="#tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-2" id="toc-tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-2" class="nav-link" data-scroll-target="#tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-2">2.5.1. Tóm tắt các luận điểm cốt lõi của Chương 2</a></li>
+  <li><a href="#câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao" id="toc-câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao" class="nav-link" data-scroll-target="#câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao">2.5.2. Câu hỏi thảo luận và bài tập tình huống nâng cao</a></li>
+  <li><a href="#bảng-thuật-ngữ-mới-của-chương" id="toc-bảng-thuật-ngữ-mới-của-chương" class="nav-link" data-scroll-target="#bảng-thuật-ngữ-mới-của-chương">2.5.3. Bảng thuật ngữ mới của chương</a></li>
+  </ul></li>
+  <li><a href="#tài-liệu-tham-khảo" id="toc-tài-liệu-tham-khảo" class="nav-link" data-scroll-target="#tài-liệu-tham-khảo">Tài liệu tham khảo</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<div class="preview-banner" role="status">BẢN NHÁP ĐỂ REVIEW</div>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-11-28 Manifest: preview-2026-11-28-b40f20443f9d</p>
+</blockquote>
+<section id="chương-2.-thu-thập-dữ-liệu-lâm-sàng-nguyên-tắc-alcoa-gcp-và-hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-redcap" class="level1">
+<h1>Chương 2. Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap)</h1>
+<section id="lời-mở-đầu" class="level2">
+<h2 class="anchored" data-anchor-id="lời-mở-đầu">Lời mở đầu</h2>
+<p>Nếu Kế hoạch Quản lý Dữ liệu (DMP) ở Chương 1 đóng vai trò bản thiết kế kiến trúc tổng thể, thì giai đoạn thu thập dữ liệu tại điểm chạm lâm sàng chính là tuyến phòng thủ đầu tiên quyết định tính xác thực và khả năng tái lập của toàn bộ công trình nghiên cứu y sinh <span class="citation" data-cites="ref_117">(<a href="#ref-ref_117" role="doc-biblioref">Prokscha 2024</a>)</span>. Trên thực tế, phần lớn sai lệch hệ thống, mất mát biến số và sự cố không thể kiểm chứng độc lập đều phát sinh ngay tại thời điểm ghi nhận dữ liệu ban đầu (<em>primary data capture</em>) do thói quen sử dụng các bảng tính văn phòng thiếu dấu vết kiểm toán (<em>audit trail</em>), thiếu ràng buộc miền giá trị sinh lý hoặc thiếu cơ chế xác thực danh tính người nhập liệu <span class="citation" data-cites="ref_104 ref_117">(<a href="#ref-ref_104" role="doc-biblioref">Ziemann 2016</a>; <a href="#ref-ref_117" role="doc-biblioref">Prokscha 2024</a>)</span>.</p>
+<p>Chương 2 hệ thống hóa cơ sở lý luận về toàn vẹn dữ liệu nghiên cứu lâm sàng thông qua bộ nguyên tắc <strong>ALCOA / ALCOA+ / ALCOA++</strong>, các chuẩn mực quản lý quốc tế điều chỉnh hoạt động thu thập dữ liệu điện tử (<strong>ICH E6(R3) GCP</strong>, <strong>FDA 21 CFR Part 11</strong>, <strong>SCDM GCDMP</strong>) và kiến trúc kỹ thuật hướng siêu dữ liệu (<em>metadata-driven architecture</em>) của nền tảng <strong>REDCap</strong> (<em>Research Electronic Data Capture</em>) <span class="citation" data-cites="ref_004 ref_006 ref_013 ref_112">(<a href="#ref-ref_004" role="doc-biblioref">Harmonisation. 2025</a>; <a href="#ref-ref_006" role="doc-biblioref">Harris 2009</a>; <a href="#ref-ref_013" role="doc-biblioref">Clinical Data Management. n.d.</a>; <a href="#ref-ref_112" role="doc-biblioref">Food và Administration. 1997</a>)</span>. Qua đó, chương này thiết lập quy trình chuẩn hóa việc chuyển hóa đề cương nghiên cứu thành biểu mẫu thu thập dữ liệu điện tử (<em>eCRF</em>) chặt chẽ, bảo đảm dữ liệu đầu vào đáp ứng đồng thời yêu cầu khoa học lâm sàng và khả năng liên thông kỹ thuật ở các giai đoạn hạ nguồn.</p>
+<section id="mục-tiêu-năng-lực-phân-hóa-liên-ngành" class="level3">
+<h3 class="anchored" data-anchor-id="mục-tiêu-năng-lực-phân-hóa-liên-ngành">Mục tiêu năng lực phân hóa liên ngành</h3>
+<p>Nhằm đáp ứng đặc thù phối hợp giữa hai khối chuyên môn trong triển khai nghiên cứu y sinh, mục tiêu năng lực của Chương 2 được phân định cụ thể như sau:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Khía cạnh năng lực</th>
+<th>Nhóm Kỹ thuật Y sinh &amp; Khoa học dữ liệu</th>
+<th>Nhóm Y học lâm sàng, Dược học &amp; Điều phối nghiên cứu (CRC/CRA)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Kiến trúc &amp; Toàn vẹn dữ liệu</strong></td>
+<td>Thiết kế mô hình lưu trữ Thực thể – Thuộc tính – Giá trị (<em>EAV</em>), cấu hình quy tắc xác thực (<em>validation</em>), biểu thức tính toán (<em>calculated fields</em>) và cơ chế lưu vết kiểm toán tự động.</td>
+<td>Vận dụng 10 thuộc tính toàn vẹn dữ liệu <strong>ALCOA++</strong> vào quy trình ghi nhận hồ sơ nguồn tại phòng khám, khoa điều trị và phòng xét nghiệm.</td>
+</tr>
+<tr class="even">
+<td><strong>Chuẩn mực &amp; Quản trị vận hành</strong></td>
+<td>Cấu hình phân quyền truy cập theo vai trò (<em>RBAC</em>), đánh dấu trường định danh sức khỏe (<em>PHI</em>) và chuẩn hóa mã ánh xạ từ vựng (CDEs, LOINC, OMOP) trong siêu dữ liệu eCRF.</td>
+<td>Tuân thủ nguyên tắc <em>Quality by Design (QbD)</em> và Quản lý chất lượng dựa trên rủi ro (<em>RBQM</em>) theo hướng dẫn <strong>ICH E6(R3) GCP</strong> và <strong>SCDM GCDMP</strong>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Năng lực thực thi</strong></td>
+<td>Biên soạn, kiểm thử cú pháp và triển khai tệp <strong>Từ điển dữ liệu (Data Dictionary CSV)</strong> 18 cột chuẩn hóa cùng cơ chế trích xuất dữ liệu an toàn.</td>
+<td>Thiết lập quy trình thu thập dữ liệu dọc qua các mốc thăm khám (<em>Longitudinal Events</em>), giám sát truy vấn dữ liệu (<em>Query Management</em>) và kiểm soát biến cố bất lợi (AE/SAE).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bản-đồ-khái-niệm-tổng-quan" class="level3">
+<h3 class="anchored" data-anchor-id="bản-đồ-khái-niệm-tổng-quan">Bản đồ khái niệm tổng quan</h3>
+<p>Hai sơ đồ dưới đây tách bạch khung quản trị toàn vẹn dữ liệu khỏi kiến trúc vận hành của hệ thống REDCap nhằm làm rõ chuỗi liên kết từ yêu cầu pháp lý – chuẩn mực đến kiểm soát kỹ thuật tại nguồn:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    GCP["ICH E6(R3) GCP&lt;br/&gt;Quản trị rủi ro &amp; QbD"] --&gt;|"Yêu cầu"| ALCOA["ALCOA+ / ALCOA++&lt;br/&gt;10 thuộc tính toàn vẹn"]
+    CFR["HỒ SƠ ĐIỆN TỬ&lt;br/&gt;21 CFR Part 11 &amp; Audit Trail"] --&gt;|"Ràng buộc"| EDC["HỆ THỐNG EDC&lt;br/&gt;Kiểm soát &amp; Kiểm toán"]
+    ALCOA --&gt;|"Không đáp ứng"| EXCEL["BẢNG TÍNH RỜI RẠC&lt;br/&gt;Thiếu vết kiểm toán"]
+    ALCOA --&gt;|"Hiện thực hóa"| EDC
+
+    classDef lawStyle fill:#E8EAF6,stroke:#283593,stroke-width:2px,color:#0D1117;
+    classDef archStyle fill:#E0F2FE,stroke:#0277BD,stroke-width:2px,color:#0D1117;
+    classDef warnStyle fill:#FFEBEE,stroke:#C62828,stroke-width:2px,color:#0D1117;
+
+    class GCP,CFR,ALCOA lawStyle;
+    class EDC archStyle;
+    class EXCEL warnStyle;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Hình 2.1. Khung toàn vẹn dữ liệu và lựa chọn công cụ thu thập.</strong> Sơ đồ đối chiếu yêu cầu của Thực hành Lâm sàng Tốt (GCP), quy định hồ sơ điện tử và nguyên lý ALCOA+ với rủi ro cấu trúc của bảng tính phổ thông và cơ chế kiểm soát của hệ thống EDC.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    PROJ["DỰ ÁN REDCap&lt;br/&gt;Cấu hình nghiên cứu"] --&gt;|"Khai báo"| FORM["BIỂU MẪU eCRF&lt;br/&gt;Đối tượng &amp; Lượt thăm khám"]
+    FORM --&gt;|"Mô tả"| DD["TỪ ĐIỂN DỮ LIỆU (CSV)&lt;br/&gt;Biến số &amp; Ràng buộc"]
+    DD --&gt; VAL["KIỂM TRA GIÁ TRỊ&lt;br/&gt;Chặn sai số tại nguồn"]
+    DD --&gt; LOGIC["LOGIC RẼ NHÁNH&lt;br/&gt;Trường theo điều kiện"]
+    PROJ --&gt; AUDIT["VẾT KIỂM TOÁN&lt;br/&gt;Ai, khi nào, giá trị gì"]
+    PROJ --&gt; RBAC["PHÂN QUYỀN (RBAC)&lt;br/&gt;Giới hạn truy cập &amp; PHI"]
+    VAL --&gt; STD["CHUẨN HÓA ĐẦU RA&lt;br/&gt;CDISC SDTM / OMOP CDM"]
+    LOGIC --&gt; STD
+    AUDIT --&gt; STD
+    RBAC --&gt; STD
+
+    classDef archStyle fill:#E0F2FE,stroke:#0277BD,stroke-width:2px,color:#0D1117;
+    classDef techStyle fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#0D1117;
+
+    class PROJ,FORM,DD archStyle;
+    class VAL,LOGIC,AUDIT,RBAC,STD techStyle;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Hình 2.2. Kiến trúc REDCap và cơ chế kiểm soát tại nguồn.</strong> Sơ đồ biểu diễn luồng điều khiển từ dự án, biểu mẫu và từ điển dữ liệu qua các lớp kiểm tra hợp lệ, logic rẽ nhánh, vết kiểm toán và phân quyền trước khi chuyển đổi sang các chuẩn dữ liệu hạ nguồn.</p>
+<hr>
+</section>
+</section>
+<section id="cơ-sở-lý-thuyết-và-chuẩn-mực-thu-thập-dữ-liệu-cơ-sở" class="level2">
+<h2 class="anchored" data-anchor-id="cơ-sở-lý-thuyết-và-chuẩn-mực-thu-thập-dữ-liệu-cơ-sở">2.1. Cơ sở lý thuyết và chuẩn mực thu thập dữ liệu <code>[Cơ sở]</code></h2>
+<section id="khủng-hoảng-toàn-vẹn-dữ-liệu-tại-nguồn-và-giới-hạn-của-văn-hóa-bảng-tính" class="level3">
+<h3 class="anchored" data-anchor-id="khủng-hoảng-toàn-vẹn-dữ-liệu-tại-nguồn-và-giới-hạn-của-văn-hóa-bảng-tính">2.1.1. Khủng hoảng toàn vẹn dữ liệu tại nguồn và giới hạn của “Văn hóa Bảng tính”</h3>
+<p>Trong nhiều thập kỷ, việc sử dụng các phần mềm bảng tính văn phòng phổ thông (như Microsoft Excel hoặc Google Sheets) để nhập liệu lâm sàng ban đầu đã tồn tại như một thói quen phổ biến tại nhiều nhóm nghiên cứu. Mặc dù bảng tính có ưu điểm trực quan và dễ thao tác, việc sử dụng chúng làm công cụ thu thập dữ liệu chính thức (<em>primary data capture</em>) trong nghiên cứu y sinh tiềm ẩn bốn rủi ro mang tính hệ thống có thể phá hủy giá trị khoa học của công trình <span class="citation" data-cites="ref_117">(<a href="#ref-ref_117" role="doc-biblioref">Prokscha 2024</a>)</span>:</p>
+<ol type="1">
+<li><strong>Biến dạng dữ liệu âm thầm (<em>Silent Data Corruption</em>):</strong> Các phần mềm bảng tính mặc định kích hoạt cơ chế tự động suy đoán kiểu dữ liệu, dẫn đến việc chuyển đổi các chuỗi ký tự sinh học hoặc mã bệnh nhân thành định dạng ngày tháng hoặc số thực mà không cảnh báo người dùng. Nghiên cứu sàng lọc của Ziemann và cộng sự (2016) trên các tệp dữ liệu bổ sung định dạng Excel của 18 tạp chí khoa học giai đoạn 2005–2015 phát hiện tới <strong>19,6% số bài báo có danh sách gen (704 bài)</strong> chứa lỗi biến đổi tên gen tự động (chẳng hạn ký hiệu gen chuẩn <em>SEPT2</em> bị chuyển thành <code>02-Sep</code> và <em>MARCH1</em> thành <code>01-Mar</code>) <span class="citation" data-cites="ref_104">(<a href="#ref-ref_104" role="doc-biblioref">Ziemann 2016</a>)</span>.</li>
+<li><strong>Thiếu vắng dấu vết kiểm toán bất biến (<em>Lack of Immutable Audit Trail</em>):</strong> Bảng tính cho phép bất kỳ người dùng nào có quyền mở tệp thực hiện chỉnh sửa giá trị ô dữ liệu, xóa hàng hoặc sao chép đè mà không tự động lưu lại lịch sử về <em>danh tính người sửa, thời điểm sửa, giá trị gốc ban đầu và lý do hiệu chỉnh</em>.</li>
+<li><strong>Không có cơ chế kiểm soát hợp lệ theo thời gian thực (<em>No Real-Time Validation</em>):</strong> Khi nhập liệu thủ công trên bảng tính thông thường, nghiên cứu viên có thể vô tình nhập giá trị huyết áp tâm thu là <code>1200 mmHg</code> thay vì <code>120 mmHg</code> hoặc nhập ngày tái khám sớm hơn ngày sinh của người bệnh mà hệ thống không ngăn chặn ngay tại thời điểm lưu.</li>
+<li><strong>Mất kiểm soát phiên bản (<em>Version Control Drift</em>):</strong> Việc trao đổi nhiều bản sao tệp tin qua thư điện tử hoặc dịch vụ lưu trữ đám mây (tạo ra các tệp như <code>Data_Final.xlsx</code>, <code>Data_Final_v2.xlsx</code>, <code>Data_Final_Sua.xlsx</code>) dẫn đến phân mảnh dữ liệu, ghi đè nhầm bản ghi và làm mất khả năng truy vết nguồn gốc dữ liệu thô.</li>
+</ol>
+<p>Do các khiếm khuyết cấu trúc nêu trên, việc sử dụng bảng tính rời rạc làm nguồn lưu trữ dữ liệu nghiên cứu chính thức không đáp ứng các chuẩn mực thực hành lâm sàng hiện đại; mọi ngoại lệ (nếu có) đều phải được biện minh chặt chẽ và có cơ chế kiểm soát bù đắp tương xứng <span class="citation" data-cites="ref_117">(<a href="#ref-ref_117" role="doc-biblioref">Prokscha 2024</a>)</span>.</p>
+</section>
+<section id="khung-toàn-vẹn-dữ-liệu-alcoa-alcoa-và-alcoa" class="level3">
+<h3 class="anchored" data-anchor-id="khung-toàn-vẹn-dữ-liệu-alcoa-alcoa-và-alcoa">2.1.2. Khung toàn vẹn dữ liệu: ALCOA, ALCOA+ và ALCOA++</h3>
+<p>Để bảo đảm dữ liệu nghiên cứu y sinh có độ tin cậy cao và đứng vững trước các cuộc thanh tra khoa học, cộng đồng quản lý dữ liệu lâm sàng và các cơ quan quản lý dược phẩm quốc tế áp dụng khung chuẩn mực <strong>ALCOA</strong> và các phiên bản mở rộng <strong>ALCOA+</strong> (9 thuộc tính) và <strong>ALCOA++</strong> (10 thuộc tính) <span class="citation" data-cites="ref_109 ref_110 ref_111 ref_117">(<a href="#ref-ref_109" role="doc-biblioref">Agency. 2010</a>, <a href="#ref-ref_111" role="doc-biblioref">2023</a>; <a href="#ref-ref_110" role="doc-biblioref">Medicines và Regulatory Agency. 2018</a>; <a href="#ref-ref_117" role="doc-biblioref">Prokscha 2024</a>)</span>. Khung lý thuyết này được quy định chi tiết trong tài liệu phản ánh của Cơ quan Quản lý Dược phẩm Châu Âu EMA (2010) về dữ liệu nguồn điện tử <span class="citation" data-cites="ref_109">(<a href="#ref-ref_109" role="doc-biblioref">Agency. 2010</a>)</span>, hướng dẫn về toàn vẹn dữ liệu GxP của Cơ quan Quản lý Dược phẩm và Sản phẩm Y tế Vương quốc Anh MHRA (2018) <span class="citation" data-cites="ref_110">(<a href="#ref-ref_110" role="doc-biblioref">Medicines và Regulatory Agency. 2018</a>)</span>, và hướng dẫn của EMA (2023) về hệ thống máy tính và dữ liệu điện tử trong thử nghiệm lâm sàng <span class="citation" data-cites="ref_111">(<a href="#ref-ref_111" role="doc-biblioref">Agency. 2023</a>)</span>. <em>(Ghi chú: Nguồn gốc lịch sử gắn thuật ngữ ALCOA với viên chức FDA Stan Woollen thường được trích dẫn trong y văn nhưng đang giữ cờ <code>[CẦN KIỂM CHỨNG: nguồn gốc ALCOA]</code> để đối chiếu tài liệu gốc).</em></p>
+<p><strong>Bảng 2.1</strong> trình bày định nghĩa chuẩn mực lâm sàng và cơ chế hiện thực hóa kỹ thuật của 10 thuộc tính thuộc khung <strong>ALCOA++</strong> trên hệ thống thu thập dữ liệu điện tử (EDC):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Ký tự</th>
+<th style="text-align: left;">Thuộc tính</th>
+<th style="text-align: left;">Định nghĩa chuẩn mực lâm sàng</th>
+<th style="text-align: left;">Hiện thực hóa kỹ thuật trên hệ thống EDC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: left;"><strong>Attributable</strong><br><em>(Quy được trách nhiệm)</em></td>
+<td style="text-align: left;">Mọi bản ghi dữ liệu, thao tác chỉnh sửa hoặc ghi chú giải trình phải xác định chính xác danh tính cá nhân hoặc hệ thống tự động tạo ra bản ghi đó.</td>
+<td style="text-align: left;">Xác thực người dùng bằng tài khoản định danh duy nhất (cấm dùng chung tài khoản), chữ ký điện tử, ghi nhận địa chỉ IP và phiên đăng nhập.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>L</strong></td>
+<td style="text-align: left;"><strong>Legible</strong><br><em>(Đọc được &amp; Rõ ràng)</em></td>
+<td style="text-align: left;">Dữ liệu phải rõ ràng, minh bạch, duy trì khả năng đọc và diễn giải chính xác trong suốt vòng đời lưu trữ, bao gồm cả lịch sử thay đổi.</td>
+<td style="text-align: left;">Giao diện nhập liệu chuẩn hóa, hiển thị đồng thời mã số và nhãn mô tả tường minh (<em>coded values + display labels</em>), loại bỏ chữ viết tay khó đọc.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>C</strong></td>
+<td style="text-align: left;"><strong>Contemporaneous</strong><br><em>(Ghi nhận đồng thời)</em></td>
+<td style="text-align: left;">Dữ liệu phải được ghi nhận ngay tại thời điểm thực hiện quan sát, thăm khám hoặc đo lường trên người bệnh; không hồi tưởng và ghi chép bù sau đó.</td>
+<td style="text-align: left;">Dấu thời gian tự động do máy chủ tạo ra (<em>server-generated timestamp</em> theo chuẩn ISO 8601) tại thời điểm dữ liệu được lưu vào cơ sở dữ liệu.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>O</strong></td>
+<td style="text-align: left;"><strong>Original</strong><br><em>(Nguyên bản)</em></td>
+<td style="text-align: left;">Dữ liệu phải là bản ghi đầu tiên tại nguồn (<em>primary source data</em>) hoặc bản sao được chứng thực toàn vẹn (<em>certified true copy</em>).</td>
+<td style="text-align: left;">Lưu trữ bất biến bản ghi khởi tạo; khi có chỉnh sửa hợp lệ, hệ thống giữ nguyên bản ghi gốc trong bảng lịch sử phiên bản thay vì ghi đè.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: left;"><strong>Accurate</strong><br><em>(Chính xác)</em></td>
+<td style="text-align: left;">Dữ liệu phản ánh trung thực tình trạng lâm sàng thực tế, không chứa sai số tính toán hay lỗi định dạng do nhập liệu thủ công.</td>
+<td style="text-align: left;">Ràng buộc kiểu dữ liệu (<em>data type constraints</em>), kiểm tra miền giá trị sinh lý (<em>range checks</em>) và tự động hóa công thức (<em>calculated fields</em>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>+ C</strong></td>
+<td style="text-align: left;"><strong>Complete</strong><br><em>(Đầy đủ)</em></td>
+<td style="text-align: left;">Toàn bộ dữ liệu theo đề cương phải được thu thập đầy đủ, bao gồm tất cả các lần tái khám, kết quả xét nghiệm và cả các bản ghi bị sửa hoặc hủy kèm lý do.</td>
+<td style="text-align: left;">Cấu hình trường bắt buộc (<em>Required fields</em>), theo dõi trạng thái hoàn thiện biểu mẫu và hệ thống quản lý truy vấn dữ liệu khuyết (<em>Query Management</em>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>+ C</strong></td>
+<td style="text-align: left;"><strong>Consistent</strong><br><em>(Nhất quán)</em></td>
+<td style="text-align: left;">Dữ liệu không tồn tại mâu thuẫn logic về trình tự thời gian hoặc bệnh học giữa các biến số trong cùng biểu mẫu hay giữa các mốc thăm khám.</td>
+<td style="text-align: left;">Thiết lập logic rẽ nhánh (<em>Branching logic</em>) và quy tắc kiểm tra chéo liên trường (<em>Cross-field edit checks</em>, ví dụ: ngày chẩn đoán phải sau ngày sinh).</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>+ E</strong></td>
+<td style="text-align: left;"><strong>Enduring</strong><br><em>(Bền vững)</em></td>
+<td style="text-align: left;">Dữ liệu được lưu trữ trên hạ tầng an toàn, bảo đảm tính toàn vẹn và khả năng phục hồi trong suốt thời hạn lưu giữ theo quy định pháp luật.</td>
+<td style="text-align: left;">Hệ quản trị cơ sở dữ liệu quan hệ chuẩn hóa, cơ chế sao lưu tự động định kỳ (<em>automated snapshots</em>) và lưu trữ dự phòng đa địa điểm.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>+ A</strong></td>
+<td style="text-align: left;"><strong>Available</strong><br><em>(Sẵn sàng truy xuất)</em></td>
+<td style="text-align: left;">Dữ liệu cùng toàn bộ hồ sơ dấu vết kiểm toán phải luôn sẵn sàng phục vụ công tác giám sát, thanh tra hoặc kiểm toán khoa học trong thời hạn quy định.</td>
+<td style="text-align: left;">Công cụ trích xuất dữ liệu có kiểm soát (<em>Data Export Tool</em>) hỗ trợ các định dạng mở và chuẩn phân tích thống kê (CSV, R, SAS, CDISC ODM).</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>++ T</strong></td>
+<td style="text-align: left;"><strong>Traceable</strong><br><em>(Truy vết được)</em></td>
+<td style="text-align: left;">Khả năng tái dựng toàn bộ phả hệ và lịch sử biến đổi của từng điểm dữ liệu từ lúc thu thập ban đầu đến bảng kết quả phân tích cuối cùng.</td>
+<td style="text-align: left;">Nhật ký kiểm toán toàn diện (<em>Comprehensive Audit Trail</em>) ghi nhận chi tiết chuỗi sự kiện: <em>Thời gian – Tài khoản – Hành động – Tên trường – Giá trị cũ – Giá trị mới – Lý do sửa</em>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="nguyên-lý-nền-tảng-về-toàn-vẹn-dữ-liệu-điện-tử-alcoa" class="level3 fundamental">
+<h3 class="anchored" data-anchor-id="nguyên-lý-nền-tảng-về-toàn-vẹn-dữ-liệu-điện-tử-alcoa">Nguyên lý nền tảng về Toàn vẹn Dữ liệu Điện tử (ALCOA++)</h3>
+<p>Một hệ thống thu thập dữ liệu nghiên cứu y sinh chỉ được coi là đạt chuẩn toàn vẹn dữ liệu khi đồng thời bảo đảm <strong>10 thuộc tính của ALCOA++</strong>. Trong đó, tính <strong>Truy vết được (<em>Traceable</em>)</strong> và tính <strong>Nguyên bản (<em>Original</em>)</strong> đóng vai trò then chốt: mọi thao tác chỉnh sửa dữ liệu sau thời điểm nhập ban đầu không bao giờ được phép xóa bỏ giá trị cũ, mà phải được lưu dưới dạng một giao dịch bổ sung có gắn nhãn thời gian máy chủ và lý do giải trình rõ ràng <span class="citation" data-cites="ref_110 ref_111">(<a href="#ref-ref_110" role="doc-biblioref">Medicines và Regulatory Agency. 2018</a>; <a href="#ref-ref_111" role="doc-biblioref">Agency. 2023</a>)</span>.</p>
+</section>
+<section id="các-chuẩn-mực-quốc-tế-điều-chỉnh-hoạt-động-thu-thập-dữ-liệu-lâm-sàng" class="level3">
+<h3 class="anchored" data-anchor-id="các-chuẩn-mực-quốc-tế-điều-chỉnh-hoạt-động-thu-thập-dữ-liệu-lâm-sàng">2.1.3. Các chuẩn mực quốc tế điều chỉnh hoạt động thu thập dữ liệu lâm sàng</h3>
+<section id="hướng-dẫn-ich-e6r3-về-thực-hành-lâm-sàng-tốt-gcp" class="level4">
+<h4 class="anchored" data-anchor-id="hướng-dẫn-ich-e6r3-về-thực-hành-lâm-sàng-tốt-gcp">2.1.3.1. Hướng dẫn ICH E6(R3) về Thực hành Lâm sàng Tốt (GCP)</h4>
+<p>Hướng dẫn <strong>ICH E6(R3)</strong> của Hội đồng Quốc tế về Hài hòa Thủ tục Đăng ký Dược phẩm Sử dụng cho Người (<em>International Council for Harmonisation</em>) là chuẩn mực quốc tế điều chỉnh thiết kế, triển khai, ghi nhận và báo cáo các nghiên cứu thử nghiệm lâm sàng trên người <span class="citation" data-cites="ref_004">(<a href="#ref-ref_004" role="doc-biblioref">Harmonisation. 2025</a>)</span>. Phiên bản Step 4 (ban hành tháng 01/2025) cập nhật tư duy quản trị dữ liệu hiện đại thông qua ba trụ cột chính <code>[CẦN KIỂM CHỨNG: đối chiếu số mục cụ thể trong văn bản gốc ICH E6(R3)]</code>:</p>
+<ol type="1">
+<li><strong>Chất lượng theo thiết kế (<em>Quality by Design — QbD</em>):</strong> Chất lượng dữ liệu phải được xây dựng ngay từ khâu thiết kế đề cương và biểu mẫu thu thập (eCRF) bằng cách tối giản hóa cấu trúc câu hỏi, tập trung vào các biến số thiết yếu phục vụ mục tiêu nghiên cứu và loại bỏ các trường thông tin dư thừa gây gánh nặng nhập liệu cho bác sĩ lâm sàng.</li>
+<li><strong>Quản lý chất lượng dựa trên rủi ro (<em>Risk-Based Quality Management — RBQM</em>):</strong> Thay vì dồn nguồn lực kiểm tra đối soát 100% dữ liệu nguồn (<em>Source Data Verification — SDV</em>) bằng phương pháp thủ công kém hiệu quả — vốn đã được Sheetz và cộng sự (2014) chứng minh là có tỷ lệ phát hiện lỗi trọng yếu rất thấp <span class="citation" data-cites="ref_029">(<a href="#ref-ref_029" role="doc-biblioref">Sheetz 2014</a>)</span> — ICH E6(R3) khuyến nghị tập trung giám sát vào các biến số kết cục chính và các điểm dữ liệu có nguy cơ sai lệch cao.</li>
+<li><strong>Trách nhiệm giải trình đối với hệ thống điện tử:</strong> Nhà tài trợ (<em>Sponsor</em>) và Nghiên cứu viên chính (<em>Principal Investigator — PI</em>) chịu trách nhiệm bảo đảm mọi hệ thống thu thập dữ liệu điện tử đều được thẩm định tính phù hợp trước khi đưa vào vận hành.</li>
+</ol>
+</section>
+<section id="quy-định-fda-21-cfr-part-11-về-hồ-sơ-điện-tử-và-chữ-ký-điện-tử" class="level4">
+<h4 class="anchored" data-anchor-id="quy-định-fda-21-cfr-part-11-về-hồ-sơ-điện-tử-và-chữ-ký-điện-tử">2.1.3.2. Quy định FDA 21 CFR Part 11 về hồ sơ điện tử và chữ ký điện tử</h4>
+<p><strong>Title 21 CFR Part 11</strong> của Cục Quản lý Thực phẩm và Dược phẩm Hoa Kỳ (FDA) thiết lập các tiêu chuẩn kỹ thuật và thủ tục bắt buộc để hồ sơ điện tử và chữ ký điện tử được công nhận có giá trị pháp lý tương đương hồ sơ giấy và chữ ký tay truyền thống <span class="citation" data-cites="ref_112">(<a href="#ref-ref_112" role="doc-biblioref">Food và Administration. 1997</a>)</span>. <em>(Lưu ý: Đây là quy định pháp lý của Hoa Kỳ áp dụng cho các nghiên cứu đệ trình FDA hoặc tham chiếu chuẩn quốc tế, không phải tiêu chuẩn toàn cầu duy nhất; tài liệu <code>[@ref_024]</code> là hướng dẫn hỏi đáp Q&amp;A năm 2024 của FDA bổ trợ cho quy định gốc <span class="citation" data-cites="ref_112">(<a href="#ref-ref_112" role="doc-biblioref">Food và Administration. 1997</a>)</span>, xem thêm cập nhật tại Phụ lục <code>docs/appendices/legal.md</code>).</em></p>
+<p>Bốn yêu cầu kỹ thuật cốt lõi của <strong>21 CFR Part 11</strong> đối với hệ thống EDC bao gồm:</p>
+<ol type="1">
+<li><strong>Thẩm định hệ thống (<em>System Validation</em>):</strong> Chứng minh bằng hồ sơ kỹ thuật rằng phần mềm thu thập dữ liệu hoạt động chính xác, ổn định và nhất quán theo đúng đặc tả thiết kế trong môi trường thực tế <span class="citation" data-cites="ref_112">(<a href="#ref-ref_112" role="doc-biblioref">Food và Administration. 1997</a>)</span>.</li>
+<li><strong>Vết kiểm toán tự động do máy tính sinh ra (<em>Computer-Generated Audit Trails</em>):</strong> Hệ thống phải tự động ghi lại mọi thao tác tạo, sửa hoặc xóa bản ghi điện tử kèm dấu thời gian chính xác; nhật ký này phải được bảo vệ chống chỉnh sửa hoặc xóa bỏ bởi bất kỳ người dùng nào, kể cả quản trị viên hệ thống <span class="citation" data-cites="ref_112">(<a href="#ref-ref_112" role="doc-biblioref">Food và Administration. 1997</a>)</span>.</li>
+<li><strong>Kiểm soát truy cập và bảo mật phiên làm việc:</strong> Áp dụng cơ chế xác thực tài khoản cá nhân duy nhất, phân quyền theo vai trò và tự động khóa phiên làm việc (<em>session timeout</em>) sau một khoảng thời gian không thao tác.</li>
+<li><strong>Xác thực chữ ký điện tử:</strong> Chữ ký điện tử phải gắn kết chặt chẽ với bản ghi tương ứng, hiển thị rõ họ tên đầy đủ của người ký, ngày giờ ký và ý nghĩa pháp lý của hành động ký (như phê duyệt khóa hồ sơ bệnh nhân).</li>
+</ol>
+</section>
+<section id="thực-hành-quản-lý-dữ-liệu-lâm-sàng-tốt-scdm-gcdmp" class="level4">
+<h4 class="anchored" data-anchor-id="thực-hành-quản-lý-dữ-liệu-lâm-sàng-tốt-scdm-gcdmp">2.1.3.3. Thực hành Quản lý Dữ liệu Lâm sàng Tốt (SCDM GCDMP)</h4>
+<p>Hiệp hội Quản lý Dữ liệu Lâm sàng (<em>Society for Clinical Data Management — SCDM</em>) ban hành bộ hướng dẫn <strong>GCDMP</strong> (<em>Good Clinical Data Management Practices</em>) <span class="citation" data-cites="ref_013">(<a href="#ref-ref_013" role="doc-biblioref">Clinical Data Management. n.d.</a>)</span> <code>[CẦN KIỂM CHỨNG: hoàn tất đối chiếu phiên bản và nội dung chi tiết trong citation-audit.csv]</code>. Tài liệu này chuẩn hóa toàn bộ quy trình tác nghiệp của đội ngũ quản lý dữ liệu lâm sàng, từ khâu xây dựng Kế hoạch Quản lý Dữ liệu lâm sàng, thiết kế biểu mẫu eCRF, lập trình quy tắc kiểm tra logic (<em>Edit Check Specifications</em>), quản lý truy vấn làm sạch dữ liệu (<em>Query Resolution</em>) cho đến quy trình thẩm định trước khi khóa cứng cơ sở dữ liệu (<em>Database Lock</em>).</p>
+</section>
+</section>
+<section id="hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-và-nền-tảng-redcap" class="level3">
+<h3 class="anchored" data-anchor-id="hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-và-nền-tảng-redcap">2.1.4. Hệ thống Thu thập Dữ liệu Điện tử (EDC) và nền tảng REDCap</h3>
+<section id="lịch-sử-và-kiến-trúc-hướng-siêu-dữ-liệu-metadata-driven-architecture" class="level4">
+<h4 class="anchored" data-anchor-id="lịch-sử-và-kiến-trúc-hướng-siêu-dữ-liệu-metadata-driven-architecture">2.1.4.1. Lịch sử và kiến trúc hướng siêu dữ liệu (<em>Metadata-Driven Architecture</em>)</h4>
+<p><strong>REDCap</strong> (<em>Research Electronic Data Capture</em>) được phát triển từ năm 2004 tại Đại học Vanderbilt (Hoa Kỳ) bởi Paul A. Harris và cộng sự <span class="citation" data-cites="ref_006">(<a href="#ref-ref_006" role="doc-biblioref">Harris 2009</a>)</span> nhằm cung cấp một nền tảng thu thập dữ liệu nghiên cứu bảo mật, linh hoạt và tối ưu chi phí cho cộng đồng y sinh học hàn lâm. Khác với các hệ thống cơ sở dữ liệu quan hệ truyền thống đòi hỏi kỹ sư phần mềm phải thiết kế lại lược đồ bảng SQL cho từng đề tài mới, REDCap vận hành dựa trên <strong>kiến trúc hướng siêu dữ liệu (<em>Metadata-Driven Architecture</em>)</strong> kết hợp mô hình lưu trữ <strong>Thực thể – Thuộc tính – Giá trị (<em>Entity–Attribute–Value — EAV</em>)</strong> (minh họa tại <strong>Hình 2.3</strong>) <span class="citation" data-cites="ref_006 ref_102">(<a href="#ref-ref_006" role="doc-biblioref">Harris 2009</a>; <a href="#ref-ref_102" role="doc-biblioref"><span class="nocase">Harris</span> 2019</a>)</span>.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    A["THIẾT KẾ BIỂU MẪU&lt;br/&gt;Nhà nghiên cứu / Data Manager"] --&gt;|"Khai báo"| B["BẢNG SIÊU DỮ LIỆU (Metadata)&lt;br/&gt;Từ điển 18 cột cấu trúc &amp; logic"]
+    B --&gt;|"Tự động sinh"| C["GIAO DIỆN eCRF / SURVEY&lt;br/&gt;Nhập liệu lâm sàng trên Web"]
+    C --&gt;|"Lưu giá trị"| D["BẢNG DỮ LIỆU EAV (redcap_data)&lt;br/&gt;(project_id, event_id, record, field, value)"]
+    D --&gt;|"Ghi giao dịch"| E["BẢNG VẾT KIỂM TOÁN (redcap_log_event)&lt;br/&gt;Lịch sử chỉnh sửa bất biến"]
+
+    classDef archStyle fill:#E0F2FE,stroke:#0277BD,stroke-width:2px,color:#0D1117;
+    classDef techStyle fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#0D1117;
+
+    class A,B,C archStyle;
+    class D,E techStyle;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Hình 2.3. Luồng siêu dữ liệu và mô hình lưu trữ EAV trong kiến trúc REDCap.</strong> Sơ đồ minh họa cách bảng khai báo siêu dữ liệu tự động điều khiển giao diện nhập liệu eCRF, đồng thời lưu trữ dữ liệu bệnh nhân theo mô hình EAV và ghi nhận giao dịch vào bảng vết kiểm toán.</p>
+<p>Trong kiến trúc này: - Toàn bộ định nghĩa biến số, kiểu câu hỏi, giới hạn sinh lý và biểu thức logic rẽ nhánh được lưu dưới dạng các hàng bản ghi trong bảng siêu dữ liệu hệ thống (<code>redcap_metadata</code>). - Dữ liệu lâm sàng của toàn bộ người bệnh được lưu tập trung trong một bảng quan hệ theo cấu trúc bộ năm <code>(project_id, event_id, record, field_name, value)</code> theo mô hình EAV, giúp hệ thống dễ dàng mở rộng hàng nghìn biến số mà không làm thay đổi cấu trúc vật lý của cơ sở dữ liệu máy chủ <span class="citation" data-cites="ref_006">(<a href="#ref-ref_006" role="doc-biblioref">Harris 2009</a>)</span>. - <em>(Ghi chú cập nhật: Quy mô thành viên của REDCap Consortium và các tính năng mới nhất được theo dõi định kỳ tại Phụ lục <code>docs/appendices/standards.md</code>; số liệu lịch sử trong bài báo năm 2019 <span class="citation" data-cites="ref_102">(<a href="#ref-ref_102" role="doc-biblioref"><span class="nocase">Harris</span> 2019</a>)</span> chỉ dùng để tham chiếu kiến trúc).</em></p>
+</section>
+<section id="cấu-trúc-thực-thể-của-một-dự-án-redcap" class="level4">
+<h4 class="anchored" data-anchor-id="cấu-trúc-thực-thể-của-một-dự-án-redcap">2.1.4.2. Cấu trúc thực thể của một dự án REDCap</h4>
+<p>Một dự án thu thập dữ liệu trên REDCap được tổ chức theo hệ thống phân cấp 4 tầng chặt chẽ <span class="citation" data-cites="ref_006">(<a href="#ref-ref_006" role="doc-biblioref">Harris 2009</a>)</span>:</p>
+<ol type="1">
+<li><strong>Dự án (<em>Project</em>):</strong> Thực thể quản trị cao nhất chứa toàn bộ biểu mẫu, dữ liệu bệnh nhân, danh sách người dùng và nhật ký kiểm toán. Một dự án trải qua hai trạng thái vận hành: <em>Development</em> (giai đoạn thiết kế và kiểm thử cấu trúc) và <em>Production</em> (giai đoạn thu thập dữ liệu chính thức, nơi mọi thay đổi cấu trúc biến số đều bị kiểm soát nghiêm ngặt để bảo vệ tính toàn vẹn của dữ liệu đã thu thập).</li>
+<li><strong>Mô hình thiết kế nghiên cứu (<em>Project Design Type</em>):</strong>
+<ul>
+<li><em>Thiết kế cắt ngang cổ điển (Classic):</em> Áp dụng cho các nghiên cứu thu thập thông tin tại một thời điểm duy nhất cho mỗi đối tượng.</li>
+<li><em>Thiết kế theo dõi dọc (Longitudinal):</em> Áp dụng cho nghiên cứu đoàn hệ hoặc thử nghiệm lâm sàng đa mốc thời gian, cho phép định nghĩa các phân nhánh điều trị (<em>Arms</em>) và chuỗi sự kiện thăm khám (<em>Events</em> như Tuyển chọn, Tuần 4, Tuần 12) để tái sử dụng cùng một biểu mẫu lâm sàng qua nhiều lần khám.</li>
+</ul></li>
+<li><strong>Công cụ thu thập dữ liệu (<em>Data Collection Instruments</em>):</strong> Các biểu mẫu điện tử (eCRF) hoặc bảng khảo sát trực tuyến (Surveys) được phân nhóm theo chuyên khoa hoặc quy trình khám (ví dụ: <em>Nhân khẩu học, Khám lâm sàng, Xét nghiệm cận lâm sàng, Biến cố bất lợi</em>).</li>
+<li><strong>Trường dữ liệu (<em>Fields</em>):</strong> Đơn vị nguyên tử lưu giữ từng biến số lâm sàng cụ thể.</li>
+</ol>
+</section>
+<section id="siêu-dữ-liệu-và-cấu-trúc-18-cột-của-redcap-data-dictionary" class="level4">
+<h4 class="anchored" data-anchor-id="siêu-dữ-liệu-và-cấu-trúc-18-cột-của-redcap-data-dictionary">2.1.4.3. Siêu dữ liệu và cấu trúc 18 cột của REDCap Data Dictionary</h4>
+<p>Tệp <strong>Từ điển dữ liệu (<em>Data Dictionary</em>)</strong> định dạng <code>.csv</code> là bản đặc tả kỹ thuật cốt lõi của một dự án REDCap, cho phép thiết kế hàng loạt biến số ngoại tuyến, kiểm soát phiên bản bằng Git và tái sử dụng giữa các trung tâm nghiên cứu. Tệp này gồm đúng <strong>18 cột tiêu chuẩn</strong> như trình bày tại <strong>Bảng 2.2</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">STT</th>
+<th style="text-align: left;">Tên cột chuẩn (Header)</th>
+<th style="text-align: left;">Chức năng kỹ thuật &amp; Ý nghĩa quản trị</th>
+<th style="text-align: left;">Ví dụ cấu hình</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;"><code>Variable / Field Name</code></td>
+<td style="text-align: left;">Tên biến định danh duy nhất (chữ thường, không dấu, không khoảng trắng, không bắt đầu bằng số).</td>
+<td style="text-align: left;"><code>pt_age</code>, <code>sys_bp</code>, <code>uas7_score</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: left;"><code>Form Name</code></td>
+<td style="text-align: left;">Tên kỹ thuật của biểu mẫu (<em>Instrument</em>) chứa biến số này.</td>
+<td style="text-align: left;"><code>demographics</code>, <code>clinical_visit</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: left;"><code>Section Header</code></td>
+<td style="text-align: left;">Tiêu đề phân đoạn giao diện giúp nhóm trực quan các biến số cùng chủ đề.</td>
+<td style="text-align: left;"><code>Chỉ số sinh tồn tại buổi khám</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: left;"><code>Field Type</code></td>
+<td style="text-align: left;">Kiểu trường nhập liệu: <code>text</code>, <code>notes</code>, <code>radio</code>, <code>dropdown</code>, <code>checkbox</code>, <code>calc</code>, <code>descriptive</code>, <code>yesno</code>, <code>truefalse</code>, <code>file</code>.</td>
+<td style="text-align: left;"><code>radio</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: left;"><code>Field Label</code></td>
+<td style="text-align: left;">Nhãn câu hỏi hiển thị cho bác sĩ hoặc điều phối viên trên giao diện eCRF.</td>
+<td style="text-align: left;"><code>Huyết áp tâm thu (mmHg):</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>6</strong></td>
+<td style="text-align: left;"><code>Choices, Calculations, OR Slider Labels</code></td>
+<td style="text-align: left;">Danh sách mã hóa theo cú pháp <code>mã, nhãn \| mã, nhãn</code> hoặc công thức toán học cho trường <code>calc</code>.</td>
+<td style="text-align: left;"><code>1, Nam \| 2, Nữ \| 99, Khác</code> hoặc <code>[weight]/(([height]/100)^2)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>7</strong></td>
+<td style="text-align: left;"><code>Field Note</code></td>
+<td style="text-align: left;">Ghi chú hướng dẫn đơn vị đo hoặc quy ước nhập liệu hiển thị ngay dưới ô nhập.</td>
+<td style="text-align: left;"><code>Đo tư thế ngồi nghỉ 5 phút (60–250)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>8</strong></td>
+<td style="text-align: left;"><code>Text Validation Type OR Show Slider Number</code></td>
+<td style="text-align: left;">Quy tắc kiểm tra định dạng dữ liệu: <code>integer</code>, <code>number</code>, <code>date_ymd</code>, <code>datetime_seconds_ymd</code>, <code>email</code>, <code>phone</code>.</td>
+<td style="text-align: left;"><code>integer</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>9</strong></td>
+<td style="text-align: left;"><code>Text Validation Min</code></td>
+<td style="text-align: left;">Ngưỡng giá trị tối thiểu hợp lý (cảnh báo khi nhập thấp hơn ngưỡng sinh lý).</td>
+<td style="text-align: left;"><code>60</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>10</strong></td>
+<td style="text-align: left;"><code>Text Validation Max</code></td>
+<td style="text-align: left;">Ngưỡng giá trị tối đa hợp lý (cảnh báo khi nhập cao hơn ngưỡng sinh lý).</td>
+<td style="text-align: left;"><code>250</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>11</strong></td>
+<td style="text-align: left;"><code>Identifier?</code></td>
+<td style="text-align: left;">Đánh dấu biến chứa thông tin định danh cá nhân y tế (<em>PHI</em>) bằng ký tự <code>y</code> để tự động loại trừ khi xuất dữ liệu khử định danh.</td>
+<td style="text-align: left;"><code>y</code> (cho họ tên, số BHYT, SĐT)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>12</strong></td>
+<td style="text-align: left;"><code>Branching Logic (Show field only if...)</code></td>
+<td style="text-align: left;">Biểu thức điều kiện quyết định việc ẩn/hiện trường dữ liệu theo giá trị của các biến trước đó.</td>
+<td style="text-align: left;"><code>[ae_occurred] = '1'</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>13</strong></td>
+<td style="text-align: left;"><code>Required Field?</code></td>
+<td style="text-align: left;">Ràng buộc bắt buộc nhập dữ liệu trước khi lưu biểu mẫu (<code>y</code> hoặc để trống).</td>
+<td style="text-align: left;"><code>y</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>14</strong></td>
+<td style="text-align: left;"><code>Custom Alignment</code></td>
+<td style="text-align: left;">Tùy chỉnh bố cục căn lề các nút lựa chọn trên giao diện (<code>RH</code>, <code>RV</code>, <code>LH</code>, <code>LV</code>).</td>
+<td style="text-align: left;"><code>RH</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>15</strong></td>
+<td style="text-align: left;"><code>Question Number (surveys only)</code></td>
+<td style="text-align: left;">Đánh số thứ tự câu hỏi hiển thị khi biểu mẫu được kích hoạt dưới dạng khảo sát công cộng.</td>
+<td style="text-align: left;"><code>2.1</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>16</strong></td>
+<td style="text-align: left;"><code>Matrix Group Name</code></td>
+<td style="text-align: left;">Tên định danh nhóm câu hỏi ma trận có chung thang đo lựa chọn (ví dụ thang Likert).</td>
+<td style="text-align: left;"><code>uas7_matrix</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>17</strong></td>
+<td style="text-align: left;"><code>Matrix Ranking?</code></td>
+<td style="text-align: left;">Ràng buộc xếp hạng duy nhất theo cột trong nhóm ma trận (<code>y</code> hoặc để trống).</td>
+<td style="text-align: left;"><em>(Để trống)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>18</strong></td>
+<td style="text-align: left;"><code>Field Annotation</code></td>
+<td style="text-align: left;">Trường siêu dữ liệu mở rộng dành cho Data Manager để gắn thẻ hành động (<code>@READONLY</code>, <code>@TODAY</code>) hoặc mã thuật ngữ chuẩn (CDE, LOINC, OMOP).</td>
+<td style="text-align: left;"><code>@READONLY</code>, <code>LOINC:8480-6</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="cầu-nối-lâm-sàng-kỹ-thuật-tại-sao-phải-tách-biệt-mã-số-lưu-trữ-và-nhãn-hiển-thị" class="level3 clinical-bridge">
+<h3 class="anchored" data-anchor-id="cầu-nối-lâm-sàng-kỹ-thuật-tại-sao-phải-tách-biệt-mã-số-lưu-trữ-và-nhãn-hiển-thị">Cầu nối Lâm sàng – Kỹ thuật: Tại sao phải tách biệt “Mã số lưu trữ” và “Nhãn hiển thị”?</h3>
+<p>Trong các câu hỏi phân loại (như giới tính, mức độ nặng của triệu chứng hay tiền sử bệnh), REDCap yêu cầu khai báo dưới dạng cặp <code>1, Nhẹ | 2, Trung bình | 3, Nặng</code> ở Cột 6 của Từ điển dữ liệu: - <strong>Góc nhìn Lâm sàng:</strong> Bác sĩ và điều phối viên chỉ nhìn thấy nhãn văn bản tiếng Việt rõ ràng (<em>Nhẹ</em>, <em>Trung bình</em>, <em>Nặng</em>) để chọn chính xác, tránh nhầm lẫn ý nghĩa các con số. - <strong>Góc nhìn Kỹ thuật dữ liệu:</strong> Cơ sở dữ liệu chỉ lưu giá trị số nguyên (<code>1</code>, <code>2</code>, <code>3</code>), giúp loại bỏ hoàn toàn lỗi chính tả, khác biệt chữ hoa/thường và cho phép chạy trực tiếp các thuật toán thống kê hoặc ánh xạ sang từ vựng chuẩn quốc tế mà không cần tiền xử lý chuỗi văn bản.</p>
+</section>
+<section id="yếu-tố-dữ-liệu-dùng-chung-common-data-elements-cdes-và-khả-năng-tương-tác-kế-thừa" class="level4">
+<h4 class="anchored" data-anchor-id="yếu-tố-dữ-liệu-dùng-chung-common-data-elements-cdes-và-khả-năng-tương-tác-kế-thừa">2.1.4.4. Yếu tố Dữ liệu Dùng chung (<em>Common Data Elements — CDEs</em>) và khả năng tương tác kế thừa</h4>
+<p>Để khắc phục tình trạng mỗi nghiên cứu tự đặt tên biến và thang đo riêng gây khó khăn cho việc tổng hợp dữ liệu đa trung tâm, Viện Y tế Quốc gia Hoa Kỳ (NIH) và Viện Ung thư Quốc gia (NCI) phát triển hệ thống <strong>Yếu tố Dữ liệu Dùng chung (<em>Common Data Elements — CDEs</em>)</strong> <span class="citation" data-cites="ref_023">(<a href="#ref-ref_023" role="doc-biblioref">Villere 2024</a>)</span>. Mỗi CDE chuẩn hóa đồng bộ tên biến, định nghĩa lâm sàng, kiểu dữ liệu, miền giá trị cho phép và mã liên kết tới các bộ từ vựng y khoa quốc tế (SNOMED CT, LOINC, NCIt). Việc ghi chú mã CDE hoặc mã ánh xạ chuẩn vào Cột 18 (<code>Field Annotation</code>) của REDCap Data Dictionary ngay từ giai đoạn thiết kế tạo tiền đề thuận lợi cho các quy trình chuyển đổi dữ liệu tự động ở hạ nguồn:</p>
+<ul>
+<li><strong>Chuyển đổi sang chuẩn thử nghiệm lâm sàng CDISC SDTM:</strong> Phương pháp luận <code>REDCap2SDTM</code> do Yamamoto và cộng sự (2017) đề xuất cho phép ánh xạ trực tiếp từ điển dữ liệu và bản ghi REDCap sang cấu trúc các miền dữ liệu chuẩn của CDISC SDTM <span class="citation" data-cites="ref_026">(<a href="#ref-ref_026" role="doc-biblioref">Yamamoto 2017</a>)</span> <em>(lưu ý: đầu ra chuyển đổi tự động vẫn cần được thẩm định đầy đủ trước khi đệ trình cơ quan quản lý)</em>.</li>
+<li><strong>Chuyển đổi sang mô hình dữ liệu quan sát OMOP CDM:</strong> Các công cụ và quy trình ánh xạ <code>REDCap2OMOP</code> hỗ trợ chuyển hóa dữ liệu thu thập từ REDCap sang lược đồ bảng chuẩn hóa của mạng lưới OHDSI phục vụ phân tích dịch tễ học đa trung tâm <span class="citation" data-cites="ref_027">(<a href="#ref-ref_027" role="doc-biblioref">Gurley 2021</a>)</span> <code>[CẦN KIỂM CHỨNG: đối chiếu tài liệu hội nghị gốc của Gurley et al., 2021]</code>.</li>
+<li><em>(Ghi chú: Đối với các giải pháp EDC mã nguồn mở nhẹ khác như Castor EDC phục vụ nghiên cứu do nghiên cứu viên khởi xướng — IITs <span class="citation" data-cites="ref_025">(<a href="#ref-ref_025" role="doc-biblioref">CASRAI. n.d.</a>)</span>, thông tin đối chiếu đang được giữ cờ <code>BIB_PENDING</code> để xác minh thư mục).</em></li>
+</ul>
+</section>
+<section id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-2" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-2">2.1.5. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 2</h3>
+<p><strong>Bảng 2.3</strong> tổng hợp các bằng chứng thực nghiệm, quy định pháp lý và chuẩn mực kỹ thuật nền tảng được sử dụng trong Chương 2:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nhận định / Chuẩn mực khoa học</th>
+<th style="text-align: left;">Khóa trích dẫn</th>
+<th style="text-align: left;">Loại nguồn</th>
+<th style="text-align: left;">Trạng thái đối chiếu</th>
+<th style="text-align: left;">Ghi chú kiểm soát chất lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Sàng lọc 18 tạp chí (2005–2015) phát hiện 19,6% bài báo có tệp gen Excel (704 bài) chứa lỗi biến đổi tên gen tự động.</td>
+<td style="text-align: left;"><code>[@ref_104]</code></td>
+<td style="text-align: left;">Bài báo (<em>Genome Biol</em>)</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Bằng chứng thực nghiệm định lượng về rủi ro bảng tính.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Khung toàn vẹn dữ liệu điện tử ALCOA+ (9 thuộc tính) và ALCOA++ (10 thuộc tính, bổ sung <em>Traceable</em>).</td>
+<td style="text-align: left;"><code>[@ref_109]</code>, <code>[@ref_110]</code>, <code>[@ref_111]</code></td>
+<td style="text-align: left;">Hướng dẫn EMA / MHRA</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Nguồn gốc lịch sử gắn với Stan Woollen giữ cờ kiểm chứng.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Giáo trình chuẩn mực về quy trình quản lý dữ liệu lâm sàng, thiết kế eCRF và kiểm soát chất lượng tại nguồn.</td>
+<td style="text-align: left;"><code>[@ref_117]</code></td>
+<td style="text-align: left;">Sách chuyên khảo</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Sách nền tảng của Prokscha (2021) bổ sung đợt v2.1.0.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hướng dẫn ICH E6(R3) GCP quy định nguyên tắc <em>Quality by Design</em> và <em>Risk-Based Quality Management</em> trong thử nghiệm lâm sàng.</td>
+<td style="text-align: left;"><code>[@ref_004]</code></td>
+<td style="text-align: left;">Hướng dẫn quốc tế</td>
+<td style="text-align: left;">Cần đối chiếu mục</td>
+<td style="text-align: left;">Giữ cờ kiểm chứng số mục cụ thể của bản Step 4 (2025).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Đối soát dữ liệu nguồn (SDV) 100% bằng mắt có hiệu quả phát hiện lỗi trọng yếu hạn chế so với giám sát dựa trên rủi ro.</td>
+<td style="text-align: left;"><code>[@ref_029]</code></td>
+<td style="text-align: left;">Bài báo (<em>Ther Innov Regul Sci</em>)</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Cơ sở khoa học cho chiến lược RBQM của ICH E6(R3).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quy định FDA 21 CFR Part 11 xác lập tiêu chuẩn thẩm định hệ thống, audit trail tự động, kiểm soát truy cập và chữ ký điện tử.</td>
+<td style="text-align: left;"><code>[@ref_112]</code>, <code>[@ref_024]</code></td>
+<td style="text-align: left;">Văn bản quy phạm &amp; Q&amp;A FDA</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Áp dụng cho hồ sơ đệ trình FDA; đối chiếu thêm Phụ lục <code>legal.md</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bộ hướng dẫn SCDM GCDMP chuẩn hóa quy trình thiết kế biểu mẫu, kiểm định logic và khóa cơ sở dữ liệu lâm sàng.</td>
+<td style="text-align: left;"><code>[@ref_013]</code></td>
+<td style="text-align: left;">Chuẩn thực hành ngành</td>
+<td style="text-align: left;">Cần audit nội dung</td>
+<td style="text-align: left;">Đang hoàn tất đối chiếu chi tiết trong <code>citation-audit.csv</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kiến trúc hướng siêu dữ liệu (<em>Metadata-Driven</em>) và mô hình lưu trữ EAV của nền tảng REDCap.</td>
+<td style="text-align: left;"><code>[@ref_006]</code>, <code>[@ref_102]</code></td>
+<td style="text-align: left;">Bài báo (<em>J Biomed Inform</em>)</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Số liệu quy mô Consortium cập nhật tại Phụ lục <code>standards.md</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kho lưu trữ Yếu tố Dữ liệu Dùng chung (NIH/NCI CDEs) giúp chuẩn hóa định nghĩa và mã ngữ nghĩa biến số lâm sàng.</td>
+<td style="text-align: left;"><code>[@ref_023]</code></td>
+<td style="text-align: left;">Bài báo (<em>Med Ref Serv Q</em>)</td>
+<td style="text-align: left;">Đã xác minh nguồn gốc</td>
+<td style="text-align: left;">Nền tảng bảo đảm khả năng gộp dữ liệu đa trung tâm.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Khả năng chuyển đổi dữ liệu từ REDCap sang chuẩn CDISC SDTM (<code>REDCap2SDTM</code>) và OMOP CDM (<code>REDCap2OMOP</code>).</td>
+<td style="text-align: left;"><code>[@ref_026]</code>, <code>[@ref_027]</code></td>
+<td style="text-align: left;">Bài báo &amp; Kỷ yếu</td>
+<td style="text-align: left;"><code>ref_026</code> đã xác minh; <code>ref_027</code> cần audit</td>
+<td style="text-align: left;">Không mặc định đầu ra chuyển đổi tự động đạt chuẩn nộp hồ sơ.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="khung-toàn-vẹn-dữ-liệu-alcoa-alcoa-và-alcoa-hoàn-chỉnh" class="level3">
+<h3 class="anchored" data-anchor-id="khung-toàn-vẹn-dữ-liệu-alcoa-alcoa-và-alcoa-hoàn-chỉnh">2.1.2. Khung toàn vẹn dữ liệu: ALCOA, ALCOA+ và ALCOA++ (Hoàn chỉnh)</h3>
+<p><strong>Bảng 2.1</strong> trình bày định nghĩa chuẩn mực lâm sàng và cơ chế hiện thực hóa kỹ thuật của 10 thuộc tính thuộc khung <strong>ALCOA++</strong> trên hệ thống thu thập dữ liệu điện tử (EDC) [<span class="citation" data-cites="ref_109">Agency. (<a href="#ref-ref_109" role="doc-biblioref">2010</a>)</span>; <span class="citation" data-cites="ref_110">Medicines và Regulatory Agency. (<a href="#ref-ref_110" role="doc-biblioref">2018</a>)</span>; <span class="citation" data-cites="ref_111">Agency. (<a href="#ref-ref_111" role="doc-biblioref">2023</a>)</span>; <span class="citation" data-cites="ref_117">Prokscha (<a href="#ref-ref_117" role="doc-biblioref">2024</a>)</span>]:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ký tự</th>
+<th>Nguyên tắc</th>
+<th>Định nghĩa chuẩn mực lâm sàng</th>
+<th>Hiện thực hóa kỹ thuật trên hệ thống EDC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A</strong></td>
+<td><strong>Attributable</strong> <em>(Quy được trách nhiệm)</em></td>
+<td>Mọi bản ghi dữ liệu, chỉnh sửa, hoặc ghi chú phải xác định chính xác danh tính của người thực hiện và thiết bị/hệ thống tạo ra.</td>
+<td>Xác thực người dùng bằng tài khoản định danh duy nhất (không dùng chung <code>admin</code>), chữ ký điện tử, ghi nhận địa chỉ IP và phiên làm việc.</td>
+</tr>
+<tr class="even">
+<td><strong>L</strong></td>
+<td><strong>Legible</strong> <em>(Đọc được &amp; Rõ ràng)</em></td>
+<td>Dữ liệu phải dễ đọc, rõ ràng, duy trì khả năng diễn giải trong suốt vòng đời lưu trữ, bao gồm cả các ghi chú sửa đổi.</td>
+<td>Giao diện chuẩn hóa, hiển thị mã từ điển đi kèm nhãn mô tả tường minh (<em>coded values + display labels</em>), loại bỏ chữ viết tay mờ/rách.</td>
+</tr>
+<tr class="odd">
+<td><strong>C</strong></td>
+<td><strong>Contemporaneous</strong> <em>(Ghi nhận kịp thời)</em></td>
+<td>Dữ liệu phải được ghi lại ngay tại thời điểm quan sát hoặc đo đạc trên người bệnh; không ghi nhớ rồi nhập bù về sau.</td>
+<td>Dấu thời gian do máy chủ tạo ra tự động (<em>server-generated timestamp</em>), ghi nhận chính xác giây/phút dữ liệu được đẩy lên cơ sở dữ liệu.</td>
+</tr>
+<tr class="even">
+<td><strong>O</strong></td>
+<td><strong>Original</strong> <em>(Bản gốc)</em></td>
+<td>Dữ liệu phải là bản ghi đầu tiên (<em>primary source data</em>) hoặc bản sao có chứng thực (<em>certified true copy</em>).</td>
+<td>Lưu trữ bản ghi gốc; khi có chỉnh sửa, bản ghi gốc không bị xóa đè mà được lưu vào bảng lịch sử phiên bản (<em>historical log table</em>).</td>
+</tr>
+<tr class="odd">
+<td><strong>A</strong></td>
+<td><strong>Accurate</strong> <em>(Chính xác)</em></td>
+<td>Dữ liệu phản ánh trung thực thực tế lâm sàng, không có lỗi tính toán, không sai lệch do nhập liệu thủ công.</td>
+<td>Ràng buộc kiểu dữ liệu (<em>data type constraints</em>), kiểm tra khoảng hợp lý (<em>range checks</em>), tính toán tự động qua công thức (<em>calculated fields</em>).</td>
+</tr>
+<tr class="even">
+<td><strong>+ C</strong></td>
+<td><strong>Complete</strong> <em>(Đầy đủ)</em></td>
+<td>Toàn bộ dữ liệu được thu thập, bao gồm tất cả các lần khám, các xét nghiệm, và cả các dữ liệu đã bị sửa/hủy kèm lý do.</td>
+<td>Trường bắt buộc (<em>Required fields</em>), quản lý biểu mẫu chưa hoàn tất (<em>Incomplete status</em>), cảnh báo truy vấn dữ liệu khuyết (<em>Missing data queries</em>).</td>
+</tr>
+<tr class="odd">
+<td><strong>+ C</strong></td>
+<td><strong>Consistent</strong> <em>(Nhất quán)</em></td>
+<td>Dữ liệu không mâu thuẫn về logic thời gian và logic chuyên môn giữa các phân hệ hoặc các lần khám khác nhau.</td>
+<td>Logic rẽ nhánh (<em>Branching logic</em>), kiểm tra logic liên trường (ví dụ: ngày sinh phải trước ngày chẩn đoán, nam giới không có biến cố thai sản).</td>
+</tr>
+<tr class="even">
+<td><strong>+ E</strong></td>
+<td><strong>Enduring</strong> <em>(Bền vững)</em></td>
+<td>Dữ liệu được lưu trữ trên môi trường an toàn, có khả năng tồn tại và phục hồi nguyên vẹn trong hàng thập kỷ theo quy định.</td>
+<td>Cơ sở dữ liệu chuẩn hóa (MySQL/PostgreSQL), sao lưu tự động định kỳ (<em>daily snapshots</em>), lưu trữ dự phòng địa lý (<em>geo-redundant backup</em>).</td>
+</tr>
+<tr class="odd">
+<td><strong>+ A</strong></td>
+<td><strong>Available</strong> <em>(Sẵn sàng truy xuất)</em></td>
+<td>Dữ liệu và hồ sơ kiểm toán phải sẵn sàng để thanh tra, kiểm tra hoặc truy vấn bởi các bên có thẩm quyền trong thời hạn quy định.</td>
+<td>Công cụ trích xuất dữ liệu nhanh (<em>Data Export Tool</em>), hỗ trợ các định dạng mở và phân tích thống kê (CSV, SPSS, SAS, R, CDISC ODM).</td>
+</tr>
+<tr class="even">
+<td><strong>++ T</strong></td>
+<td><strong>Traceable</strong> <em>(Truy vết được)</em></td>
+<td>Khả năng tái dựng toàn bộ lịch sử dữ liệu từ điểm thu thập đầu tiên cho đến bảng tổng kết báo cáo cuối cùng.</td>
+<td>Vết kiểm toán toàn diện (<em>Comprehensive Audit Trail / Logging</em>) ghi nhận chi tiết: <em>Timestamp - User ID - Action - Field - Old Value - New Value - Change Reason</em>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="nguyên-lý-bất-biến-của-toàn-vẹn-dữ-liệu-tại-nguồn-alcoa" class="level3 fundamental">
+<h3 class="anchored" data-anchor-id="nguyên-lý-bất-biến-của-toàn-vẹn-dữ-liệu-tại-nguồn-alcoa">Nguyên lý bất biến của Toàn vẹn Dữ liệu Tại Nguồn (ALCOA++)</h3>
+<p>Một tập dữ liệu nghiên cứu y sinh chỉ có giá trị khoa học và pháp lý khi bảo đảm đồng thời <strong>10 thuộc tính ALCOA++</strong> ngay tại thời điểm khởi tạo [<span class="citation" data-cites="ref_111">Agency. (<a href="#ref-ref_111" role="doc-biblioref">2023</a>)</span>; <span class="citation" data-cites="ref_117">Prokscha (<a href="#ref-ref_117" role="doc-biblioref">2024</a>)</span>]. Không một thuật toán làm sạch hay học máy nào ở giai đoạn phân tích có thể khôi phục tính quy gán (<em>Attributable</em>) hoặc tính nguyên bản (<em>Original</em>) nếu dữ liệu đã bị ghi đè mà không có dấu vết kiểm toán (<em>Audit Trail</em>).</p>
+</section>
+<section id="các-chuẩn-mực-quốc-tế-điều-chỉnh-hoạt-động-thu-thập-dữ-liệu-lâm-sàng-1" class="level3">
+<h3 class="anchored" data-anchor-id="các-chuẩn-mực-quốc-tế-điều-chỉnh-hoạt-động-thu-thập-dữ-liệu-lâm-sàng-1">2.1.3. Các chuẩn mực quốc tế điều chỉnh hoạt động thu thập dữ liệu lâm sàng</h3>
+<section id="hướng-dẫn-ich-e6r3-về-thực-hành-lâm-sàng-tốt-gcp-1" class="level4">
+<h4 class="anchored" data-anchor-id="hướng-dẫn-ich-e6r3-về-thực-hành-lâm-sàng-tốt-gcp-1">2.1.3.1. Hướng dẫn ICH E6(R3) về Thực hành Lâm sàng Tốt (GCP)</h4>
+<p>Hướng dẫn <strong>ICH E6(R3)</strong> về Thực hành Lâm sàng Tốt (<em>Good Clinical Practice — GCP</em>, bản thông qua bước 4 ngày 06/01/2025) thiết lập khung chuẩn mực quốc tế về thiết kế, triển khai, ghi nhận và báo cáo các thử nghiệm lâm sàng có sự tham gia của con người [<span class="citation" data-cites="ref_004">Harmonisation. (<a href="#ref-ref_004" role="doc-biblioref">2025</a>)</span>] <code>[CẦN KIỂM CHỨNG: đối chiếu số mục/phụ lục cụ thể trong tài liệu gốc ICH E6(R3)]</code>. Ba trụ cột cốt lõi chi phối hoạt động thu thập dữ liệu bao gồm:</p>
+<ol type="1">
+<li><p><strong>Chất lượng thiết kế ngay từ đầu (<em>Quality by Design — QbD</em>):</strong> Chất lượng dữ liệu phải được tích hợp vào thiết kế đề cương và biểu mẫu thu thập (eCRF) ngay từ đầu thông qua việc xây dựng câu hỏi rõ ràng, đơn giản và loại bỏ các biến số dư thừa không phục vụ mục tiêu nghiên cứu.</p></li>
+<li><p><strong>Quản lý chất lượng dựa trên rủi ro (<em>Risk-Based Quality Management — RBQM</em>):</strong> Hoạt động giám sát và đối soát dữ liệu nguồn (<em>Source Data Verification — SDV</em>) cần tập trung nguồn lực vào các biến số trọng yếu (<em>critical-to-quality data</em>) thay vì kiểm tra dàn trải 100% một cách kém hiệu quả. Nghiên cứu thực nghiệm của Sheetz và cộng sự (2014) chứng minh rằng SDV toàn bộ chỉ phát hiện được tỷ lệ rất nhỏ sai sót có ý nghĩa lâm sàng so với chi phí bỏ ra [<span class="citation" data-cites="ref_029">Sheetz (<a href="#ref-ref_029" role="doc-biblioref">2014</a>)</span>].</p></li>
+<li><p><strong>Quản trị hệ thống máy tính thẩm định:</strong> Nhà tài trợ (<em>Sponsor</em>) và Nghiên cứu viên chính (<em>PI</em>) chịu trách nhiệm cao nhất đối với tính toàn vẹn của dữ liệu thu thập qua hệ thống điện tử, yêu cầu hệ thống phải được thẩm định (<em>computerized system validation</em>) trước khi đưa vào vận hành.</p></li>
+</ol>
+</section>
+<section id="quy-định-fda-21-cfr-part-11-về-hồ-sơ-điện-tử-và-chữ-ký-điện-tử-1" class="level4">
+<h4 class="anchored" data-anchor-id="quy-định-fda-21-cfr-part-11-về-hồ-sơ-điện-tử-và-chữ-ký-điện-tử-1">2.1.3.2. Quy định FDA 21 CFR Part 11 về hồ sơ điện tử và chữ ký điện tử</h4>
+<p><strong>Title 21 CFR Part 11</strong> là quy định của Cục Quản lý Thực phẩm và Dược phẩm Hoa Kỳ (FDA) thiết lập các tiêu chí để cơ quan quản lý công nhận hồ sơ điện tử (<em>electronic records</em>) và chữ ký điện tử (<em>electronic signatures</em>) có giá trị tương đương hồ sơ giấy và chữ ký tay [<span class="citation" data-cites="ref_112">Food và Administration. (<a href="#ref-ref_112" role="doc-biblioref">1997</a>)</span>]. <em>(Lưu ý: Đây là quy định pháp lý của Hoa Kỳ áp dụng cho các nghiên cứu đệ trình lên FDA, không phải tiêu chuẩn toàn cầu mặc định; xem thêm hướng dẫn hỏi đáp năm 2024 tại <code>[@ref_024]</code> và đối chiếu quy định Việt Nam tại Chương 8 / Phụ lục <code>docs/appendices/legal.md</code>)</em>. Bốn yêu cầu kỹ thuật trọng tâm của quy định này gồm:</p>
+<ol type="1">
+<li><p><strong>Thẩm định hệ thống (<em>System Validation</em>):</strong> Chứng minh bằng hồ sơ kỹ thuật rằng phần mềm thu thập dữ liệu vận hành chính xác, nhất quán và bảo vệ được tính toàn vẹn của dữ liệu.</p></li>
+<li><p><strong>Vết kiểm toán do máy tính tự sinh (<em>Computer-Generated Audit Trails</em>):</strong> Hệ thống tự động ghi lại mọi thao tác tạo mới, chỉnh sửa hoặc xóa bản ghi kèm dấu thời gian thực (<em>time-stamped</em>), độc lập với người dùng và không thể bị chỉnh sửa hoặc xóa bỏ bởi bất kỳ tài khoản nào (kể cả quản trị viên hệ thống).</p></li>
+<li><p><strong>Kiểm soát truy cập và bảo mật phiên (<em>Access Controls &amp; Session Timeouts</em>):</strong> Cấp tài khoản định danh riêng biệt cho từng cá nhân và tự động khóa phiên làm việc khi không thao tác trong khoảng thời gian quy định.</p></li>
+<li><p><strong>Chữ ký điện tử ràng buộc (<em>Electronic Signatures</em>):</strong> Yêu cầu xác thực tối thiểu hai yếu tố (tên đăng nhập + mật khẩu/OTP), hiển thị rõ họ tên người ký, thời điểm ký và ý nghĩa pháp lý của hành động ký xác nhận.</p></li>
+</ol>
+</section>
+<section id="thực-hành-quản-lý-dữ-liệu-lâm-sàng-tốt-scdm-gcdmp-1" class="level4">
+<h4 class="anchored" data-anchor-id="thực-hành-quản-lý-dữ-liệu-lâm-sàng-tốt-scdm-gcdmp-1">2.1.3.3. Thực hành Quản lý Dữ liệu Lâm sàng Tốt (SCDM GCDMP)</h4>
+<p>Hiệp hội Quản lý Dữ liệu Lâm sàng (<em>Society for Clinical Data Management — SCDM</em>) ban hành bộ hướng dẫn <strong>GCDMP (<em>Good Clinical Data Management Practices</em>)</strong> [<span class="citation" data-cites="ref_013">Clinical Data Management. (<a href="#ref-ref_013" role="doc-biblioref">n.d.</a>)</span>] <code>[CẦN KIỂM CHỨNG: đối chiếu phiên bản và nội dung chi tiết trong citation-audit.csv]</code>, chuẩn hóa quy trình nghiệp vụ xuyên suốt từ thiết kế biểu mẫu eCRF, lập trình kiểm tra logic (<em>Edit Checks</em>), quản lý truy vấn dữ liệu (<em>Query Management</em>) cho đến quy trình khóa cơ sở dữ liệu (<em>Database Lock</em>) trước khi phân tích thống kê.</p>
+</section>
+</section>
+<section id="hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-và-nền-tảng-redcap-1" class="level3">
+<h3 class="anchored" data-anchor-id="hệ-thống-thu-thập-dữ-liệu-điện-tử-edc-và-nền-tảng-redcap-1">2.1.4. Hệ thống Thu thập Dữ liệu Điện tử (EDC) và nền tảng REDCap</h3>
+<section id="lịch-sử-và-kiến-trúc-hướng-siêu-dữ-liệu-metadata-driven-architecture-1" class="level4">
+<h4 class="anchored" data-anchor-id="lịch-sử-và-kiến-trúc-hướng-siêu-dữ-liệu-metadata-driven-architecture-1">2.1.4.1. Lịch sử và kiến trúc hướng siêu dữ liệu (<em>Metadata-Driven Architecture</em>)</h4>
+<p><strong>REDCap (<em>Research Electronic Data Capture</em>)</strong> được phát triển từ năm 2004 tại Đại học Vanderbilt (Hoa Kỳ) bởi Paul A. Harris và cộng sự [<span class="citation" data-cites="ref_006">Harris (<a href="#ref-ref_006" role="doc-biblioref">2009</a>)</span>]. Khác với các cơ sở dữ liệu quan hệ truyền thống đòi hỏi lập trình viên phải thiết kế lại cấu trúc bảng SQL cho từng đề tài, REDCap áp dụng <strong>kiến trúc hướng siêu dữ liệu (<em>Metadata-Driven Architecture</em>)</strong> kết hợp mô hình lưu trữ <strong>Thực thể – Thuộc tính – Giá trị (<em>Entity-Attribute-Value — EAV</em>)</strong>, như minh họa tại <strong>Hình 2.3</strong>.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    A["THIẾT KẾ BIỂU MẪU&lt;br/&gt;Quản lý dữ liệu (Data Manager)"] --&gt;|"Khai báo"| B["TỪ ĐIỂN SIÊU DỮ LIỆU&lt;br/&gt;Cấu trúc biến &amp; Logic (Metadata)"]
+    B --&gt;|"Sinh giao diện tự động"| C["eCRF / KHẢO SÁT WEB&lt;br/&gt;Nhập dữ liệu lâm sàng"]
+    C --&gt;|"Lưu bản ghi"| D["BẢNG DỮ LIỆU CHUNG&lt;br/&gt;Mô hình EAV (redcap_data)"]
+    D --&gt;|"Ghi giao dịch bất biến"| E["VẾT KIỂM TOÁN&lt;br/&gt;Lịch sử thay đổi (Audit Log)"]
+
+    classDef archStyle fill:#E0F2FE,stroke:#0277BD,stroke-width:2px,color:#0D1117;
+    classDef techStyle fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#0D1117;
+
+    class A,B,C,D,E archStyle;
+
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Hình 2.3. Kiến trúc hướng siêu dữ liệu và lưu trữ EAV của REDCap.</strong> Mọi định nghĩa trường dữ liệu được lưu dưới dạng siêu dữ liệu để tự động sinh giao diện biểu mẫu, lưu trữ bản ghi theo mô hình EAV và ghi nhận dấu vết kiểm toán cho từng giao dịch.</p>
+<p>Trong kiến trúc này:</p>
+<ul>
+<li><p>Toàn bộ cấu trúc biểu mẫu (tên biến, kiểu dữ liệu, giới hạn kiểm tra, công thức tính toán, logic rẽ nhánh) được lưu trữ dưới dạng các dòng siêu dữ liệu trong các bảng cấu hình hệ thống.</p></li>
+<li><p>Dữ liệu lâm sàng thực tế của tất cả các dự án được lưu tập trung trong bảng EAV (<code>project_id</code>, <code>event_id</code>, <code>record</code>, <code>field_name</code>, <code>value</code>), cho phép nhóm nghiên cứu linh hoạt điều chỉnh biểu mẫu mà không làm gián đoạn cấu trúc cơ sở dữ liệu máy chủ.</p></li>
+</ul>
+<p><em>(Lưu ý: Các thông số cập nhật về quy mô cộng đồng REDCap Consortium và các giải pháp EDC mã nguồn mở/nhẹ như Castor EDC được theo dõi định kỳ tại Phụ lục <code>docs/appendices/standards.md</code>; bài báo năm 2019 [<span class="citation" data-cites="ref_102"><span class="nocase">Harris</span> (<a href="#ref-ref_102" role="doc-biblioref">2019</a>)</span>] được dùng làm tài liệu tham chiếu kiến trúc nền tảng, không dùng làm số liệu quy mô hiện hành; tài liệu Castor EDC [<span class="citation" data-cites="ref_025">CASRAI. (<a href="#ref-ref_025" role="doc-biblioref">n.d.</a>)</span>] hiện giữ cờ <code>BIB_PENDING</code>)</em>.</p>
+</section>
+<section id="cấu-trúc-thực-thể-của-một-dự-án-redcap-1" class="level4">
+<h4 class="anchored" data-anchor-id="cấu-trúc-thực-thể-của-một-dự-án-redcap-1">2.1.4.2. Cấu trúc thực thể của một dự án REDCap</h4>
+<p>Một dự án trên REDCap được tổ chức theo cấu trúc phân cấp gồm 4 lớp:</p>
+<ol type="1">
+<li><p><strong>Dự án (<em>Project</em>):</strong> Thực thể quản trị cao nhất, vận hành qua hai trạng thái chính: <em>Development</em> (giai đoạn thiết kế và kiểm thử biểu mẫu) và <em>Production</em> (giai đoạn thu thập dữ liệu chính thức, mọi thay đổi cấu trúc đều qua quy trình kiểm duyệt <em>Draft Mode</em> để bảo vệ dữ liệu đã thu thập).</p></li>
+<li><p><strong>Mô hình thu thập (<em>Project Type</em>):</strong></p>
+<ul>
+<li><p><em>Cổ điển (</em>Classic<em>):</em> Phù hợp cho nghiên cứu cắt ngang (<em>cross-sectional</em>), mỗi đối tượng chỉ thu thập mỗi biểu mẫu một lần duy nhất.</p></li>
+<li><p><em>Theo dõi dọc (</em>Longitudinal<em>):</em> Phù hợp cho nghiên cứu đoàn hệ hoặc thử nghiệm lâm sàng nhiều nhánh (<em>Arms</em>), cho phép tái sử dụng các biểu mẫu qua nhiều mốc thời gian thăm khám (<em>Events</em> như Tuyển chọn, Tuần 4, Tuần 12).</p></li>
+</ul></li>
+<li><p><strong>Công cụ thu thập (<em>Data Collection Instruments</em>):</strong> Các biểu mẫu lâm sàng (Forms) hoặc bảng hỏi trực tuyến (Surveys) phân tách theo từng miền thông tin (ví dụ: <em>Demographics, Clinical Visit, Laboratory, Adverse Events</em>).</p></li>
+<li><p><strong>Trường dữ liệu (<em>Fields</em>):</strong> Đơn vị thu thập thông tin nguyên tử tương ứng với từng biến số nghiên cứu.</p></li>
+</ol>
+</section>
+<section id="siêu-dữ-liệu-và-cấu-trúc-18-cột-của-redcap-data-dictionary-1" class="level4">
+<h4 class="anchored" data-anchor-id="siêu-dữ-liệu-và-cấu-trúc-18-cột-của-redcap-data-dictionary-1">2.1.4.3. Siêu dữ liệu và cấu trúc 18 cột của REDCap Data Dictionary</h4>
+<p>Toàn bộ thiết kế của một dự án REDCap được đóng gói trong tệp <strong>Từ điển dữ liệu (<em>Data Dictionary</em>)</strong> định dạng <code>.csv</code> gồm chính xác <strong>18 cột tiêu chuẩn</strong> (<strong>Bảng 2.2</strong>):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">STT</th>
+<th style="text-align: left;">Tên cột quy chuẩn (<em>Header</em>)</th>
+<th style="text-align: left;">Mục đích kỹ thuật &amp; Ý nghĩa quản trị</th>
+<th style="text-align: left;">Ví dụ minh họa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;"><code>Variable / Field Name</code></td>
+<td style="text-align: left;">Định danh duy nhất của biến (chữ thường, không dấu, không khoảng trắng, bắt đầu bằng chữ cái).</td>
+<td style="text-align: left;"><code>pt_age</code>, <code>sys_bp</code>, <code>uas7_score</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: left;"><code>Form Name</code></td>
+<td style="text-align: left;">Tên kỹ thuật của biểu mẫu (<em>Instrument</em>) chứa biến số.</td>
+<td style="text-align: left;"><code>demographics</code>, <code>clinical_visit</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: left;"><code>Section Header</code></td>
+<td style="text-align: left;">Tiêu đề phân đoạn giao diện giúp nhóm các trường liên quan trực quan.</td>
+<td style="text-align: left;"><code>Chỉ số sinh tồn lâm sàng</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: left;"><code>Field Type</code></td>
+<td style="text-align: left;">Kiểu trường nhập liệu: <code>text</code>, <code>notes</code>, <code>radio</code>, <code>dropdown</code>, <code>checkbox</code>, <code>calc</code>, <code>descriptive</code>, <code>yesno</code>, <code>truefalse</code>.</td>
+<td style="text-align: left;"><code>radio</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: left;"><code>Field Label</code></td>
+<td style="text-align: left;">Nhãn câu hỏi hiển thị cho người nhập liệu trên giao diện eCRF.</td>
+<td style="text-align: left;"><code>Huyết áp tâm thu (mmHg):</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>6</strong></td>
+<td style="text-align: left;"><code>Choices, Calculations, OR Slider Labels</code></td>
+<td style="text-align: left;">Danh sách lựa chọn mã hóa dạng <code>mã, nhãn | mã, nhãn</code> hoặc biểu thức toán học.</td>
+<td style="text-align: left;"><code>1, Nam | 2, Nữ | 99, Khác</code> hoặc <code>[weight]/(([height]/100)^2)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>7</strong></td>
+<td style="text-align: left;"><code>Field Note</code></td>
+<td style="text-align: left;">Ghi chú hướng dẫn nhập liệu hiển thị ngay dưới ô nhập.</td>
+<td style="text-align: left;"><code>Nhập số nguyên trong khoảng 60-250</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>8</strong></td>
+<td style="text-align: left;"><code>Text Validation Type OR Show Slider Number</code></td>
+<td style="text-align: left;">Quy tắc kiểm tra kiểu dữ liệu: <code>number</code>, <code>integer</code>, <code>date_ymd</code>, <code>datetime_seconds_ymd</code>, <code>email</code>, <code>phone</code>.</td>
+<td style="text-align: left;"><code>integer</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>9</strong></td>
+<td style="text-align: left;"><code>Text Validation Min</code></td>
+<td style="text-align: left;">Ngưỡng giá trị tối thiểu cho phép nhập (cảnh báo/chặn sai số ngoài ngưỡng sinh lý).</td>
+<td style="text-align: left;"><code>60</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>10</strong></td>
+<td style="text-align: left;"><code>Text Validation Max</code></td>
+<td style="text-align: left;">Ngưỡng giá trị tối đa cho phép nhập.</td>
+<td style="text-align: left;"><code>250</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>11</strong></td>
+<td style="text-align: left;"><code>Identifier?</code></td>
+<td style="text-align: left;">Đánh dấu biến chứa thông tin định danh cá nhân y tế — PHI (<code>y</code> hoặc để trống).</td>
+<td style="text-align: left;"><code>y</code> (đối với họ tên, ngày sinh, SĐT)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>12</strong></td>
+<td style="text-align: left;"><code>Branching Logic (Show field only if...)</code></td>
+<td style="text-align: left;">Biểu thức điều kiện quyết định thời điểm hiển thị trường trên giao diện.</td>
+<td style="text-align: left;"><code>[ae_occurred] = '1'</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>13</strong></td>
+<td style="text-align: left;"><code>Required Field?</code></td>
+<td style="text-align: left;">Ràng buộc bắt buộc nhập dữ liệu trước khi lưu biểu mẫu (<code>y</code> hoặc để trống).</td>
+<td style="text-align: left;"><code>y</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>14</strong></td>
+<td style="text-align: left;"><code>Custom Alignment</code></td>
+<td style="text-align: left;">Tùy chỉnh bố cục căn lề hiển thị trên giao diện (<code>RH</code>, <code>LV</code>, <code>LH</code>, <code>RV</code>).</td>
+<td style="text-align: left;"><code>RH</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>15</strong></td>
+<td style="text-align: left;"><code>Question Number (surveys only)</code></td>
+<td style="text-align: left;">Đánh số thứ tự câu hỏi khi triển khai dưới dạng khảo sát công cộng.</td>
+<td style="text-align: left;"><code>1.a</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>16</strong></td>
+<td style="text-align: left;"><code>Matrix Group Name</code></td>
+<td style="text-align: left;">Tên nhóm ma trận đối với các câu hỏi thang đo Likert có chung bộ lựa chọn.</td>
+<td style="text-align: left;"><code>uas7_group</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>17</strong></td>
+<td style="text-align: left;"><code>Matrix Ranking?</code></td>
+<td style="text-align: left;">Ràng buộc xếp hạng duy nhất trong nhóm ma trận (<code>y</code> hoặc để trống).</td>
+<td style="text-align: left;"><em>(Để trống)</em></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>18</strong></td>
+<td style="text-align: left;"><code>Field Annotation</code></td>
+<td style="text-align: left;">Siêu dữ liệu kỹ thuật ẩn dùng để gắn thẻ hành động (<code>@READONLY</code>, <code>@TODAY</code>) hoặc mã ánh xạ CDE/FHIR/OMOP.</td>
+<td style="text-align: left;"><code>@READONLY</code>, <code>LOINC:8480-6</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="cầu-nối-lâm-sàng-kỹ-thuật-mã-hóa-danh-mục-mã-số-nhãn-hiển-thị-trong-ecrf" class="level3 clinical-bridge">
+<h3 class="anchored" data-anchor-id="cầu-nối-lâm-sàng-kỹ-thuật-mã-hóa-danh-mục-mã-số-nhãn-hiển-thị-trong-ecrf">Cầu nối Lâm sàng – Kỹ thuật: Mã hóa danh mục (<code>Mã số, Nhãn hiển thị</code>) trong eCRF</h3>
+<p>Bác sĩ lâm sàng thường quen đọc kết quả dưới dạng văn bản mô tả (<em>“Nam”</em>, <em>“Nữ”</em>, <em>“Mức độ nặng”</em>), trong khi kỹ sư dữ liệu và nhà thống kê cần biến số định lượng (<em><code>1</code></em>, <em><code>2</code></em>, <em><code>3</code></em>) để chạy mô hình mà không gặp lỗi chính tả hoặc khác biệt chữ hoa – chữ thường. Cấu trúc <code>1, Nam | 2, Nữ</code> trong Từ điển dữ liệu REDCap giải quyết triệt để mâu thuẫn này: <strong>giao diện hiển thị nhãn tiếng Việt rõ ràng cho bác sĩ, còn cơ sở dữ liệu lưu trữ mã số chuẩn hóa cho phân tích</strong>.</p>
+</section>
+<section id="yếu-tố-dữ-liệu-dùng-chung-common-data-elements-cdes-và-khả-năng-tương-tác-kế-thừa-1" class="level4">
+<h4 class="anchored" data-anchor-id="yếu-tố-dữ-liệu-dùng-chung-common-data-elements-cdes-và-khả-năng-tương-tác-kế-thừa-1">2.1.4.4. Yếu tố Dữ liệu Dùng chung (<em>Common Data Elements — CDEs</em>) và khả năng tương tác kế thừa</h4>
+<p>Để tránh tình trạng mỗi đề tài đặt tên và định nghĩa biến số lâm sàng theo một quy ước riêng lẻ, Viện Y tế Quốc gia Hoa Kỳ (NIH) xây dựng kho lưu trữ <strong>Yếu tố Dữ liệu Dùng chung (<em>Common Data Elements — CDEs</em>)</strong> [<span class="citation" data-cites="ref_023">Villere (<a href="#ref-ref_023" role="doc-biblioref">2024</a>)</span>]. Mỗi CDE chuẩn hóa đồng bộ tên biến, định nghĩa ngữ nghĩa lâm sàng, kiểu dữ liệu, miền giá trị cho phép và mã ánh xạ từ vựng quốc tế (SNOMED CT, LOINC, NCIt). Việc khai báo mã CDE và mã từ vựng vào cột <code>Field Annotation</code> ngay khi thiết kế Từ điển dữ liệu REDCap tạo điều kiện thuận lợi cho quá trình chuyển đổi dữ liệu sang các chuẩn hạ nguồn như <strong>CDISC SDTM</strong> (<code>REDCap2SDTM</code>) [<span class="citation" data-cites="ref_026">Yamamoto (<a href="#ref-ref_026" role="doc-biblioref">2017</a>)</span>] và <strong>OMOP CDM</strong> (<code>REDCap2OMOP</code>) [<span class="citation" data-cites="ref_027">Gurley (<a href="#ref-ref_027" role="doc-biblioref">2021</a>)</span>] <code>[CẦN KIỂM CHỨNG: đối chiếu nguồn hội nghị REDCap2OMOP]</code>.</p>
+</section>
+<section id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-2-1" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-2-1">2.1.5. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 2</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nhận định / Chuẩn mực khoa học</th>
+<th>Khóa trích dẫn</th>
+<th>Loại nguồn</th>
+<th>Trạng thái đối chiếu</th>
+<th>Ghi chú kiểm soát chất lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>19,6% số bài báo có danh sách gen định dạng Excel (704 bài trên 18 tạp chí) chứa lỗi tự động biến đổi tên gen.</td>
+<td><code>[@ref_104]</code></td>
+<td>Bài báo (<em>Genome Biol</em>)</td>
+<td>Đã xác minh nguồn gốc</td>
+<td>Bằng chứng thực nghiệm về rủi ro của bảng tính phổ thông.</td>
+</tr>
+<tr class="even">
+<td>Khung toàn vẹn dữ liệu ALCOA+ (9 thuộc tính) và ALCOA++ (10 thuộc tính bổ sung <em>Traceable</em>).</td>
+<td><code>[@ref_109]</code>, <code>[@ref_110]</code>, <code>[@ref_111]</code>, <code>[@ref_117]</code></td>
+<td>Hướng dẫn quản lý &amp; Sách chuyên khảo</td>
+<td>Đã xác minh nguồn gốc</td>
+<td>Giữ cờ kiểm chứng riêng cho giai thoại lịch sử Stan Woollen.</td>
+</tr>
+<tr class="odd">
+<td>Hướng dẫn ICH E6(R3) GCP (2025) quy định nguyên tắc <em>Quality by Design</em> và quản trị dữ liệu dựa trên rủi ro.</td>
+<td><code>[@ref_004]</code></td>
+<td>Hướng dẫn quốc tế</td>
+<td>Cần đối chiếu mục</td>
+<td>Giữ cờ kiểm chứng số mục/phụ lục cụ thể của bản Step 4.</td>
+</tr>
+<tr class="even">
+<td>Đối soát dữ liệu nguồn (SDV) 100% mang lại hiệu quả phát hiện sai sót hạn chế so với phương pháp giám sát dựa trên rủi ro.</td>
+<td><code>[@ref_029]</code></td>
+<td>Bài báo (<em>Ther Innov Regul Sci</em>)</td>
+<td>Đã xác minh nguồn gốc</td>
+<td>Cơ sở khoa học cho chiến lược RBQM trong thu thập dữ liệu.</td>
+</tr>
+<tr class="odd">
+<td>Quy định FDA 21 CFR Part 11 thiết lập yêu cầu thẩm định hệ thống, audit trail tự sinh và chữ ký điện tử tại Hoa Kỳ.</td>
+<td><code>[@ref_024]</code>, <code>[@ref_112]</code></td>
+<td>Văn bản quy phạm &amp; Q&amp;A FDA</td>
+<td>Đã xác minh nguồn gốc</td>
+<td>Phân định rõ phạm vi áp dụng tại Hoa Kỳ, không phải chuẩn toàn cầu.</td>
+</tr>
+<tr class="even">
+<td>Kiến trúc hướng siêu dữ liệu (<em>Metadata-Driven Architecture</em>) và mô hình lưu trữ EAV của hệ thống REDCap.</td>
+<td><code>[@ref_006]</code>, <code>[@ref_102]</code></td>
+<td>Bài báo (<em>J Biomed Inform</em>)</td>
+<td>Đã xác minh nguồn gốc</td>
+<td>Số liệu quy mô Consortium hiện hành dẫn chiếu Phụ lục <code>standards.md</code>.</td>
+</tr>
+<tr class="odd">
+<td>Kho lưu trữ Common Data Elements (CDEs) của NIH chuẩn hóa định nghĩa biến số và mã từ vựng liên kết.</td>
+<td><code>[@ref_023]</code></td>
+<td>Bài báo (<em>Med Ref Serv Q</em>)</td>
+<td>Đã xác minh nguồn gốc</td>
+<td>Nền tảng tái sử dụng và gộp dữ liệu đa trung tâm.</td>
+</tr>
+<tr class="even">
+<td>Phương pháp chuyển đổi dữ liệu từ REDCap sang CDISC SDTM (<code>REDCap2SDTM</code>) và OMOP CDM (<code>REDCap2OMOP</code>).</td>
+<td><code>[@ref_026]</code>, <code>[@ref_027]</code></td>
+<td>Bài báo &amp; Kỷ yếu hội nghị</td>
+<td><code>ref_026</code> đã xác minh; <code>ref_027</code> cần audit</td>
+<td>Không mặc định đầu ra chuyển đổi tự động đạt chuẩn đệ trình cơ quan quản lý.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study">2.2. Tình huống nghiên cứu và phân tích thất bại <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="tình-huống-giả-định-minh-họa-1-sai-lệch-định-dạng-ngày-tháng-và-trượt-dòng-sắp-xếp-trên-bảng-tính-excel" class="level3">
+<h3 class="anchored" data-anchor-id="tình-huống-giả-định-minh-họa-1-sai-lệch-định-dạng-ngày-tháng-và-trượt-dòng-sắp-xếp-trên-bảng-tính-excel">2.2.1. Tình huống giả định minh họa 1: Sai lệch định dạng ngày tháng và trượt dòng sắp xếp trên bảng tính Excel</h3>
+<ul>
+<li><p><strong>Bối cảnh:</strong> Đây là tình huống giả định minh họa mô phỏng một nghiên cứu đoàn hệ theo dõi điều trị đa trung tâm sử dụng một tệp Microsoft Excel chia sẻ qua lưu trữ đám mây để nhiều điều phối viên cùng nhập dữ liệu hằng ngày.</p></li>
+<li><p><strong>Diễn biến sự cố kỹ thuật:</strong></p>
+<ol type="1">
+<li><p><em>Xung đột định dạng ngày tháng theo vùng địa lý:</em> Máy tính của điều phối viên tại Trung tâm A thiết lập định dạng ngày chuẩn Hoa Kỳ (<code>MM/DD/YYYY</code>), trong khi máy tính tại Trung tâm B thiết lập định dạng Châu Âu/Việt Nam (<code>DD/MM/YYYY</code>). Khi nhập mốc tái khám ngày 05 tháng 06 năm 2025, hệ thống lưu trữ thành <code>05/06/2025</code> (tức ngày 06/05) tại Trung tâm A và <code>05/06/2025</code> (ngày 05/06) tại Trung tâm B, làm sai lệch hoàn toàn biến thời gian sống còn (<em>survival time</em>) của hơn 300 bệnh nhân mô phỏng.</p></li>
+<li><p><em>Lỗi trượt dòng khi sắp xếp dữ liệu (</em>Sorting Desynchronization<em>):</em> Một thành viên trong nhóm muốn rà soát các bệnh nhân có nồng độ kali huyết thanh cao bất thường nên đã bôi đen duy nhất cột <code>kali_mau</code> và thực hiện lệnh sắp xếp giảm dần (<em>Sort Largest to Smallest</em>). Do không mở rộng vùng chọn sang toàn bộ bảng, thứ tự giá trị xét nghiệm bị đảo lộn độc lập với cột <code>ma_benh_nhan</code> và thông tin nhân khẩu học, khiến kết quả xét nghiệm của 1.200 hồ sơ bị gán chéo sai lệch trong suốt 3 tháng trước khi bị phát hiện.</p></li>
+</ol></li>
+</ul>
+</section>
+<section id="phân-tích-thất-bại-failure-analysis-sụp-đổ-toàn-vẹn-dữ-liệu-trên-bảng-tính-không-kiểm-soát" class="level3 advanced-case">
+<h3 class="anchored" data-anchor-id="phân-tích-thất-bại-failure-analysis-sụp-đổ-toàn-vẹn-dữ-liệu-trên-bảng-tính-không-kiểm-soát">Phân tích thất bại (Failure Analysis): Sụp đổ toàn vẹn dữ liệu trên bảng tính không kiểm soát</h3>
+<p>Sự cố trên vi phạm đồng thời bốn thuộc tính cốt lõi của <strong>ALCOA++</strong>: <strong>(1) Không nguyên bản (<em>Original</em>)</strong> do dữ liệu gốc bị ghi đè trực tiếp; <strong>(2) Không chính xác (<em>Accurate</em>)</strong> do xung đột định dạng ngày và gán nhầm bản ghi; <strong>(3) Không nhất quán (<em>Consistent</em>)</strong> giữa các trung tâm; và <strong>(4) Không thể truy vết (<em>Traceable</em>)</strong> do bảng tính không lưu nhật ký kiểm toán (<em>Audit Trail</em>), khiến nhóm nghiên cứu không thể xác định thời điểm xảy ra thao tác sắp xếp nhầm để khôi phục dữ liệu.</p>
+</section>
+<section id="tình-huống-giả-định-minh-họa-2-rủi-ro-dùng-chung-tài-khoản-và-thiếu-vết-kiểm-toán-bất-biến" class="level3">
+<h3 class="anchored" data-anchor-id="tình-huống-giả-định-minh-họa-2-rủi-ro-dùng-chung-tài-khoản-và-thiếu-vết-kiểm-toán-bất-biến">2.2.2. Tình huống giả định minh họa 2: Rủi ro dùng chung tài khoản và thiếu vết kiểm toán bất biến</h3>
+<ul>
+<li><p><strong>Bối cảnh:</strong> Đây là tình huống giả định minh họa về một điểm nghiên cứu lâm sàng đã triển khai biểu mẫu nhập liệu điện tử nhưng cấu hình quản trị chưa tuân thủ quy chuẩn hệ thống EDC.</p></li>
+<li><p><strong>Các lỗ hổng quản trị phát hiện khi kiểm toán nội bộ:</strong></p>
+<ol type="1">
+<li><p><em>Sử dụng tài khoản đăng nhập dùng chung:</em> Toàn bộ 4 điều phối viên tại điểm nghiên cứu cùng đăng nhập bằng một tài khoản chung (<code>crc_site01</code>). Khi phát hiện sai lệch số liệu huyết áp ở 15 bản ghi, nhóm nghiên cứu không thể xác định cá nhân nào đã thực hiện thao tác nhập liệu và chỉnh sửa, làm mất hoàn toàn tính quy gán trách nhiệm (<em>Attributable</em>).</p></li>
+<li><p><em>Sửa đổi dữ liệu cận thời điểm khóa cơ sở dữ liệu (</em>Database Lock<em>) thiếu lý do:</em> Nhiều giá trị biến kết cục được chỉnh sửa sát ngày khóa dữ liệu nhưng hệ thống không bắt buộc nhập lý do thay đổi (<em>Change Reason</em>) và không lưu giữ giá trị cũ trước khi sửa.</p></li>
+</ol></li>
+<li><p><strong>Biện pháp khắc phục chuẩn mực:</strong> Thiết lập cơ chế cấp tài khoản định danh cá nhân duy nhất cho từng thành viên (<em>User Rights</em>), kích hoạt bắt buộc tính năng nhập lý do thay đổi dữ liệu (<em>Require a ‘reason’ when making changes to existing records</em>) và khóa chỉnh sửa toàn bộ biểu mẫu sau khi hoàn tất đối soát dữ liệu.</p></li>
+</ul>
+</section>
+<section id="liên-kết-thực-tiễn-thu-thập-dữ-liệu-lâm-sàng-đa-luồng-trong-dự-án-nghiên-cứu-da-liễu" class="level3">
+<h3 class="anchored" data-anchor-id="liên-kết-thực-tiễn-thu-thập-dữ-liệu-lâm-sàng-đa-luồng-trong-dự-án-nghiên-cứu-da-liễu">2.2.3. Liên kết thực tiễn: Thu thập dữ liệu lâm sàng đa luồng trong dự án nghiên cứu da liễu</h3>
+<p>Để đối chiếu cách thức vận hành quy trình thu thập dữ liệu đa luồng thực tế (kết hợp dữ liệu từ hệ thống quản lý bệnh viện HIS, ứng dụng di động của người bệnh, hình ảnh tổn thương lâm sàng chuẩn hóa và nhập liệu của bác sĩ chuyên khoa) cùng các quy tắc kiểm soát chất lượng tại nguồn, độc giả tham khảo chi tiết tại <strong>Phụ lục <code>docs/appendices/case-study-drmayday.md</code></strong> (<em>Mục thu thập dữ liệu</em>) và <strong>Phụ lục <code>docs/appendices/redcap-lab-notes.md</code></strong>.</p>
+</section>
+</section>
+<section id="thực-hành-phòng-máy-lab-2-thiết-kế-dự-án-và-từ-điển-dữ-liệu-redcap-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="thực-hành-phòng-máy-lab-2-thiết-kế-dự-án-và-từ-điển-dữ-liệu-redcap-nâng-cao-case-study">2.3. Thực hành phòng máy (Lab 2): Thiết kế dự án và từ điển dữ liệu REDCap <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="bối-cảnh-nghiên-cứu-mô-phỏng-và-đặc-tả-biến-số-lâm-sàng" class="level3">
+<h3 class="anchored" data-anchor-id="bối-cảnh-nghiên-cứu-mô-phỏng-và-đặc-tả-biến-số-lâm-sàng">2.3.1. Bối cảnh nghiên cứu mô phỏng và đặc tả biến số lâm sàng</h3>
+<blockquote class="blockquote">
+<p><strong>Lưu ý đạo đức dữ liệu:</strong> Toàn bộ bài thực hành dưới đây sử dụng <strong>tình huống nghiên cứu giả định mô phỏng</strong> và dữ liệu tổng hợp (<em>synthetic data</em>), tuyệt đối không sử dụng thông tin định danh người bệnh hoặc hồ sơ bệnh án thật.</p>
+</blockquote>
+<ul>
+<li><p><strong>Bối cảnh:</strong> Học viên đảm nhiệm vai trò <em>Clinical Data Manager</em> thiết kế hệ thống thu thập dữ liệu trên REDCap cho một nghiên cứu đoàn hệ giả định theo dõi bệnh nhân mày đay mạn tính tự phát (<em>Chronic Spontaneous Urticaria — CSU</em>), hướng tới các yêu cầu kỹ thuật của ICH E6(R3) và FDA 21 CFR Part 11.</p></li>
+<li><p><strong>Cấu trúc 3 biểu mẫu thu thập (<em>Instruments</em>):</strong></p>
+<ol type="1">
+<li><p><code>demographics</code>: Thu thập mã hồ sơ, thông tin hành chính (đánh dấu biến định danh <code>PHI</code>) và đặc điểm nhân khẩu học.</p></li>
+<li><p><code>clinical_visit</code>: Đánh giá chỉ số sinh tồn và tự động tính toán điểm hoạt động mày đay trong ngày theo thang điểm <strong>UAS7 (<em>Urticaria Activity Score</em>)</strong>.</p></li>
+<li><p><code>adverse_events</code>: Ghi nhận biến cố bất lợi (<em>AE</em>) và kích hoạt có điều kiện các trường báo cáo biến cố bất lợi nghiêm trọng (<em>SAE</em>) thông qua logic rẽ nhánh.</p></li>
+</ol></li>
+</ul>
+</section>
+<section id="lưu-ý-về-phiên-bản-cấu-hình-redcap-và-xuất-dữ-liệu-khử-định-danh" class="level3 living-update">
+<h3 class="anchored" data-anchor-id="lưu-ý-về-phiên-bản-cấu-hình-redcap-và-xuất-dữ-liệu-khử-định-danh">Lưu ý về phiên bản cấu hình REDCap và xuất dữ liệu khử định danh</h3>
+<p>Giao diện cấu hình quyền trích xuất dữ liệu (<em>De-Identified Data Export</em>) và tính năng dịch chuyển ngày tháng (<em>Date Shifting</em>) có thể thay đổi tùy theo phiên bản phần mềm REDCap tại từng cơ sở. Độc giả cần lưu ý rằng tính năng dịch chuyển ngày mặc định không tự động đồng nghĩa với tuân thủ chuẩn HIPAA Safe Harbor; vui lòng đối chiếu ghi chú kỹ thuật chi tiết tại <strong>Phụ lục <code>docs/appendices/redcap-lab-notes.md</code></strong> và <strong>Phụ lục <code>docs/appendices/standards.md</code></strong>.</p>
+</section>
+<section id="quy-trình-6-bước-triển-khai-dự-án-phân-quyền-rbac-và-kiểm-thử-audit-trail-trên-redcap" class="level3">
+<h3 class="anchored" data-anchor-id="quy-trình-6-bước-triển-khai-dự-án-phân-quyền-rbac-và-kiểm-thử-audit-trail-trên-redcap">2.3.2. Quy trình 6 bước triển khai dự án, phân quyền RBAC và kiểm thử Audit Trail trên REDCap</h3>
+<ol type="1">
+<li><p><strong>Bước 1 — Khởi tạo dự án (<em>New Project</em>):</strong> Đăng nhập vào môi trường REDCap (máy chủ cơ sở hoặc REDCap Sandbox), chọn <em>New Project</em>, đặt tên dự án <code>Example - Chronic Urticaria Cohort Study (Lab 2)</code>, chọn mục đích <em>Research</em> <span class="math inline">\(\rightarrow\)</span> <em>Clinical Research Study / Trial</em> và khởi tạo từ đầu (<em>Start from scratch</em>).</p></li>
+<li><p><strong>Bước 2 — Thiết lập danh mục biểu mẫu (<em>Online Designer</em>):</strong> Truy cập <em>Project Setup</em> <span class="math inline">\(\rightarrow\)</span> <em>Online Designer</em>, đổi tên biểu mẫu mặc định thành <code>demographics</code> (<em>Thông tin nhân khẩu học &amp; Tiền sử</em>) và tạo bổ sung hai biểu mẫu <code>clinical_visit</code> (<em>Khám lâm sàng &amp; Thang điểm UAS7</em>) và <code>adverse_events</code> (<em>Theo dõi Biến cố bất lợi</em>).</p></li>
+<li><p><strong>Bước 3 — Nhập tệp Từ điển Dữ liệu 18 cột (<em>Data Dictionary Upload</em>):</strong> Biên soạn tệp <code>redcap_dict_min.csv</code> (mẫu chuẩn ở Mục <code>2.3.3.</code>) theo mã hóa UTF-8. Truy cập <em>Project Setup</em> <span class="math inline">\(\rightarrow\)</span> <em>Data Dictionary</em>, tải tệp CSV lên hệ thống để REDCap tự động kiểm tra cú pháp biến, công thức tính toán và biểu thức rẽ nhánh, sau đó nhấn <em>Commit Changes</em>.</p></li>
+<li><p><strong>Bước 4 — Cấu hình phân quyền theo vai trò (<em>User Rights / RBAC</em>):</strong></p>
+<ul>
+<li><p><em>Vai trò 1 — Điều phối viên nghiên cứu lâm sàng (CRC):</em> Cấp quyền xem và nhập liệu (<em>View &amp; Edit</em>) trên 3 biểu mẫu; giới hạn quyền xuất dữ liệu ở chế độ <strong>De-Identified</strong> (loại bỏ các biến gắn cờ <code>Identifier? = y</code>); thu hồi quyền chỉnh sửa cấu trúc thiết kế dự án (<em>Project Design and Setup: No Access</em>).</p></li>
+<li><p><em>Vai trò 2 — Nghiên cứu viên chính (PI) / Data Manager:</em> Cấp quyền truy xuất đầy đủ có kiểm soát (<em>Full Data Set</em>) và quyền thanh tra nhật ký hệ thống (<em>Logging</em>).</p></li>
+</ul></li>
+<li><p><strong>Bước 5 — Kiểm thử ràng buộc nhập liệu, tính toán tự động và logic rẽ nhánh (<em>Add / Edit Records</em>):</strong></p>
+<ul>
+<li><p><em>Kiểm thử kiểm tra khoảng (<code>Range Check</code>):</em> Nhập giá trị <code>300</code> vào trường <code>sys_bp</code> (giới hạn <code>60–250</code>) để xác nhận hệ thống phát cảnh báo vượt ngưỡng sinh lý; nhập chuỗi chữ cái <code>abc</code> để kiểm tra cơ chế chặn lỗi kiểu số nguyên (<code>integer</code>).</p></li>
+<li><p><em>Kiểm thử trường tính toán (<code>Calculated Field</code>):</em> Chọn <code>uas_wheals = 2</code> và <code>uas_pruritus = 3</code>, xác nhận trường <code>uas_daily_total</code> tự động hiển thị kết quả <code>5</code>.</p></li>
+<li><p><em>Kiểm thử logic rẽ nhánh (<code>Branching Logic</code>):</em> Tại biểu mẫu <code>adverse_events</code>, xác nhận các trường <code>ae_term</code> và <code>ae_sae_flag</code> chỉ xuất hiện khi <code>ae_occurred = '1'</code>, và các trường <code>ae_sae_reason</code>, <code>ae_irb_notif_date</code> chỉ bung ra khi <code>ae_sae_flag = '1'</code>.</p></li>
+</ul></li>
+<li><p><strong>Bước 6 — Thanh tra dấu vết kiểm toán (<em>Audit Trail / Logging</em>):</strong> Mở lại một bản ghi đã lưu, chỉnh sửa giá trị <code>sys_bp</code> từ <code>120</code> thành <code>135</code> và lưu lại. Truy cập mục <strong>Logging</strong> trên thanh điều hướng để kiểm tra bản ghi vết kiểm toán do máy chủ tự động sinh ra (bao gồm dấu thời gian thực, tài khoản thực hiện, mã bản ghi, tên biến và cặp giá trị cũ/mới).</p></li>
+</ol>
+</section>
+<section id="mẫu-tệp-từ-điển-dữ-liệu-18-cột-cốt-lõi-redcap_dict_min.csv" class="level3">
+<h3 class="anchored" data-anchor-id="mẫu-tệp-từ-điển-dữ-liệu-18-cột-cốt-lõi-redcap_dict_min.csv">2.3.3. Mẫu tệp Từ điển Dữ liệu 18 cột cốt lõi (<code>redcap_dict_min.csv</code>)</h3>
+<p>Đoạn mã CSV chuẩn hóa dưới đây lưu trữ tại <code>labs/ch02_redcap/redcap_dict_min.csv</code> cho phép nạp trực tiếp vào REDCap để khởi tạo nhanh toàn bộ 16 biến số của 3 biểu mẫu thực hành:</p>
+<pre><code>"Variable / Field Name","Form Name","Section Header","Field Type","Field Label","Choices, Calculations, OR Slider Labels","Field Note","Text Validation Type OR Show Slider Number","Text Validation Min","Text Validation Max","Identifier?","Branching Logic (Show field only if...)","Required Field?","Custom Alignment","Question Number (surveys only)","Matrix Group Name","Matrix Ranking?","Field Annotation"
+"record_id","demographics","","text","Mã số hồ sơ nghiên cứu","","Tự động tăng hoặc định dạng CSU-xxx","","","","","","y","","","","","@READONLY"
+"pt_name","demographics","Thông tin hành chính","text","Họ và tên bệnh nhân","","Viết hoa có dấu","","","","y","","y","","","","",""
+"pt_dob","demographics","","text","Ngày tháng năm sinh","","Giá trị minh họa","date_ymd","1900-01-01","2099-12-31","y","","y","","","","",""
+"pt_gender","demographics","","radio","Giới tính sinh học","1, Nam | 2, Nữ | 99, Khác","","","","","","","y","","","","","OMOP:4135376; chưa đối chiếu"
+"visit_date","clinical_visit","Đánh giá tại buổi khám","text","Ngày thăm khám","","Giá trị minh họa","date_ymd","1900-01-01","2099-12-31","","","y","","","","","@TODAY"
+"sys_bp","clinical_visit","Chỉ số sinh tồn","text","Huyết áp tâm thu (mmHg)","","Giá trị nguyên từ 60 đến 250","integer","60","250","","","y","","","","","LOINC:8480-6; chưa đối chiếu Athena/LOINC"
+"dia_bp","clinical_visit","","text","Huyết áp tâm trương (mmHg)","","Giá trị nguyên từ 40 đến 140","integer","40","140","","","y","","","","","LOINC:8462-4; chưa đối chiếu Athena/LOINC"
+"heart_rate","clinical_visit","","text","Nhịp tim (lần/phút)","","Đo lúc nghỉ ngơi (30 - 220)","integer","30","220","","","y","","","","","LOINC:8867-4; chưa đối chiếu Athena/LOINC"
+"uas_wheals","clinical_visit","Đánh giá mày đay (Thang điểm UAS7)","radio","Mức độ nổi sẩn phù (Wheals score)","0, Không có sẩn | 1, Nhẹ (&lt; 20 sẩn/24h) | 2, Vừa (20-50 sẩn/24h) | 3, Nặng (&gt; 50 sẩn hoặc mảng lớn)","","","","","","","y","","","","","CDE:UAS7_WHEAL; chưa đối chiếu"
+"uas_pruritus","clinical_visit","","radio","Mức độ ngứa ngáy (Pruritus score)","0, Không ngứa | 1, Nhẹ (không khó chịu nhiều) | 2, Vừa (ảnh hưởng sinh hoạt) | 3, Nặng (ảnh hưởng giấc ngủ/công việc)","","","","","","","y","","","","","CDE:UAS7_PRURITUS; chưa đối chiếu"
+"uas_daily_total","clinical_visit","","calc","Điểm hoạt động mày đay trong ngày (UAS ngày)","[uas_wheals] + [uas_pruritus]","Tự động tính toán (Thang 0-6)","","","","","","","","","","","@READONLY"
+"ae_occurred","adverse_events","Theo dõi an toàn điều trị","yesno","Bệnh nhân có xuất hiện biến cố bất lợi (AE) không?","1, Có | 0, Không","","","","","","","y","","","","","CDISC:AE.AETERM; chưa đối chiếu"
+"ae_term","adverse_events","","text","Tên biến cố bất lợi ghi nhận","","","","","","","[ae_occurred] = '1'","y","","","","","MedDRA; chưa đối chiếu"
+"ae_sae_flag","adverse_events","","radio","Phân loại biến cố bất lợi nghiêm trọng (SAE)?","1, Có (Là biến cố nghiêm trọng - SAE) | 0, Không (AE thông thường)","","","","","","[ae_occurred] = '1'","y","","","","","ICH:SAE_CRITERIA; chưa đối chiếu"
+"ae_sae_reason","adverse_events","","checkbox","Tiêu chí xác định SAE (chọn tất cả phương án phù hợp)","1, Tử vong | 2, Đe dọa tính mạng | 3, Nhập viện hoặc kéo dài thời gian nằm viện | 4, Tàn tật vĩnh viễn | 5, Dị tật bẩm sinh","","","","","","[ae_sae_flag] = '1'","y","","","","","ICH:SAE_REASON; chưa đối chiếu"
+"ae_irb_notif_date","adverse_events","","text","Ngày báo cáo Hội đồng Đạo đức (IRB/IEC)","","Giá trị minh họa","date_ymd","1900-01-01","2099-12-31","","[ae_sae_flag] = '1'","y","","","","","@TODAY"
+</code></pre>
+</section>
+<section id="rubric-tự-đối-chiếu-kết-quả-thực-hành-lab-2-thang-điểm-20" class="level3">
+<h3 class="anchored" data-anchor-id="rubric-tự-đối-chiếu-kết-quả-thực-hành-lab-2-thang-điểm-20">2.3.4. Rubric tự đối chiếu kết quả thực hành Lab 2 (Thang điểm 20)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 23%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tiêu chí đánh giá</th>
+<th style="text-align: center;">Trọng số</th>
+<th style="text-align: left;">Mức đạt chuẩn tối đa (100% điểm)</th>
+<th style="text-align: left;">Mức đạt trung bình (50% điểm)</th>
+<th style="text-align: left;">Mức chưa đạt (0% điểm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Cấu trúc Dự án &amp; Biểu mẫu (<em>Instruments</em>)</strong></td>
+<td style="text-align: center;"><strong>4 điểm</strong></td>
+<td style="text-align: left;">Khởi tạo đủ 3 biểu mẫu với tên kỹ thuật chuẩn xác (<code>demographics</code>, <code>clinical_visit</code>, <code>adverse_events</code>) và phân đoạn <code>Section Header</code> mạch lạc.</td>
+<td style="text-align: left;">Đủ 3 biểu mẫu nhưng đặt tên biến kỹ thuật chưa chuẩn hoặc thiếu phân nhóm trực quan.</td>
+<td style="text-align: left;">Thiếu biểu mẫu hoặc không khởi tạo được dự án trên REDCap.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Kiểu dữ liệu &amp; Kiểm tra hợp lệ (<em>Validation</em>)</strong></td>
+<td style="text-align: center;"><strong>4 điểm</strong></td>
+<td style="text-align: left;">Gán đúng kiểu dữ liệu (<code>date_ymd</code>, <code>integer</code>) kèm ngưỡng chặn sinh lý <code>Min/Max</code> hợp lý cho toàn bộ biến số đo lường.</td>
+<td style="text-align: left;">Có khai báo kiểu dữ liệu nhưng thiếu thiết lập cận trên/dưới cho chỉ số sinh tồn.</td>
+<td style="text-align: left;">Để toàn bộ trường số và ngày tháng ở định dạng văn bản tự do (<code>text</code> không ràng buộc).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Trường tính toán &amp; Logic rẽ nhánh (<em>Branching</em>)</strong></td>
+<td style="text-align: center;"><strong>4 điểm</strong></td>
+<td style="text-align: left;">Biểu thức <code>uas_daily_total</code> tính toán chính xác và chuỗi điều kiện rẽ nhánh biến cố AE/SAE hoạt động trơn tru, không lỗi cú pháp.</td>
+<td style="text-align: left;">Logic rẽ nhánh hoạt động nhưng công thức tính điểm sai cú pháp hoặc sai kết quả.</td>
+<td style="text-align: left;">Lỗi cú pháp khiến REDCap báo đỏ hoặc không kích hoạt được điều kiện hiển thị.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. Từ điển Dữ liệu 18 cột &amp; Siêu dữ liệu</strong></td>
+<td style="text-align: center;"><strong>4 điểm</strong></td>
+<td style="text-align: left;">Tệp CSV 18 cột hợp lệ, nạp vào hệ thống không phát sinh cảnh báo; đánh dấu đúng <code>Identifier? = y</code> cho biến định danh và ghi chú rõ trạng thái mã ánh xạ.</td>
+<td style="text-align: left;">Tệp CSV hợp lệ nhưng bỏ sót gắn cờ biến định danh <code>PHI</code> hoặc thiếu ghi chú siêu dữ liệu.</td>
+<td style="text-align: left;">Tệp CSV sai cấu trúc cột không thể nạp vào REDCap.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>5. Phân quyền RBAC &amp; Vết kiểm toán (<em>Audit Trail</em>)</strong></td>
+<td style="text-align: center;"><strong>4 điểm</strong></td>
+<td style="text-align: left;">Cấu hình đúng 2 nhóm quyền (CRC xuất dữ liệu <em>De-Identified</em>, PI toàn quyền) và trích xuất được bản ghi <em>Logging</em> minh chứng lịch sử chỉnh sửa dữ liệu.</td>
+<td style="text-align: left;">Phân quyền được người dùng nhưng quên giới hạn quyền trích xuất dữ liệu định danh của CRC.</td>
+<td style="text-align: left;">Cấp quyền quản trị toàn phần cho mọi tài khoản hoặc không kiểm tra được nhật ký <em>Logging</em>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study">2.4. Cạm bẫy, thực hành tốt và hướng mở <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" class="level3">
+<h3 class="anchored" data-anchor-id="đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị">2.4.1. Đối chiếu 6 cặp cạm bẫy thường gặp và thực hành tốt khuyến nghị</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">STT</th>
+<th style="text-align: left;">Cạm bẫy thường gặp (<em>Pitfalls</em>)</th>
+<th style="text-align: left;">Hệ quả trong nghiên cứu lâm sàng</th>
+<th style="text-align: left;">Thực hành tốt khuyến nghị (<em>Best Practices</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>Thiết kế quá nhiều trường nhập văn bản tự do (<em>Free-text</em>)</strong> thay vì danh mục mã hóa chuẩn.</td>
+<td style="text-align: left;">Dữ liệu đầu ra phân mảnh do lỗi chính tả, từ đồng nghĩa, không thể tổng hợp thống kê tự động.</td>
+<td style="text-align: left;">Ưu tiên sử dụng kiểu <code>radio</code>, <code>dropdown</code> hoặc <code>checkbox</code> với bộ mã hóa chuẩn; chỉ dùng <code>text</code> tự do cho trường “Khác (ghi rõ)”.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>Đặt ngưỡng chặn cứng (<em>Hard Stop</em>) quá hẹp</strong> cho các chỉ số sinh tồn lâm sàng.</td>
+<td style="text-align: left;">Khi gặp bệnh nhân cấp cứu có chỉ số vượt ngưỡng thông thường (ví dụ huyết áp tâm thu <code>240 mmHg</code>), hệ thống từ chối lưu khiến điều phối viên phải nhập sai số liệu để vượt qua biểu mẫu.</td>
+<td style="text-align: left;">Phân biệt rõ <strong>ngưỡng bất khả thi vật lý</strong> (chặn cứng) và <strong>ngưỡng cảnh báo lâm sàng</strong> (cho phép lưu kèm yêu cầu xác nhận và giải trình).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: left;"><strong>Bỏ qua việc gắn cờ <code>Identifier? = y</code></strong> cho các biến định danh gián tiếp (ngày sinh, địa chỉ chi tiết, số hồ sơ bệnh án).</td>
+<td style="text-align: left;">Khi xuất dữ liệu ở chế độ khử định danh cho nhóm phân tích thống kê, thông tin nhận dạng bệnh nhân vẫn bị rò rỉ ra ngoài.</td>
+<td style="text-align: left;">Kiểm toán toàn bộ từ điển dữ liệu cùng cán bộ pháp chế/Data Steward để gắn cờ <code>Identifier? = y</code> đầy đủ trước khi đưa dự án sang trạng thái <em>Production</em>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: left;"><strong>Chỉnh sửa trực tiếp cấu trúc biến số khi dự án đang ở trạng thái <em>Production</em></strong> mà không đánh giá tác động.</td>
+<td style="text-align: left;">Xóa nhầm lựa chọn mã hóa hoặc đổi tên biến làm mất liên kết với dữ liệu bệnh nhân đã nhập trước đó.</td>
+<td style="text-align: left;">Luôn sử dụng chế độ <em>Draft Mode</em> của REDCap để kiểm thử thay đổi từ điển dữ liệu và lưu lại lịch sử phiên bản Data Dictionary trước khi phê duyệt.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: left;"><strong>Thu thập dữ liệu nghiên cứu qua các công cụ khảo sát đại chúng miễn phí</strong> (Google Forms, SurveyMonkey bản phổ thông) gửi qua mạng xã hội.</td>
+<td style="text-align: left;">Không đáp ứng tiêu chuẩn bảo mật dữ liệu y tế, không có BAA/DTA, thiếu vết kiểm toán và không xác thực được danh tính người trả lời.</td>
+<td style="text-align: left;">Sử dụng tính năng <strong>REDCap Survey</strong> đặt trên máy chủ bảo mật của cơ sở y tế, kết hợp mã định danh người tham gia (<em>Participant Identifier</em>) và mã hóa đường truyền TLS.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>6</strong></td>
+<td style="text-align: left;"><strong>Thực hiện đối soát dữ liệu nguồn (SDV) 100% thủ công</strong> trên mọi biến số phụ.</td>
+<td style="text-align: left;">Tiêu tốn ngân sách và nhân lực giám sát lâm sàng nhưng vẫn bỏ sót các sai lệch hệ thống nghiêm trọng ở các biến kết cục chính.</td>
+<td style="text-align: left;">Áp dụng chiến lược quản lý chất lượng dựa trên rủi ro (<strong>RBQM</strong>): tập trung SDV vào các biến kết cục chính, tiêu chí chọn/loại và biến cố nghiêm trọng (SAE), kết hợp giám sát thống kê tập trung.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" class="level3">
+<h3 class="anchored" data-anchor-id="giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở">2.4.2. Giới hạn hiện tại và hướng nghiên cứu mở</h3>
+<ol type="1">
+<li><p><strong>Giới hạn về nhập liệu kép từ hồ sơ bệnh án điện tử (EHR):</strong> Tại nhiều bệnh viện hiện nay, bác sĩ và điều phối viên vẫn phải đọc thông tin từ phần mềm bệnh án điện tử (HIS/EMR) rồi gõ lại thủ công vào biểu mẫu eCRF trên REDCap, làm gia tăng gánh nặng công việc lâm sàng và nguy cơ sai sót sao chép.</p></li>
+<li><p><strong>Hướng nghiên cứu mở:</strong></p>
+<ul>
+<li><p><strong>Tích hợp tự động dữ liệu từ EHR sang EDC (<em>EHR-to-EDC / Clinical Data Pull</em>):</strong> Ứng dụng chuẩn giao tiếp <strong>HL7 FHIR</strong> (trình bày chi tiết tại <strong>Chương 3</strong>) để tự động đổ dữ liệu nhân khẩu học, chỉ số sinh tồn và kết quả xét nghiệm từ bệnh án điện tử vào biểu mẫu REDCap dưới sự kiểm duyệt xác nhận của nghiên cứu viên.</p></li>
+<li><p><strong>Thu thập dữ liệu nguồn điện tử trực tiếp (<em>eSource</em>) và Thử nghiệm lâm sàng phi tập trung (<em>Decentralized Clinical Trials — DCT</em>):</strong> Kết nối dữ liệu từ thiết bị đeo y tế (<em>wearables</em>), nhật ký triệu chứng điện tử của người bệnh (<em>ePRO</em>) và chữ ký đồng thuận điện tử (<em>eConsent</em>) trực tiếp vào kiến trúc EDC chuẩn ALCOA++.</p></li>
+</ul></li>
+</ol>
+</section>
+<section id="nhật-ký-cập-nhật-chương-changelog" class="level3">
+<h3 class="anchored" data-anchor-id="nhật-ký-cập-nhật-chương-changelog">2.4.3. Nhật ký cập nhật chương (<code>Changelog</code>)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Phiên bản</th>
+<th style="text-align: left;">Ngày cập nhật</th>
+<th style="text-align: left;">Tóm tắt nội dung thay đổi</th>
+<th style="text-align: left;">Người thực hiện</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>1.0.0</code></td>
+<td style="text-align: left;"><code>2026-11-26</code></td>
+<td style="text-align: left;">Bản sơ thảo 7 mục bao gồm lý thuyết ALCOA+, REDCap và hướng dẫn Lab 2.</td>
+<td style="text-align: left;">TS. Hoàng Quang Huy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>2.0.0</code></td>
+<td style="text-align: left;"><code>2026-11-27</code></td>
+<td style="text-align: left;">Tái cấu trúc sang mô hình hình cây 2 tầng (<code>[Cơ sở]</code> và <code>[Nâng cao &amp; Case Study]</code>); chuẩn hóa đánh số phân cấp thập phân gắn tiền tố số chương (<code>2.1.</code>, <code>2.1.1.</code>); chuyển văn phong sang sách chuyên khảo; bổ sung mục Cạm bẫy – Thực hành tốt, Bảng tổng hợp bằng chứng khoa học và khóa trích dẫn <code>[@ref_117]</code>.</td>
+<td style="text-align: left;">TS. Hoàng Quang Huy</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tổng-kết-thảo-luận-và-thuật-ngữ-mới" class="level2">
+<h2 class="anchored" data-anchor-id="tổng-kết-thảo-luận-và-thuật-ngữ-mới">2.5. Tổng kết, thảo luận và thuật ngữ mới</h2>
+<section id="tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-2" class="level3">
+<h3 class="anchored" data-anchor-id="tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-2">2.5.1. Tóm tắt các luận điểm cốt lõi của Chương 2</h3>
+<ol type="1">
+<li><p><strong>Bảng tính phổ thông không phù hợp làm công cụ thu thập dữ liệu lâm sàng chính thức</strong> do nguy cơ biến dạng kiểu dữ liệu âm thầm (<em>silent data corruption</em>), thiếu cơ chế kiểm tra hợp lệ thời gian thực và thiếu dấu vết kiểm toán bất biến.</p></li>
+<li><p><strong>Khung toàn vẹn dữ liệu ALCOA++ (10 thuộc tính)</strong> cung cấp bộ tiêu chí toàn diện từ khâu ghi nhận ban đầu (<em>Attributable, Legible, Contemporaneous, Original, Accurate</em>) đến bảo đảm tính đầy đủ, nhất quán, bền vững, sẵn sàng truy xuất và khả năng truy vết xuyên suốt (<em>Traceable</em>).</p></li>
+<li><p><strong>Các chuẩn mực ICH E6(R3) GCP, FDA 21 CFR Part 11 và SCDM GCDMP</strong> định hướng thiết kế biểu mẫu theo nguyên lý <em>Quality by Design</em>, giám sát dựa trên rủi ro (<em>RBQM</em>) và ràng buộc tính pháp lý của nhật ký kiểm toán tự động.</p></li>
+<li><p><strong>Kiến trúc hướng siêu dữ liệu (<em>Metadata-Driven Architecture</em>) của REDCap</strong> thông qua tệp Từ điển Dữ liệu 18 cột cho phép triển khai nhanh chóng các biểu mẫu eCRF chuẩn hóa, tích hợp kiểm tra miền giá trị, logic rẽ nhánh, phân quyền RBAC và sẵn sàng ánh xạ sang các chuẩn dữ liệu quốc tế như CDISC SDTM và OMOP CDM.</p></li>
+</ol>
+</section>
+<section id="câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao" class="level3">
+<h3 class="anchored" data-anchor-id="câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao">2.5.2. Câu hỏi thảo luận và bài tập tình huống nâng cao</h3>
+<ol type="1">
+<li><p><strong>Câu hỏi thảo luận 1 (Quản lý chất lượng dựa trên rủi ro):</strong> Trong nghiên cứu lâm sàng hiện đại, có quan điểm cho rằng việc đối soát 100% dữ liệu nguồn (<em>Source Data Verification — SDV</em>) bằng mắt giữa bệnh án giấy và eCRF là tiêu chuẩn vàng không thể thay thế. Dựa trên tinh thần của <strong>ICH E6(R3)</strong> và bằng chứng thực nghiệm của Sheetz và cộng sự (2014) [<span class="citation" data-cites="ref_029">Sheetz (<a href="#ref-ref_029" role="doc-biblioref">2014</a>)</span>], hãy phân tích hạn chế của phương pháp này và đề xuất chiến lược giám sát chất lượng dữ liệu tối ưu hơn.</p></li>
+<li><p><strong>Câu hỏi thảo luận 2 (Thiết kế cấu trúc từ điển dữ liệu):</strong> Vì sao trong tệp Từ điển Dữ liệu REDCap, các câu hỏi lựa chọn phân loại (<code>radio</code>, <code>dropdown</code>) bắt buộc phải được cấu hình theo cặp <code>Mã số, Nhãn hiển thị</code> (ví dụ: <code>1, Nam | 2, Nữ</code>) thay vì lưu trữ trực tiếp chuỗi văn bản tự do vào cơ sở dữ liệu?</p></li>
+<li><p><strong>Bài tập tình huống nâng cao (Kiểm toán quy trình thu thập dữ liệu khảo sát trực tuyến):</strong> Một nghiên cứu sinh triển khai đề tài theo dõi tác dụng phụ của thuốc sinh học điều trị bệnh da liễu mạn tính đã tự tạo biểu mẫu Google Form công khai và gửi liên kết qua ứng dụng nhắn tin để bệnh nhân tự điền tại nhà, bao gồm họ tên, số điện thoại, địa chỉ, ảnh chụp tổn thương da và mức độ đáp ứng thuốc. Dưới góc độ của một <em>Clinical Data Manager</em>, hãy:</p>
+<ul>
+<li><p>Phân tích các vi phạm nghiêm trọng của quy trình trên đối với khung toàn vẹn dữ liệu <strong>ALCOA++</strong> và yêu cầu bảo vệ dữ liệu cá nhân nhạy cảm về sức khỏe (đối chiếu <strong>Chương 8</strong> và Phụ lục <code>docs/appendices/legal.md</code>).</p></li>
+<li><p>Đề xuất kiến trúc kỹ thuật thay thế dựa trên nền tảng <strong>REDCap Survey</strong> (sử dụng <em>Participant Identifier</em>, mã hóa đường truyền TLS, tách biệt biến định danh <code>PHI</code>, kiểm soát lưu trữ tệp hình ảnh và lưu trữ trên máy chủ nội bộ của cơ sở nghiên cứu).</p></li>
+</ul></li>
+</ol>
+</section>
+<section id="bảng-thuật-ngữ-mới-của-chương" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-thuật-ngữ-mới-của-chương">2.5.3. Bảng thuật ngữ mới của chương</h3>
+<p><em>(Đồng bộ với cơ sở dữ liệu thuật ngữ chuẩn <code>editorial/glossary.yml</code>)</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Thuật ngữ tiếng Việt</th>
+<th style="text-align: left;">Thuật ngữ tiếng Anh</th>
+<th style="text-align: left;">Viết tắt</th>
+<th style="text-align: left;">Phân tầng</th>
+<th style="text-align: left;">Định nghĩa chuẩn hóa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Toàn vẹn dữ liệu theo nguyên tắc ALCOA++</strong></td>
+<td style="text-align: left;">ALCOA++ Data Integrity Principles</td>
+<td style="text-align: left;">ALCOA++</td>
+<td style="text-align: left;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Bộ 10 nguyên tắc bảo đảm độ tin cậy của dữ liệu nghiên cứu: Quy gán được (<em>Attributable</em>), Đọc được (<em>Legible</em>), Đồng thời (<em>Contemporaneous</em>), Nguyên bản (<em>Original</em>), Chính xác (<em>Accurate</em>), Đầy đủ (<em>Complete</em>), Nhất quán (<em>Consistent</em>), Bền vững (<em>Enduring</em>), Sẵn có (<em>Available</em>) và Truy vết được (<em>Traceable</em>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Hệ thống thu thập dữ liệu điện tử</strong></td>
+<td style="text-align: left;">Electronic Data Capture</td>
+<td style="text-align: left;">EDC</td>
+<td style="text-align: left;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Nền tảng phần mềm chuyên dụng cho phép thu thập, xác thực, lưu vết kiểm toán bất biến và quản lý dữ liệu nghiên cứu lâm sàng trực tiếp dưới dạng điện tử.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Biểu mẫu thu thập thông tin nghiên cứu điện tử</strong></td>
+<td style="text-align: left;">Electronic Case Report Form</td>
+<td style="text-align: left;">eCRF</td>
+<td style="text-align: left;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Bộ biểu mẫu có cấu trúc trên hệ thống EDC được thiết kế theo đề cương nghiên cứu để ghi nhận toàn bộ biến số lâm sàng và cận lâm sàng của từng đối tượng tham gia.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Dấu vết kiểm toán điện tử</strong></td>
+<td style="text-align: left;">Audit Trail</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Bản ghi tự động, bất biến và có gắn nhãn thời gian thực ghi lại toàn bộ lịch sử tạo mới, chỉnh sửa hoặc xóa dữ liệu kèm danh tính người thực hiện và lý do thay đổi.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kiến trúc hướng siêu dữ liệu</strong></td>
+<td style="text-align: left;">Metadata-Driven Architecture</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Kiến trúc phần mềm trong đó cấu trúc biểu mẫu, quy tắc kiểm tra và logic hiển thị được định nghĩa dưới dạng dữ liệu mô tả (<em>data dictionary</em>) thay vì mã hóa cứng trong cấu trúc bảng cơ sở dữ liệu.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Yếu tố dữ liệu dùng chung</strong></td>
+<td style="text-align: left;">Common Data Elements</td>
+<td style="text-align: left;">CDEs</td>
+<td style="text-align: left;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Các định nghĩa biến số lâm sàng được chuẩn hóa thống nhất về ngữ nghĩa, kiểu dữ liệu, miền giá trị và mã từ vựng liên kết nhằm bảo đảm khả năng gộp và tái sử dụng dữ liệu đa nghiên cứu.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tài-liệu-tham-khảo" class="level2">
+<h2 class="anchored" data-anchor-id="tài-liệu-tham-khảo">Tài liệu tham khảo</h2>
+<ul>
+<li><p><code>[@ref_004]</code> International Council for Harmonisation. (2025). <em>ICH Harmonised Guideline: Good Clinical Practice (GCP) E6(R3)</em>. ICH. <code>[CẦN KIỂM CHỨNG: đối chiếu số mục/phụ lục cụ thể]</code></p></li>
+<li><p><code>[@ref_006]</code> Harris, P. A., Taylor, R., Thielke, R., Payne, J., Gonzalez, N., &amp; Conde, J. G. (2009). Research electronic data capture (REDCap)—A metadata-driven methodology and workflow process for providing translational research informatics support. <em>Journal of Biomedical Informatics</em>, 42(2), 377–381. https://doi.org/10.1016/j.jbi.2008.08.010</p></li>
+<li><p><code>[@ref_013]</code> Society for Clinical Data Management. (n.d.). <em>Good Clinical Data Management Practices (GCDMP)</em>. SCDM. <code>[CẦN KIỂM CHỨNG: đối chiếu phiên bản trong citation-audit.csv]</code></p></li>
+<li><p><code>[@ref_014]</code> DAMA International. (2017). <em>DAMA-DMBOK: Data Management Body of Knowledge</em> (2nd ed.). Technics Publications.</p></li>
+<li><p><code>[@ref_023]</code> Villere, S. (2024). Common Data Elements Repository. <em>Medical Reference Services Quarterly</em>, 43(2), 182–190. https://doi.org/10.1080/02763869.2024.2323896</p></li>
+<li><p><code>[@ref_024]</code> U.S. Food and Drug Administration. (2024). <em>Electronic systems, electronic records, and electronic signatures in clinical investigations: Questions and answers</em>. U.S. Department of Health and Human Services. <code>[CẦN KIỂM CHỨNG: tài liệu Q&amp;A, đối chiếu cùng toàn văn 21 CFR Part 11]</code></p></li>
+<li><p><code>[@ref_025]</code> CASRAI. (n.d.). <em>Castor EDC &amp; lightweight EDC for IITs</em>. <code>[CẦN KIỂM CHỨNG: trạng thái BIB_PENDING trong references.bib]</code></p></li>
+<li><p><code>[@ref_026]</code> Yamamoto, K., Ota, K., Akiya, I., &amp; Shintani, A. (2017). A pragmatic method for transforming clinical research data from REDCap to CDISC SDTM: Development and evaluation of REDCap2SDTM. <em>Journal of Biomedical Informatics</em>, 70, 65–76. https://doi.org/10.1016/j.jbi.2017.05.003</p></li>
+<li><p><code>[@ref_027]</code> Gurley, M. J., et al.&nbsp;(2021). <em>REDCap2OMOP: Mapping REDCap clinical research data to the OMOP Common Data Model</em>. <code>[CẦN KIỂM CHỨNG: đối chiếu nguồn kỷ yếu hội nghị]</code></p></li>
+<li><p><code>[@ref_029]</code> Sheetz, K. H., Wilson, T. S., &amp; Goss, J. R. (2014). Evaluating source data verification as a quality control measure in clinical trials. <em>Therapeutic Innovation &amp; Regulatory Science</em>, 48(6), 671–680. https://doi.org/10.1177/2168479014554400</p></li>
+<li><p><code>[@ref_102]</code> Harris, P. A., Taylor, R., Minor, B. L., Elliott, V., Fernandez, M., O’Neal, L., McLeod, L., Delacqua, G., Delacqua, F., Kirby, J., &amp; Duda, S. N. (2019). The REDCap consortium: Building an international community of software platform partners. <em>Journal of Biomedical Informatics</em>, 95, 103208. https://doi.org/10.1016/j.jbi.2019.103208</p></li>
+<li><p><code>[@ref_104]</code> Ziemann, M., Eren, Y., &amp; El-Osta, A. (2016). Gene name errors are widespread in the scientific literature. <em>Genome Biology</em>, 17(1), 177. https://doi.org/10.1186/s13059-016-1044-7</p></li>
+<li><p><code>[@ref_109]</code> European Medicines Agency. (2010). <em>Reflection paper on expectations for electronic source data and data transcribed to electronic data collection tools in clinical trials</em>. EMA.</p></li>
+<li><p><code>[@ref_110]</code> Medicines and Healthcare products Regulatory Agency. (2018). <em>GxP data integrity guidance and definitions</em>. MHRA.</p></li>
+<li><p><code>[@ref_111]</code> European Medicines Agency. (2023). <em>Guideline on computerised systems and electronic data in clinical trials</em>. EMA.</p></li>
+<li><p><code>[@ref_112]</code> U.S. Food and Drug Administration. (1997). <em>Title 21 Code of Federal Regulations Part 11 — Electronic Records; Electronic Signatures</em>. U.S. Government Publishing Office.</p></li>
+<li><p><code>[@ref_117]</code> Prokscha, S. (2021). <em>Practical Guide to Clinical Data Management</em> (4th ed.). CRC Press.</p></li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ref_109" class="csl-entry" role="listitem">
+Agency., European Medicines. 2010. <em>Reflection paper on expectations for electronic source data and data transcribed to electronic data collection tools in clinical trials</em>. <a href="https://www.ema.europa.eu/system/files/documents/regulatory-procedural-guideline/reflection-paper-expectations-electronic-source-data-data-transcribed-electronic-data-collection_en.pdf">https://www.ema.europa.eu/system/files/documents/regulatory-procedural-guideline/reflection-paper-expectations-electronic-source-data-data-transcribed-electronic-data-collection_en.pdf</a>.
+</div>
+<div id="ref-ref_111" class="csl-entry" role="listitem">
+Agency., European Medicines. 2023. <em>Guideline on computerised systems and electronic data in clinical trials</em>. <a href="https://www.ema.europa.eu/system/files/documents/regulatory-procedural-guideline/guideline_on_computerised_systems_and_electronic_data_in_clinical_trials_en.pdf">https://www.ema.europa.eu/system/files/documents/regulatory-procedural-guideline/guideline_on_computerised_systems_and_electronic_data_in_clinical_trials_en.pdf</a>.
+</div>
+<div id="ref-ref_025" class="csl-entry" role="listitem">
+CASRAI. n.d. <em>Castor EDC &amp; lightweight EDC for IITs</em>. <a href="https://casrai.org/guides/castor-edc-lightweight-edc-investigator-initiated-trials">https://casrai.org/guides/castor-edc-lightweight-edc-investigator-initiated-trials</a>.
+</div>
+<div id="ref-ref_013" class="csl-entry" role="listitem">
+Clinical Data Management., Society for. n.d. <em>GCDMP — Good Clinical Data Management Practices</em>. <a href="https://scdm.org/gcdmp/">https://scdm.org/gcdmp/</a>.
+</div>
+<div id="ref-ref_112" class="csl-entry" role="listitem">
+Food, U. S., và Drug Administration. 1997. <em>21 CFR Part 11 — Electronic Records; Electronic Signatures</em>. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11</a>.
+</div>
+<div id="ref-ref_027" class="csl-entry" role="listitem">
+Gurley, Warner, M. J. 2021. <em>REDCap2OMOP: A platform for ETLing REDCap projects into the OMOP CDM</em>. <a href="https://www.ohdsi.org/wp-content/uploads/2021/09/65\_REDCap2OMOP.pdf">https://www.ohdsi.org/wp-content/uploads/2021/09/65\_REDCap2OMOP.pdf</a>.
+</div>
+<div id="ref-ref_004" class="csl-entry" role="listitem">
+Harmonisation., International Council for. 2025. <em>ICH E6(R3) Guideline for Good Clinical Practice</em>. <a href="https://database.ich.org/sites/default/files/ICH\_E6\%28R3\%29\_Step4\_FinalGuideline\_2025\_0106.pdf">https://database.ich.org/sites/default/files/ICH\_E6\%28R3\%29\_Step4\_FinalGuideline\_2025\_0106.pdf</a>.
+</div>
+<div id="ref-ref_102" class="csl-entry" role="listitem">
+<span class="nocase">Harris, et al., P. A.</span> 2019. <span>“The REDCap consortium: Building an international community of software platform partners”</span>. <em>Journal of Biomedical Informatics</em> 95: 103208. <a href="https://doi.org/10.1016/j.jbi.2019.103208">https://doi.org/10.1016/j.jbi.2019.103208</a>.
+</div>
+<div id="ref-ref_006" class="csl-entry" role="listitem">
+Harris, Taylor, P. A. 2009. <span>“Research electronic data capture (REDCap) — A metadata-driven methodology and workflow process for providing translational research informatics support”</span>. <em>Journal of Biomedical Informatics</em> 42: 377–81. <a href="https://doi.org/10.1016/j.jbi.2008.08.010">https://doi.org/10.1016/j.jbi.2008.08.010</a>.
+</div>
+<div id="ref-ref_110" class="csl-entry" role="listitem">
+Medicines, và Healthcare products Regulatory Agency. 2018. <em>Guidance on GxP data integrity</em>. <a href="https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity">https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity</a>.
+</div>
+<div id="ref-ref_117" class="csl-entry" role="listitem">
+Prokscha, S. 2024. <em>Practical Guide to Clinical Data Management</em>. 4th a.b. CRC Press. <a href="https://doi.org/10.1201/9781003395621">https://doi.org/10.1201/9781003395621</a>.
+</div>
+<div id="ref-ref_029" class="csl-entry" role="listitem">
+Sheetz, Wilson, N. 2014. <span>“Evaluating source data verification as a quality control measure in clinical trials”</span>. <em>Therapeutic Innovation &amp; Regulatory Science</em> 48: 671–80. <a href="https://doi.org/10.1177/2168479014554400">https://doi.org/10.1177/2168479014554400</a>.
+</div>
+<div id="ref-ref_023" class="csl-entry" role="listitem">
+Villere, S. 2024. <span>“Common Data Elements Repository”</span>. <em>Medical Reference Services Quarterly</em> 43: 182–90. <a href="https://doi.org/10.1080/02763869.2024.2323896">https://doi.org/10.1080/02763869.2024.2323896</a>.
+</div>
+<div id="ref-ref_026" class="csl-entry" role="listitem">
+Yamamoto, Ota, K. 2017. <span>“A pragmatic method for transforming clinical research data from the research electronic data capture <span>‘REDCap’</span> to Clinical Data Interchange Standards Consortium (CDISC) Study Data Tabulation Model (SDTM): Development and evaluation of REDCap2SDTM”</span>. <em>Journal of Biomedical Informatics</em> 70: 65–76. <a href="https://doi.org/10.1016/j.jbi.2017.05.003">https://doi.org/10.1016/j.jbi.2017.05.003</a>.
+</div>
+<div id="ref-ref_104" class="csl-entry" role="listitem">
+Ziemann, Eren, M. 2016. <span>“Gene name errors are widespread in the scientific literature”</span>. <em>Genome Biology</em> 17: 177. <a href="https://doi.org/10.1186/s13059-016-1044-7">https://doi.org/10.1186/s13059-016-1044-7</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../docs/chapters/ch01_overview_and_dmp.html" class="pagination-link" aria-label="Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP)</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../docs/chapters/ch03_standards_cdisc_fhir_omop.html" class="pagination-link" aria-label="Chuẩn hóa dữ liệu y tế quốc tế: CDISC, HL7 FHIR và OMOP CDM (OHDSI)">
+        <span class="nav-page-text"><span class="chapter-title">Chuẩn hóa dữ liệu y tế quốc tế: CDISC, HL7 FHIR và OMOP CDM (OHDSI)</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

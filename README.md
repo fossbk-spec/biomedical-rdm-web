@@ -1,9 +1,9 @@
-# biomedical-rdm-web
+# Quản lý dữ liệu nghiên cứu y sinh
 
-Sách online **Quản lý dữ liệu nghiên cứu y sinh** (Biomedical Research Data Management), đang biên soạn.
+Đây là bản xem thử công khai của sách online, được dựng một chiều từ kho nguồn riêng `biomedical-rdm-private` qua `book/`, bộ lọc xuất bản và Quarto.
 
-**Chủ biên:** TS. Hoàng Quang Huy, Đại học Bách khoa Hà Nội · **Ngày:** 27/11/2026
+Trạng thái từng chương nằm trong [PREVIEW-STATUS.md](PREVIEW-STATUS.md). Bản này còn đang review và không dùng làm căn cứ pháp lý hay lâm sàng.
 
-Kho này chỉ chứa phần đã công bố của sách và mã nguồn dựng trang web. Nội dung được tạo ra từ kho nguồn riêng và không nên sửa trực tiếp tại đây.
+Góp ý bằng [GitHub Issues](https://github.com/fossbk-spec/biomedical-rdm-web/issues/new/choose). Không sửa nội dung chương trực tiếp ở kho web; mọi thay đổi phải bắt đầu từ kho nguồn riêng.
 
-Hiện chưa có nội dung. Bản đọc hiện hành của khóa học: <https://fossbk-spec.github.io/biomedical-rdm-course/>
+Nội dung theo CC BY 4.0; mã theo MIT. Xem [LICENSE.md](LICENSE.md).

@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chất lượng dữ liệu và xử lý dữ liệu khuyết – Quản lý dữ liệu nghiên cứu y sinh</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../docs/chapters/ch05_privacy_and_deidentification.html" rel="next">
+<link href="../../docs/chapters/ch03_standards_cdisc_fhir_omop.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/chapters/ch04_quality_and_imputation.html"><span class="chapter-title">Chất lượng dữ liệu và xử lý dữ liệu khuyết</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Quản lý dữ liệu nghiên cứu y sinh</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quản lý dữ liệu nghiên cứu y sinh</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../PREVIEW-STATUS.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">PREVIEW-STATUS</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch01_overview_and_dmp.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu (DMP)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch02_collection_and_redcap.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Thu thập dữ liệu lâm sàng, nguyên tắc ALCOA+, GCP và hệ thống thu thập dữ liệu điện tử (EDC / REDCap)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch03_standards_cdisc_fhir_omop.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chuẩn hóa dữ liệu y tế quốc tế: CDISC, HL7 FHIR và OMOP CDM (OHDSI)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch04_quality_and_imputation.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Chất lượng dữ liệu và xử lý dữ liệu khuyết</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch05_privacy_and_deidentification.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Bảo mật dữ liệu y tế và khử định danh (De-identification)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch06_fair_and_ai_ready.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nguyên tắc FAIR, kho lưu trữ và dữ liệu sẵn sàng cho AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch07_reproducibility_and_software.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tái lập tính toán và phần mềm nghiên cứu</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch08_vietnam_governance_and_law.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quản trị, đạo đức và khung pháp lý dữ liệu y tế tại Việt Nam</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/chapters/ch09_integration_and_synthesis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tích hợp kiến trúc quản lý dữ liệu y sinh đầu-cuối, lập kế hoạch DMSP và đồ án tổng hợp</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/case-study-drmayday.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục: Case Study — Quản trị dữ liệu cho dự án DrMayDay (mày đay, Bệnh viện Da liễu Trung ương)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/fhir-omop-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú lab FHIR–OMOP cho chương 3</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/funder-templates.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Yêu cầu và mẫu nhà tài trợ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/legal.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Pháp lý và định hướng chính sách</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/privacy-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú Lab 5: khử định danh minh họa</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/quality-ai-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú Lab 4 và Lab 6: chất lượng, FAIR và AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/redcap-lab-notes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ghi chú lab REDCap</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/retention.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Thời hạn lưu trữ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/appendices/standards.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Phụ lục cập nhật: Chuẩn, công cụ và kho</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chương-4.-chất-lượng-dữ-liệu-và-xử-lý-dữ-liệu-khuyết" id="toc-chương-4.-chất-lượng-dữ-liệu-và-xử-lý-dữ-liệu-khuyết" class="nav-link active" data-scroll-target="#chương-4.-chất-lượng-dữ-liệu-và-xử-lý-dữ-liệu-khuyết">Chương 4. Chất lượng dữ liệu và xử lý dữ liệu khuyết</a>
+  <ul class="collapse">
+  <li><a href="#lời-mở-đầu" id="toc-lời-mở-đầu" class="nav-link" data-scroll-target="#lời-mở-đầu">Lời mở đầu</a>
+  <ul class="collapse">
+  <li><a href="#mục-tiêu-năng-lực-phân-hóa-liên-ngành" id="toc-mục-tiêu-năng-lực-phân-hóa-liên-ngành" class="nav-link" data-scroll-target="#mục-tiêu-năng-lực-phân-hóa-liên-ngành">Mục tiêu năng lực phân hóa liên ngành</a></li>
+  <li><a href="#bản-đồ-khái-niệm-tổng-quan" id="toc-bản-đồ-khái-niệm-tổng-quan" class="nav-link" data-scroll-target="#bản-đồ-khái-niệm-tổng-quan">Bản đồ khái niệm tổng quan</a></li>
+  </ul></li>
+  <li><a href="#cơ-sở-lý-thuyết-về-chất-lượng-dữ-liệu-và-dữ-liệu-khuyết-cơ-sở" id="toc-cơ-sở-lý-thuyết-về-chất-lượng-dữ-liệu-và-dữ-liệu-khuyết-cơ-sở" class="nav-link" data-scroll-target="#cơ-sở-lý-thuyết-về-chất-lượng-dữ-liệu-và-dữ-liệu-khuyết-cơ-sở">4.1. Cơ sở lý thuyết về chất lượng dữ liệu và dữ liệu khuyết <code>[Cơ sở]</code></a>
+  <ul class="collapse">
+  <li><a href="#các-chiều-chất-lượng-dữ-liệu-ehr-theo-weiskopf-weng-2013" id="toc-các-chiều-chất-lượng-dữ-liệu-ehr-theo-weiskopf-weng-2013" class="nav-link" data-scroll-target="#các-chiều-chất-lượng-dữ-liệu-ehr-theo-weiskopf-weng-2013">4.1.1. Các chiều chất lượng dữ liệu EHR theo Weiskopf &amp; Weng (2013)</a></li>
+  <li><a href="#khung-đánh-giá-chất-lượng-dữ-liệu-hài-hòa-3-trục-của-kahn-et-al.-2016" id="toc-khung-đánh-giá-chất-lượng-dữ-liệu-hài-hòa-3-trục-của-kahn-et-al.-2016" class="nav-link" data-scroll-target="#khung-đánh-giá-chất-lượng-dữ-liệu-hài-hòa-3-trục-của-kahn-et-al.-2016">4.1.2. Khung đánh giá chất lượng dữ liệu hài hòa 3 trục của Kahn et al.&nbsp;(2016)</a></li>
+  <li><a href="#kiểm-định-chất-lượng-tự-động-trên-omop-cdm-với-ohdsi-data-quality-dashboard-dqd" id="toc-kiểm-định-chất-lượng-tự-động-trên-omop-cdm-với-ohdsi-data-quality-dashboard-dqd" class="nav-link" data-scroll-target="#kiểm-định-chất-lượng-tự-động-trên-omop-cdm-với-ohdsi-data-quality-dashboard-dqd">4.1.3. Kiểm định chất lượng tự động trên OMOP CDM với OHDSI Data Quality Dashboard (DQD)</a></li>
+  <li><a href="#lưu-ý-về-thông-số-phiên-bản-và-ngưỡng-diễn-giải-ohdsi-dqd" id="toc-lưu-ý-về-thông-số-phiên-bản-và-ngưỡng-diễn-giải-ohdsi-dqd" class="nav-link" data-scroll-target="#lưu-ý-về-thông-số-phiên-bản-và-ngưỡng-diễn-giải-ohdsi-dqd">Lưu ý về thông số phiên bản và ngưỡng diễn giải OHDSI DQD</a></li>
+  <li><a href="#phân-loại-toán-học-cơ-chế-dữ-liệu-khuyết-theo-rubin-1976" id="toc-phân-loại-toán-học-cơ-chế-dữ-liệu-khuyết-theo-rubin-1976" class="nav-link" data-scroll-target="#phân-loại-toán-học-cơ-chế-dữ-liệu-khuyết-theo-rubin-1976">4.1.4. Phân loại toán học cơ chế dữ liệu khuyết theo Rubin (1976)</a></li>
+  <li><a href="#nguyên-lý-đa-quy-gán-theo-chuỗi-phương-trình-mice-và-quy-tắc-gộp-rubin" id="toc-nguyên-lý-đa-quy-gán-theo-chuỗi-phương-trình-mice-và-quy-tắc-gộp-rubin" class="nav-link" data-scroll-target="#nguyên-lý-đa-quy-gán-theo-chuỗi-phương-trình-mice-và-quy-tắc-gộp-rubin">4.1.5. Nguyên lý Đa quy gán theo chuỗi phương trình (MICE) và quy tắc gộp Rubin</a></li>
+  <li><a href="#ý-nghĩa-thống-kê-của-thành-phần-phương-sai-giữa-các-lần-quy-gán-b" id="toc-ý-nghĩa-thống-kê-của-thành-phần-phương-sai-giữa-các-lần-quy-gán-b" class="nav-link" data-scroll-target="#ý-nghĩa-thống-kê-của-thành-phần-phương-sai-giữa-các-lần-quy-gán-b">Ý nghĩa thống kê của thành phần phương sai giữa các lần quy gán (<span class="math inline">\(B\)</span>)</a></li>
+  <li><a href="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-4" id="toc-bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-4" class="nav-link" data-scroll-target="#bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-4">4.1.6. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 4</a></li>
+  </ul></li>
+  <li><a href="#tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" id="toc-tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" class="nav-link" data-scroll-target="#tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study">4.2. Tình huống nghiên cứu và phân tích thất bại <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#tình-huống-giả-định-minh-họa-1-kiểm-toán-chất-lượng-dqd-và-nhận-diện-cơ-chế-mnar-trên-dữ-liệu-đoàn-hệ-mày-đay-mạn-tính-csu" id="toc-tình-huống-giả-định-minh-họa-1-kiểm-toán-chất-lượng-dqd-và-nhận-diện-cơ-chế-mnar-trên-dữ-liệu-đoàn-hệ-mày-đay-mạn-tính-csu" class="nav-link" data-scroll-target="#tình-huống-giả-định-minh-họa-1-kiểm-toán-chất-lượng-dqd-và-nhận-diện-cơ-chế-mnar-trên-dữ-liệu-đoàn-hệ-mày-đay-mạn-tính-csu">4.2.1. Tình huống giả định minh họa 1: Kiểm toán chất lượng DQD và nhận diện cơ chế MNAR trên dữ liệu đoàn hệ mày đay mạn tính (CSU)</a></li>
+  <li><a href="#tình-huống-giả-định-minh-họa-2-sai-lệch-suy-luận-do-xóa-danh-sách-listwise-deletion-và-rò-rỉ-biến-kết-cục-outcome-leakage-khi-thực-hiện-mice-sai-quy-trình" id="toc-tình-huống-giả-định-minh-họa-2-sai-lệch-suy-luận-do-xóa-danh-sách-listwise-deletion-và-rò-rỉ-biến-kết-cục-outcome-leakage-khi-thực-hiện-mice-sai-quy-trình" class="nav-link" data-scroll-target="#tình-huống-giả-định-minh-họa-2-sai-lệch-suy-luận-do-xóa-danh-sách-listwise-deletion-và-rò-rỉ-biến-kết-cục-outcome-leakage-khi-thực-hiện-mice-sai-quy-trình">4.2.2. Tình huống giả định minh họa 2: Sai lệch suy luận do xóa danh sách (<em>Listwise Deletion</em>) và rò rỉ biến kết cục (<em>Outcome Leakage</em>) khi thực hiện MICE sai quy trình</a></li>
+  <li><a href="#phân-tích-thất-bại-failure-analysis-hai-lỗi-kinh-điển-khi-xử-lý-dữ-liệu-khuyết" id="toc-phân-tích-thất-bại-failure-analysis-hai-lỗi-kinh-điển-khi-xử-lý-dữ-liệu-khuyết" class="nav-link" data-scroll-target="#phân-tích-thất-bại-failure-analysis-hai-lỗi-kinh-điển-khi-xử-lý-dữ-liệu-khuyết">Phân tích thất bại (Failure Analysis): Hai lỗi kinh điển khi xử lý dữ liệu khuyết</a></li>
+  <li><a href="#liên-kết-thực-tiễn-kiểm-soát-chất-lượng-và-xử-lý-dữ-liệu-khuyết-thang-đo-tự-báo-cáo" id="toc-liên-kết-thực-tiễn-kiểm-soát-chất-lượng-và-xử-lý-dữ-liệu-khuyết-thang-đo-tự-báo-cáo" class="nav-link" data-scroll-target="#liên-kết-thực-tiễn-kiểm-soát-chất-lượng-và-xử-lý-dữ-liệu-khuyết-thang-đo-tự-báo-cáo">4.2.3. Liên kết thực tiễn: Kiểm soát chất lượng và xử lý dữ liệu khuyết thang đo tự báo cáo</a></li>
+  </ul></li>
+  <li><a href="#thực-hành-phòng-máy-lab-4-kiểm-định-plausibility-và-triển-khai-mice-đúng-chuẩn-nâng-cao-case-study" id="toc-thực-hành-phòng-máy-lab-4-kiểm-định-plausibility-và-triển-khai-mice-đúng-chuẩn-nâng-cao-case-study" class="nav-link" data-scroll-target="#thực-hành-phòng-máy-lab-4-kiểm-định-plausibility-và-triển-khai-mice-đúng-chuẩn-nâng-cao-case-study">4.3. Thực hành phòng máy (Lab 4): Kiểm định Plausibility và triển khai MICE đúng chuẩn <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#bối-cảnh-bài-toán-cài-đặt-môi-trường-python-và-đặc-tả-tập-dữ-liệu-mẫu" id="toc-bối-cảnh-bài-toán-cài-đặt-môi-trường-python-và-đặc-tả-tập-dữ-liệu-mẫu" class="nav-link" data-scroll-target="#bối-cảnh-bài-toán-cài-đặt-môi-trường-python-và-đặc-tả-tập-dữ-liệu-mẫu">4.3.1. Bối cảnh bài toán, cài đặt môi trường Python và đặc tả tập dữ liệu mẫu</a></li>
+  <li><a href="#mã-nguồn-python-thực-thi-kiểm-định-kahn-plausibility-listwise-deletion-mean-imputation-và-mice" id="toc-mã-nguồn-python-thực-thi-kiểm-định-kahn-plausibility-listwise-deletion-mean-imputation-và-mice" class="nav-link" data-scroll-target="#mã-nguồn-python-thực-thi-kiểm-định-kahn-plausibility-listwise-deletion-mean-imputation-và-mice">4.3.2. Mã nguồn Python thực thi kiểm định Kahn Plausibility, Listwise Deletion, Mean Imputation và MICE</a></li>
+  <li><a href="#checklist-tự-đánh-giá-kết-quả-thực-hành-lab-4" id="toc-checklist-tự-đánh-giá-kết-quả-thực-hành-lab-4" class="nav-link" data-scroll-target="#checklist-tự-đánh-giá-kết-quả-thực-hành-lab-4">4.3.3. Checklist tự đánh giá kết quả thực hành Lab 4</a></li>
+  </ul></li>
+  <li><a href="#cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" id="toc-cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" class="nav-link" data-scroll-target="#cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study">4.4. Cạm bẫy, thực hành tốt và hướng mở <code>[Nâng cao &amp; Case Study]</code></a>
+  <ul class="collapse">
+  <li><a href="#đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" id="toc-đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" class="nav-link" data-scroll-target="#đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị">4.4.1. Đối chiếu 6 cặp cạm bẫy thường gặp và thực hành tốt khuyến nghị</a></li>
+  <li><a href="#cầu-nối-lâm-sàng-kỹ-thuật-giải-mã-nguyên-nhân-dữ-liệu-khuyết-bằng-tri-thức-bệnh-học" id="toc-cầu-nối-lâm-sàng-kỹ-thuật-giải-mã-nguyên-nhân-dữ-liệu-khuyết-bằng-tri-thức-bệnh-học" class="nav-link" data-scroll-target="#cầu-nối-lâm-sàng-kỹ-thuật-giải-mã-nguyên-nhân-dữ-liệu-khuyết-bằng-tri-thức-bệnh-học">Cầu nối Lâm sàng – Kỹ thuật: Giải mã nguyên nhân dữ liệu khuyết bằng tri thức bệnh học</a></li>
+  <li><a href="#giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" id="toc-giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" class="nav-link" data-scroll-target="#giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở">4.4.2. Giới hạn hiện tại và hướng nghiên cứu mở</a></li>
+  <li><a href="#nhật-ký-cập-nhật-chương-changelog" id="toc-nhật-ký-cập-nhật-chương-changelog" class="nav-link" data-scroll-target="#nhật-ký-cập-nhật-chương-changelog">4.4.3. Nhật ký cập nhật chương (<code>Changelog</code>)</a></li>
+  </ul></li>
+  <li><a href="#tổng-kết-thảo-luận-và-thuật-ngữ-mới" id="toc-tổng-kết-thảo-luận-và-thuật-ngữ-mới" class="nav-link" data-scroll-target="#tổng-kết-thảo-luận-và-thuật-ngữ-mới">4.5. Tổng kết, thảo luận và thuật ngữ mới</a>
+  <ul class="collapse">
+  <li><a href="#tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-4" id="toc-tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-4" class="nav-link" data-scroll-target="#tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-4">4.5.1. Tóm tắt các luận điểm cốt lõi của Chương 4</a></li>
+  <li><a href="#câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao" id="toc-câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao" class="nav-link" data-scroll-target="#câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao">4.5.2. Câu hỏi thảo luận và bài tập tình huống nâng cao</a></li>
+  <li><a href="#bảng-thuật-ngữ-mới-của-chương" id="toc-bảng-thuật-ngữ-mới-của-chương" class="nav-link" data-scroll-target="#bảng-thuật-ngữ-mới-của-chương">4.5.3. Bảng thuật ngữ mới của chương</a></li>
+  </ul></li>
+  <li><a href="#tài-liệu-tham-khảo" id="toc-tài-liệu-tham-khảo" class="nav-link" data-scroll-target="#tài-liệu-tham-khảo">Tài liệu tham khảo</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+<div class="preview-banner" role="status">BẢN NHÁP ĐỂ REVIEW</div>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Chất lượng dữ liệu và xử lý dữ liệu khuyết</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-11-28 Manifest: preview-2026-11-28-b40f20443f9d</p>
+</blockquote>
+<section id="chương-4.-chất-lượng-dữ-liệu-và-xử-lý-dữ-liệu-khuyết" class="level1">
+<h1>Chương 4. Chất lượng dữ liệu và xử lý dữ liệu khuyết</h1>
+<section id="lời-mở-đầu" class="level2">
+<h2 class="anchored" data-anchor-id="lời-mở-đầu">Lời mở đầu</h2>
+<p>Việc chuyển đổi dữ liệu y tế sang các mô hình chuẩn hóa quốc tế như OMOP CDM hay CDISC SDTM (trình bày ở Chương 3) bảo đảm tính thống nhất về cấu trúc và danh pháp, nhưng không tự động bảo đảm rằng các giá trị bên trong phản ánh trung thực trạng thái lâm sàng của người bệnh [<span class="citation" data-cites="ref_123">Data (<a href="#ref-ref_123" role="doc-biblioref">2016</a>)</span>]. Trong thực tế khai thác hồ sơ bệnh án điện tử (EHR) và dữ liệu nghiên cứu quan sát, các tập dữ liệu thường tồn tại nhiều khiếm khuyết đặc thù: giá trị đo lường nằm ngoài ngưỡng sinh lý do lỗi nhập liệu, mâu thuẫn logic thời gian giữa ngày nhập viện và ngày xuất viện, hoặc tỷ lệ dữ liệu khuyết (<em>missing data</em>) lên tới <span class="math inline">\(20\%\text{–}50\%\)</span> ở các chỉ số xét nghiệm chuyên sâu và thang điểm đánh giá do người bệnh tự báo cáo [<span class="citation" data-cites="ref_028">Weiskopf (<a href="#ref-ref_028" role="doc-biblioref">2013</a>)</span>; <span class="citation" data-cites="ref_033">Baker (<a href="#ref-ref_033" role="doc-biblioref">2016</a>)</span>]. Nếu các vấn đề này bị bỏ qua hoặc xử lý bằng những phương pháp giản đơn thiếu cơ sở thống kê (như xóa bỏ toàn bộ bản ghi khuyết hay điền giá trị trung bình), kết quả suy luận dịch tễ học và hiệu năng của các mô hình trí tuệ nhân tạo (AI) y tế sẽ bị sai lệch nghiêm trọng [<span class="citation" data-cites="ref_032">Sterne (<a href="#ref-ref_032" role="doc-biblioref">2009</a>)</span>; <span class="citation" data-cites="ref_118">Little (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>].</p>
+<p>Chương 4 thiết lập khung lý luận toàn diện về <strong>kiểm định chất lượng dữ liệu y sinh</strong> và <strong>phương pháp luận xử lý dữ liệu khuyết</strong>. Nội dung chương đi từ các hệ thống phân loại chất lượng dữ liệu EHR kinh điển (Weiskopf &amp; Weng, 2013; Kahn et al., 2016) và công cụ kiểm định tự động <strong>OHDSI Data Quality Dashboard (DQD)</strong>, đến nền tảng toán học phân loại cơ chế khuyết của Rubin (1976) (<strong>MCAR, MAR, MNAR</strong>) và thuật toán <strong>Đa quy gán theo chuỗi phương trình (MICE)</strong> kết hợp quy tắc gộp Rubin’s Rules [<span class="citation" data-cites="ref_125">Sciences và (OHDSI) (<a href="#ref-ref_125" role="doc-biblioref">2021</a>)</span>; <span class="citation" data-cites="ref_028">Weiskopf (<a href="#ref-ref_028" role="doc-biblioref">2013</a>)</span>; <span class="citation" data-cites="ref_030">Kahn (<a href="#ref-ref_030" role="doc-biblioref">2016</a>)</span>; <span class="citation" data-cites="ref_031">Rubin (<a href="#ref-ref_031" role="doc-biblioref">1976</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>].</p>
+<section id="mục-tiêu-năng-lực-phân-hóa-liên-ngành" class="level3">
+<h3 class="anchored" data-anchor-id="mục-tiêu-năng-lực-phân-hóa-liên-ngành">Mục tiêu năng lực phân hóa liên ngành</h3>
+<p>Để bảo đảm tính chặt chẽ cả về mặt toán thống kê lẫn tính hợp lý y học lâm sàng trong kiểm soát chất lượng dữ liệu, mục tiêu năng lực của Chương 4 được phân định cụ thể cho hai nhóm độc giả như sau:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Khía cạnh năng lực</th>
+<th>Nhóm Kỹ thuật Y sinh &amp; Khoa học dữ liệu</th>
+<th>Nhóm Y học lâm sàng, Dược học &amp; Thống kê sinh học</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Kiểm định chất lượng dữ liệu</strong></td>
+<td>Xây dựng đường ống kiểm tra tự động tính tuân thủ cấu trúc (<em>Conformance</em>), tính đầy đủ (<em>Completeness</em>) và vận hành <strong>OHDSI DQD</strong> trên kho OMOP CDM.</td>
+<td>Xác định các quy tắc kiểm tra tính hợp lý sinh học – lâm sàng (<em>Plausibility</em>: ngưỡng sinh lý, tương quan xét nghiệm và trật tự thời gian điều trị).</td>
+</tr>
+<tr class="even">
+<td><strong>Chẩn đoán dữ liệu khuyết</strong></td>
+<td>Trực quan hóa mẫu hình dữ liệu khuyết (<em>missingness patterns</em>), kiểm định mối tương quan giữa trạng thái khuyết và các biến quan sát.</td>
+<td>Lý giải nguyên nhân lâm sàng khiến dữ liệu bị khuyết tại điểm chăm sóc (chỉ định xét nghiệm theo độ nặng bệnh, bệnh nhân bỏ tái khám) để phân định <strong>MCAR, MAR và MNAR</strong>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Xử lý &amp; Suy luận thống kê</strong></td>
+<td>Triển khai thuật toán <strong>MICE</strong> (<span class="math inline">\(m \ge 5\)</span>) tách biệt tập huấn luyện – kiểm thử để ngăn chặn rò rỉ dữ liệu (<em>data leakage</em>) và tính toán phương sai gộp theo <strong>Rubin’s Rules</strong>.</td>
+<td>Diễn giải độ bất định (<em>pooled standard error</em>) sau đa quy gán, thiết kế phân tích độ nhạy (<em>Sensitivity Analysis</em>) cho kịch bản MNAR và báo cáo minh bạch theo chuẩn STROBE/TRIPOD.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bản-đồ-khái-niệm-tổng-quan" class="level3">
+<h3 class="anchored" data-anchor-id="bản-đồ-khái-niệm-tổng-quan">Bản đồ khái niệm tổng quan</h3>
+<p><strong>Hình 4.1</strong> hệ thống hóa hai trụ cột phương pháp luận của Chương 4: nhánh đánh giá chất lượng dữ liệu đa chiều (Kahn, Weiskopf &amp; Weng, OHDSI DQD) và nhánh chẩn đoán – xử lý dữ liệu khuyết theo cơ chế thống kê của Rubin.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    subgraph DQ["NHÁNH I: ĐÁNH GIÁ CHẤT LƯỢNG DỮ LIỆU EHR"]
+        direction TB
+        KAHN["Khung Kahn et al. (2016)&lt;br/&gt;3 Trục: Plausibility, Conformance, Completeness"]
+        WW["Khung Weiskopf &amp; Weng (2013)&lt;br/&gt;5 chiều: Completeness, Correctness, Concordance, Plausibility, Currency"]
+        DQD["OHDSI Data Quality Dashboard (DQD)&lt;br/&gt;Tự động hóa kiểm tra trên OMOP CDM"]
+        KAHN --&gt; DQD
+        WW -.-&gt;|"Đối chiếu ngữ nghĩa"| KAHN
+    end
+
+    subgraph MD["NHÁNH II: CHẨN ĐOÁN &amp; XỬ LÝ DỮ LIỆU KHUYẾT"]
+        direction TB
+        RUBIN["Phân loại cơ chế Rubin (1976)&lt;br/&gt;MCAR | MAR | MNAR"]
+        MCAR_ACT["MCAR: Complete-Case chấp nhận được&lt;br/&gt;(Giảm cỡ mẫu, không chệch)"]
+        MAR_ACT["MAR: Ưu tiên MICE (m = 5–10)&lt;br/&gt;Imputation → Analysis → Rubin's Rules"]
+        MNAR_ACT["MNAR: Phân tích độ nhạy&lt;br/&gt;(Pattern-Mixture / Worst-Case)"]
+        RUBIN --&gt; MCAR_ACT
+        RUBIN --&gt; MAR_ACT
+        RUBIN --&gt; MNAR_ACT
+    end
+
+    DQ --&gt;|"Chuyển giá trị phi lý thành NaN"| MD
+
+    classDef archStyle fill:#E0F2FE,stroke:#0277BD,stroke-width:2px,color:#0D1117;
+    classDef mathStyle fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#0D1117;
+    classDef warnStyle fill:#FFEBEE,stroke:#C62828,stroke-width:2px,color:#0D1117;
+
+    class KAHN,WW,DQD archStyle;
+    class RUBIN,MCAR_ACT,MAR_ACT mathStyle;
+    class MNAR_ACT warnStyle;
+
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Hình 4.1. Kiến trúc đánh giá chất lượng dữ liệu và xử lý dữ liệu khuyết trong nghiên cứu y sinh.</strong> Giá trị vi phạm tính hợp lý sinh học ở nhánh đánh giá chất lượng được chuyển thành giá trị khuyết (<code>NaN</code>) để đưa vào quy trình phân loại cơ chế và đa quy gán thống kê.</p>
+</section>
+</section>
+<section id="cơ-sở-lý-thuyết-về-chất-lượng-dữ-liệu-và-dữ-liệu-khuyết-cơ-sở" class="level2">
+<h2 class="anchored" data-anchor-id="cơ-sở-lý-thuyết-về-chất-lượng-dữ-liệu-và-dữ-liệu-khuyết-cơ-sở">4.1. Cơ sở lý thuyết về chất lượng dữ liệu và dữ liệu khuyết <code>[Cơ sở]</code></h2>
+<section id="các-chiều-chất-lượng-dữ-liệu-ehr-theo-weiskopf-weng-2013" class="level3">
+<h3 class="anchored" data-anchor-id="các-chiều-chất-lượng-dữ-liệu-ehr-theo-weiskopf-weng-2013">4.1.1. Các chiều chất lượng dữ liệu EHR theo Weiskopf &amp; Weng (2013)</h3>
+<p>Dữ liệu hồ sơ bệnh án điện tử (EHR) vốn được tạo ra để phục vụ công tác khám chữa bệnh và thanh toán bảo hiểm y tế chứ không phải cho nghiên cứu khoa học; do đó, chất lượng của dữ liệu EHR phụ thuộc chặt chẽ vào mục đích sử dụng thứ cấp (<em>fitness for use</em>) [<span class="citation" data-cites="ref_123">Data (<a href="#ref-ref_123" role="doc-biblioref">2016</a>)</span>]. Qua tổng hợp hệ thống 95 công trình nghiên cứu y sinh, Weiskopf và Weng (2013) đã xác lập <strong>5 chiều chất lượng dữ liệu EHR cốt lõi</strong> [<span class="citation" data-cites="ref_028">Weiskopf (<a href="#ref-ref_028" role="doc-biblioref">2013</a>)</span>; <span class="citation" data-cites="ref_123">Data (<a href="#ref-ref_123" role="doc-biblioref">2016</a>)</span>]:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Chiều chất lượng (<em>Dimension</em>)</th>
+<th>Định nghĩa chuẩn mực</th>
+<th>Ví dụ minh họa trong nghiên cứu y sinh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Completeness</strong> <em>(Tính đầy đủ)</em></td>
+<td>Mức độ hiện diện đầy đủ của các dữ liệu cần thiết về người bệnh trong hồ sơ so với kỳ vọng lâm sàng.</td>
+<td>Tỷ lệ bệnh nhân nhập viện vì nhồi máu cơ tim có ghi nhận đầy đủ chỉ số Troponin và điện tâm đồ.</td>
+</tr>
+<tr class="even">
+<td><strong>2. Correctness</strong> <em>(Tính chính xác)</em></td>
+<td>Mức độ phản ánh trung thực sự thật lâm sàng của giá trị được ghi nhận so với tiêu chuẩn vàng (<em>gold standard</em>).</td>
+<td>Chẩn đoán đái tháo đường type 2 ghi trên mã ICD phù hợp với chỉ số <span class="math inline">\(\text{HbA1c} \ge 6,5\%\)</span> và đơn thuốc điều trị.</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Concordance</strong> <em>(Tính nhất quán liên nguồn)</em></td>
+<td>Sự trùng khớp thông tin về cùng một thực thể lâm sàng giữa các nguồn dữ liệu hoặc giữa các mốc thời gian khác nhau.</td>
+<td>Tình trạng hút thuốc lá ghi trong phiếu hỏi điều dưỡng trùng khớp với phần tiền sử trong bệnh án của bác sĩ.</td>
+</tr>
+<tr class="even">
+<td><strong>4. Plausibility</strong> <em>(Tính hợp lý sinh học)</em></td>
+<td>Mức độ hợp lý về mặt quy luật sinh học và y học của một giá trị hoặc mối quan hệ giữa các biến số.</td>
+<td>Tuổi của người bệnh không âm và không vượt ngưỡng sinh học; chỉ số huyết áp tâm thu luôn lớn hơn huyết áp tâm trương.</td>
+</tr>
+<tr class="odd">
+<td><strong>5. Currency</strong> <em>(Tính cập nhật thời điểm)</em></td>
+<td>Dữ liệu được ghi nhận kịp thời và phản ánh đúng trạng thái của người bệnh tại thời điểm sự kiện lâm sàng diễn ra.</td>
+<td>Kết quả xét nghiệm sinh hóa được gắn nhãn thời gian lấy mẫu thực tế thay vì thời điểm in phiếu trả kết quả sau nhiều ngày.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="khung-đánh-giá-chất-lượng-dữ-liệu-hài-hòa-3-trục-của-kahn-et-al.-2016" class="level3">
+<h3 class="anchored" data-anchor-id="khung-đánh-giá-chất-lượng-dữ-liệu-hài-hòa-3-trục-của-kahn-et-al.-2016">4.1.2. Khung đánh giá chất lượng dữ liệu hài hòa 3 trục của Kahn et al.&nbsp;(2016)</h3>
+<p>Nhằm thống nhất thuật ngữ đánh giá chất lượng dữ liệu giữa các mạng lưới nghiên cứu đa trung tâm (như OHDSI, PCORnet, Sentinel), Kahn và cộng sự (2016) đề xuất khung phân loại hài hòa gồm <strong>3 trục chính</strong> (<em>Plausibility</em>, <em>Conformance</em>, <em>Completeness</em>), phân tách thành hai góc độ kiểm định: <strong>Xác minh (<em>Verification</em>)</strong> (đối chiếu nội tại với đặc tả kỹ thuật của hệ thống) và <strong>Thẩm định (<em>Validation</em>)</strong> (đối chiếu với tri thức lâm sàng và chuẩn mực bên ngoài) [<span class="citation" data-cites="ref_030">Kahn (<a href="#ref-ref_030" role="doc-biblioref">2016</a>)</span>]. [CẦN KIỂM CHỨNG]</p>
+<p><em>(Lưu ý đối chiếu: Hai trục <strong>Plausibility</strong> và <strong>Completeness</strong> của Kahn et al.&nbsp;tương ứng trực tiếp với hai chiều cùng tên của Weiskopf &amp; Weng, trong khi <strong>Correctness</strong> và <strong>Concordance</strong> được tích hợp vào các quy tắc thẩm định ngoài của Plausibility và Conformance).</em></p>
+<section id="tính-hợp-lý-sinh-học-và-lâm-sàng-plausibility" class="level4">
+<h4 class="anchored" data-anchor-id="tính-hợp-lý-sinh-học-và-lâm-sàng-plausibility">4.1.2.1. Tính hợp lý sinh học và lâm sàng (<em>Plausibility</em>)</h4>
+<p>Trục <em>Plausibility</em> kiểm tra xem các giá trị dữ liệu có tuân theo quy luật sinh lý, giải phẫu và diễn tiến lâm sàng hay không [<span class="citation" data-cites="ref_030">Kahn (<a href="#ref-ref_030" role="doc-biblioref">2016</a>)</span>]:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phân nhóm kiểm tra</th>
+<th>Bản chất kỹ thuật</th>
+<th>Ví dụ quy tắc kiểm định</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Atemporal Plausibility</strong> <em>(Hợp lý phi thời gian)</em></td>
+<td>Kiểm tra phân phối giá trị của từng biến độc lập hoặc tương quan đồng thời mà không xét trục thời gian.</td>
+<td>Tuổi người bệnh nằm trong khoảng <span class="math inline">\([0, 130]\)</span>; huyết áp tâm thu trong dải <span class="math inline">\([60, 250]\text{ mmHg}\)</span>; không ghi nhận chẩn đoán thai sản ở bệnh nhân nam.</td>
+</tr>
+<tr class="even">
+<td><strong>Temporal Plausibility</strong> <em>(Hợp lý theo trình tự thời gian)</em></td>
+<td>Kiểm tra thứ tự logic của các mốc thời gian sự kiện lâm sàng trên cùng một bệnh nhân.</td>
+<td>Ngày xuất viện phải lớn hơn hoặc bằng ngày nhập viện; mọi sự kiện khám chữa bệnh phải xảy ra sau ngày sinh và trước ngày tử vong.</td>
+</tr>
+<tr class="odd">
+<td><strong>Relational Plausibility</strong> <em>(Hợp lý tương quan đa biến)</em></td>
+<td>Kiểm tra sự phù hợp sinh học giữa hai hay nhiều chỉ số đo lường có liên hệ sinh lý học.</td>
+<td>Nồng độ creatinine huyết thanh tăng cao bất thường đi kèm sự gia tăng của chỉ số ure máu (BUN) và giảm mức lọc cầu thận ước tính (eGFR).</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="blockquote">
+<p><strong>Cơ sở lựa chọn ngưỡng kiểm tra tuổi</strong> <span class="math inline">\(&gt; 130\)</span><strong>:</strong> Trong các quy tắc <em>Atemporal Plausibility</em> của y sinh học, ngưỡng trên cho biến tuổi thường được đặt là <span class="math inline">\(130\)</span> (thay vì <span class="math inline">\(120\)</span>) bởi kỷ lục tuổi thọ con người được xác minh khoa học là <span class="math inline">\(122\)</span> tuổi. Ngưỡng <span class="math inline">\(130\)</span> giúp loại bỏ các lỗi nhập liệu phi lý (như gõ nhầm năm sinh <code>1820</code> thành tuổi <code>205</code>) mà không vô tình xóa bỏ các trường hợp trường thọ cực đoan có thật.</p>
+</blockquote>
+</section>
+<section id="tính-tuân-thủ-định-dạng-và-cấu-trúc-conformance" class="level4">
+<h4 class="anchored" data-anchor-id="tính-tuân-thủ-định-dạng-và-cấu-trúc-conformance">4.1.2.2. Tính tuân thủ định dạng và cấu trúc (<em>Conformance</em>)</h4>
+<p>Trục <em>Conformance</em> đánh giá mức độ tuân thủ của dữ liệu đối với các ràng buộc lược đồ cơ sở dữ liệu, kiểu dữ liệu và bộ từ vựng chuẩn [<span class="citation" data-cites="ref_030">Kahn (<a href="#ref-ref_030" role="doc-biblioref">2016</a>)</span>]:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phân nhóm kiểm tra</th>
+<th>Bản chất kỹ thuật</th>
+<th>Ví dụ quy tắc kiểm định</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Value Conformance</strong> <em>(Tuân thủ miền giá trị)</em></td>
+<td>Giá trị của biến phân loại phải thuộc tập hợp mã quy định trong từ điển chuẩn.</td>
+<td>Trường <code>gender_concept_id</code> chỉ nhận các mã khái niệm chuẩn của OMOP (<code>8507</code> cho Nam, <code>8532</code> cho Nữ) hoặc mã <code>0</code> (chưa ánh xạ).</td>
+</tr>
+<tr class="even">
+<td><strong>Relational Conformance</strong> <em>(Tuân thủ toàn vẹn quan hệ)</em></td>
+<td>Bảo đảm tính toàn vẹn của khóa chính (<em>Primary Key</em>) và khóa ngoại (<em>Foreign Key</em>) giữa các bảng.</td>
+<td>Mọi giá trị <code>person_id</code> xuất hiện trong bảng <code>CONDITION_OCCURRENCE</code> hoặc <code>MEASUREMENT</code> bắt buộc phải tồn tại trong bảng <code>PERSON</code>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Computational Conformance</strong> <em>(Tuân thủ công thức tính toán)</em></td>
+<td>Giá trị của các biến phái sinh phải khớp chính xác với công thức toán học từ các biến thành phần.</td>
+<td>Giá trị chỉ số khối cơ thể (<span class="math inline">\(\text{BMI}\)</span>) phải bằng <span class="math inline">\(\text{Cân nặng (kg)} / [\text{Chiều cao (m)}]^2\)</span> trong sai số làm tròn cho phép.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tính-đầy-đủ-dữ-liệu-completeness" class="level4">
+<h4 class="anchored" data-anchor-id="tính-đầy-đủ-dữ-liệu-completeness">4.1.2.3. Tính đầy đủ dữ liệu (<em>Completeness</em>)</h4>
+<p>Trục <em>Completeness</em> đo lường mức độ hiện diện của các bản ghi và giá trị trường dữ liệu mà không cần đối chiếu với sự thật lâm sàng bên ngoài [<span class="citation" data-cites="ref_030">Kahn (<a href="#ref-ref_030" role="doc-biblioref">2016</a>)</span>]:</p>
+<ul>
+<li><p><strong>Kiểm tra ngưỡng khuyết trường bắt buộc (<em>Thresholds</em>):</strong> Xác định tỷ lệ giá trị <code>NULL</code> cho phép ở các trường cốt lõi (ví dụ: tỷ lệ khuyết <code>gender_concept_id</code> hoặc <code>year_of_birth</code> trong bảng <code>PERSON</code> phải nhỏ hơn <span class="math inline">\(1\%\)</span>).</p></li>
+<li><p><strong>Kiểm tra tỷ lệ ánh xạ từ vựng chưa xác định:</strong> Giám sát tỷ lệ bản ghi nhận giá trị <code>concept_id = 0</code> (<em>No matching concept</em>) trong các bảng sự kiện lâm sàng (ví dụ: tỷ lệ mã thuốc chưa ánh xạ được sang RxNorm không vượt quá <span class="math inline">\(10\%\)</span>).</p></li>
+</ul>
+</section>
+</section>
+<section id="kiểm-định-chất-lượng-tự-động-trên-omop-cdm-với-ohdsi-data-quality-dashboard-dqd" class="level3">
+<h3 class="anchored" data-anchor-id="kiểm-định-chất-lượng-tự-động-trên-omop-cdm-với-ohdsi-data-quality-dashboard-dqd">4.1.3. Kiểm định chất lượng tự động trên OMOP CDM với OHDSI Data Quality Dashboard (DQD)</h3>
+<p><strong>OHDSI Data Quality Dashboard (DQD)</strong> là bộ công cụ mã nguồn mở viết bằng ngôn ngữ R, hiện thực hóa trực tiếp khung đánh giá chất lượng 3 trục của Kahn et al.&nbsp;(2016) trên các cơ sở dữ liệu đã chuẩn hóa theo mô hình <strong>OMOP CDM</strong> [<span class="citation" data-cites="ref_125">Sciences và (OHDSI) (<a href="#ref-ref_125" role="doc-biblioref">2021</a>)</span>; <span class="citation" data-cites="ref_038">Hripcsak (<a href="#ref-ref_038" role="doc-biblioref">2015</a>)</span>].</p>
+<ul>
+<li><strong>Cơ chế vận hành tham số hóa:</strong> DQD định nghĩa khoảng <strong>20 loại kiểm tra tổng quát có tham số hóa</strong> (<em>parameterized check types</em>, ví dụ: <code>measurePersonCompleteness</code>, <code>plausibleValueLow</code>, <code>plausibleValueHigh</code>, <code>isForeignKey</code>). Khi áp dụng lên toàn bộ các bảng và cột của lược đồ OMOP CDM v5.4, hệ thống tự động sinh ra hàng nghìn truy vấn SQL kiểm định độc lập (chẳng hạn <strong>3.351 quy tắc kiểm tra</strong> trong cấu hình minh họa chuẩn).</li>
+</ul>
+</section>
+<section id="lưu-ý-về-thông-số-phiên-bản-và-ngưỡng-diễn-giải-ohdsi-dqd" class="level3 living-update">
+<h3 class="anchored" data-anchor-id="lưu-ý-về-thông-số-phiên-bản-và-ngưỡng-diễn-giải-ohdsi-dqd">Lưu ý về thông số phiên bản và ngưỡng diễn giải OHDSI DQD</h3>
+<p>Số lượng quy tắc SQL thực thi cụ thể (ví dụ <code>3.351</code> quy tắc) và tỷ lệ đạt chuẩn (<code>Pass Rate</code>) phụ thuộc vào phiên bản gói phần mềm <code>DataQualityDashboard</code> và cấu trúc bảng thực tế của từng kho dữ liệu. Các con số trong mục này chỉ mang tính chất <strong>minh họa cấu trúc báo cáo</strong>, không phải ngưỡng tiêu chuẩn cố định bắt buộc của cộng đồng OHDSI; phiên bản công cụ và cập nhật kỹ thuật mới nhất được theo dõi tại <strong>Phụ lục Sổ cập nhật chuẩn &amp; công cụ</strong> (<code>docs/appendices/standards.md</code>). Các mốc <code>Pass Rate</code> là quy ước nội bộ của chương, không phải chuẩn của OHDSI.</p>
+</section>
+<p>Một báo cáo DQD tiêu chuẩn phân loại kết quả thực thi thành ba nhóm trạng thái để đội ngũ quản trị dữ liệu ưu tiên xử lý:</p>
+<pre><code>Tổng số quy tắc kiểm định (ví dụ minh họa): 3.351
+├── PASS (Đạt ngưỡng chất lượng):           3.098  (92,4%)
+├── FAIL (Vi phạm ngưỡng chất lượng):          232  ( 6,9%)  ──▶ Cần rà soát ETL / Dữ liệu nguồn
+└── ERROR (Lỗi cú pháp SQL / Thiếu bảng):       21  ( 0,6%)  ──▶ Cần sửa lỗi kỹ thuật hạ tầng
+</code></pre>
+<p>Trong thực hành quản trị kho dữ liệu y sinh, các mốc tỷ lệ đạt (<code>Pass Rate</code>) thường được sử dụng như <strong>quy ước phân tầng rà soát nội bộ của chương, không phải chuẩn của OHDSI</strong>: mức <span class="math inline">\(98\%\text{–}100\%\)</span> cho thấy cấu trúc bảng ổn định nhưng vẫn cần kiểm tra kỹ các quy tắc <em>Plausibility</em> quan trọng; mức <span class="math inline">\(90\%\text{–}97\%\)</span> đòi hỏi kiểm toán thủ công từng quy tắc <code>FAIL</code>; và mức dưới <span class="math inline">\(90\%\)</span> cảnh báo nguy cơ sai lệch nghiêm trọng trong đường ống ETL cần tái cấu trúc toàn diện.</p>
+<section id="phân-loại-toán-học-cơ-chế-dữ-liệu-khuyết-theo-rubin-1976" class="level3">
+<h3 class="anchored" data-anchor-id="phân-loại-toán-học-cơ-chế-dữ-liệu-khuyết-theo-rubin-1976">4.1.4. Phân loại toán học cơ chế dữ liệu khuyết theo Rubin (1976)</h3>
+<p>Trước khi lựa chọn bất kỳ kỹ thuật điền khuyết hay loại bỏ dữ liệu nào, nhà nghiên cứu phải xác định <strong>cơ chế sinh ra dữ liệu khuyết (<em>missingness mechanism</em>)</strong>. Theo lý thuyết nền tảng của Rubin (1976), xét ma trận dữ liệu hoàn chỉnh <span class="math inline">\(Y = (Y_{\text{obs}}, Y_{\text{mis}})\)</span>, trong đó <span class="math inline">\(Y_{\text{obs}}\)</span> là phần dữ liệu quan sát được và <span class="math inline">\(Y_{\text{mis}}\)</span> là phần dữ liệu bị khuyết [<span class="citation" data-cites="ref_031">Rubin (<a href="#ref-ref_031" role="doc-biblioref">1976</a>)</span>; <span class="citation" data-cites="ref_118">Little (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>]. Gọi <span class="math inline">\(R\)</span> là ma trận biến chỉ báo nhị phân cùng kích thước với <span class="math inline">\(Y\)</span> (<span class="math inline">\(R_{ij} = 1\)</span> nếu phần tử <span class="math inline">\(Y_{ij}\)</span> quan sát được, và <span class="math inline">\(R_{ij} = 0\)</span> nếu <span class="math inline">\(Y_{ij}\)</span> bị khuyết). Cơ chế dữ liệu khuyết được đặc trưng bởi phân phối xác suất có điều kiện <span class="math inline">\(P(R \mid Y_{\text{obs}}, Y_{\text{mis}}, \psi)\)</span>, với <span class="math inline">\(\psi\)</span> là vector tham số chưa biết của cơ chế khuyết [<span class="citation" data-cites="ref_118">Little (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>].</p>
+<p><strong>Hình 4.2</strong> minh họa cây quyết định phân loại ba cơ chế dữ liệu khuyết theo Rubin và chiến lược xử lý tương ứng:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    START["Phát hiện dữ liệu khuyết trong tập nghiên cứu"] --&gt; Q1{"Xác suất khuyết P(R) có phụ thuộc&lt;br/&gt;vào chính giá trị bị khuyết Y_mis không?"}
+    
+    Q1 --&gt;|"CÓ&lt;br/&gt;(Kể cả sau khi kiểm soát Y_obs)"| MNAR["Cơ chế MNAR&lt;br/&gt;(Missing Not At Random)"]
+    Q1 --&gt;|"KHÔNG"| Q2{"Xác suất khuyết P(R) có phụ thuộc&lt;br/&gt;vào các biến đã quan sát Y_obs không?"}
+    
+    Q2 --&gt;|"KHÔNG"| MCAR["Cơ chế MCAR&lt;br/&gt;(Missing Completely At Random)"]
+    Q2 --&gt;|"CÓ"| MAR["Cơ chế MAR&lt;br/&gt;(Missing At Random)"]
+    
+    MCAR --&gt; ACT_MCAR["Chiến lược MCAR:&lt;br/&gt;Complete-Case Analysis không gây chệch&lt;br/&gt;(Nhưng làm giảm cỡ mẫu &amp; công suất)"]
+    MAR --&gt; ACT_MAR["Chiến lược MAR:&lt;br/&gt;Ưu tiên Đa quy gán MICE (m = 5–10)&lt;br/&gt;Tránh Listwise Deletion &amp; Mean Imputation"]
+    MNAR --&gt; ACT_MNAR["Chiến lược MNAR:&lt;br/&gt;Không có phép gán đơn thuần nào loại bỏ hết chệch&lt;br/&gt;Được khuyến cáo thực hiện Phân tích độ nhạy (Sensitivity Analysis)"]
+
+    classDef archStyle fill:#E0F2FE,stroke:#0277BD,stroke-width:2px,color:#0D1117;
+    classDef mathStyle fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#0D1117;
+    classDef warnStyle fill:#FFEBEE,stroke:#C62828,stroke-width:2px,color:#0D1117;
+
+    class START,Q1,Q2 archStyle;
+    class MCAR,MAR,ACT_MCAR,ACT_MAR mathStyle;
+    class MNAR,ACT_MNAR warnStyle;
+
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Hình 4.2. Sơ đồ phân loại cơ chế dữ liệu khuyết theo Rubin (1976) và chiến lược xử lý thống kê.</strong> Việc phân định giữa MCAR, MAR và MNAR quyết định tính hợp lệ của các ước lượng tham số lâm sàng ở hạ nguồn.</p>
+<section id="dữ-liệu-khuyết-hoàn-toàn-ngẫu-nhiên-mcar-missing-completely-at-random" class="level4">
+<h4 class="anchored" data-anchor-id="dữ-liệu-khuyết-hoàn-toàn-ngẫu-nhiên-mcar-missing-completely-at-random">4.1.4.1. Dữ liệu khuyết hoàn toàn ngẫu nhiên (<em>MCAR — Missing Completely At Random</em>)</h4>
+<p>Dữ liệu tuân theo cơ chế <strong>MCAR</strong> khi xác suất xảy ra khuyết độc lập hoàn toàn với cả dữ liệu đã quan sát lẫn dữ liệu bị khuyết [<span class="citation" data-cites="ref_031">Rubin (<a href="#ref-ref_031" role="doc-biblioref">1976</a>)</span>; <span class="citation" data-cites="ref_118">Little (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>]:</p>
+<p><span class="math display">\[
+P(R \mid Y_{\text{obs}}, Y_{\text{mis}}, \psi) = P(R \mid \psi)
+\]</span></p>
+<ul>
+<li><p><strong>Ví dụ lâm sàng:</strong> Ống nghiệm máu của một số bệnh nhân bị vỡ ngẫu nhiên trong quá trình vận chuyển tới phòng xét nghiệm, không liên quan đến tuổi tác, giới tính hay mức độ nặng của bệnh.</p></li>
+<li><p><strong>Hệ quả thống kê:</strong> Tập hợp các ca có dữ liệu đầy đủ (<em>complete cases</em>) vẫn là một mẫu ngẫu nhiên đại diện cho quần thể gốc. Do đó, phương pháp xóa danh sách (<em>Listwise Deletion / Complete-Case Analysis</em>) cho ước lượng không chệch (<em>unbiased</em>), nhưng làm giảm cỡ mẫu hiệu dụng và giảm công suất thống kê (<em>statistical power</em>).</p></li>
+</ul>
+</section>
+<section id="dữ-liệu-khuyết-ngẫu-nhiên-có-điều-kiện-mar-missing-at-random" class="level4">
+<h4 class="anchored" data-anchor-id="dữ-liệu-khuyết-ngẫu-nhiên-có-điều-kiện-mar-missing-at-random">4.1.4.2. Dữ liệu khuyết ngẫu nhiên có điều kiện (<em>MAR — Missing At Random</em>)</h4>
+<p>Dữ liệu tuân theo cơ chế <strong>MAR</strong> khi xác suất khuyết chỉ phụ thuộc vào các biến đã quan sát được <span class="math inline">\(Y_{\text{obs}}\)</span>, và độc lập với giá trị bị khuyết <span class="math inline">\(Y_{\text{mis}}\)</span> sau khi đã kiểm soát <span class="math inline">\(Y_{\text{obs}}\)</span> [<span class="citation" data-cites="ref_031">Rubin (<a href="#ref-ref_031" role="doc-biblioref">1976</a>)</span>; <span class="citation" data-cites="ref_118">Little (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>]:</p>
+<p><span class="math display">\[
+P(R \mid Y_{\text{obs}}, Y_{\text{mis}}, \psi) = P(R \mid Y_{\text{obs}}, \psi)
+\]</span></p>
+<ul>
+<li><p><strong>Ví dụ lâm sàng:</strong> Trong một nghiên cứu theo dõi bệnh mày đay mạn tính, bệnh nhân cao tuổi (biến <code>age</code> đã quan sát được) gặp khó khăn khi thao tác trên ứng dụng điện thoại nên có tỷ lệ bỏ trống thang điểm ngứa <code>UAS7</code> cao hơn nhóm trẻ tuổi; tuy nhiên, trong cùng một nhóm tuổi, xác suất khuyết không phụ thuộc vào việc bệnh nhân đang ngứa ít hay ngứa nhiều.</p></li>
+<li><p><strong>Hệ quả thống kê:</strong> Xóa danh sách (<em>Listwise Deletion</em>) dưới cơ chế MAR sẽ gây <strong>thiên lệch chọn mẫu nghiêm trọng</strong> do loại bỏ quá mức nhóm bệnh nhân cao tuổi. Ngược lại, các phương pháp dựa trên hàm hợp lý hoặc <strong>Đa quy gán (MICE)</strong> sử dụng thông tin từ các biến quan sát <code>Y_obs</code> có thể khôi phục ước lượng tham số không chệch [<span class="citation" data-cites="ref_032">Sterne (<a href="#ref-ref_032" role="doc-biblioref">2009</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>].</p></li>
+</ul>
+</section>
+<section id="dữ-liệu-khuyết-không-ngẫu-nhiên-mnar-missing-not-at-random" class="level4">
+<h4 class="anchored" data-anchor-id="dữ-liệu-khuyết-không-ngẫu-nhiên-mnar-missing-not-at-random">4.1.4.3. Dữ liệu khuyết không ngẫu nhiên (<em>MNAR — Missing Not At Random</em>)</h4>
+<p>Dữ liệu rơi vào cơ chế <strong>MNAR</strong> khi xác suất khuyết vẫn phụ thuộc trực tiếp vào chính giá trị không quan sát được <span class="math inline">\(Y_{\text{mis}}\)</span>, ngay cả khi đã điều chỉnh theo mọi biến đã quan sát <span class="math inline">\(Y_{\text{obs}}\)</span> [<span class="citation" data-cites="ref_031">Rubin (<a href="#ref-ref_031" role="doc-biblioref">1976</a>)</span>; <span class="citation" data-cites="ref_118">Little (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>]:</p>
+<p><span class="math display">\[
+P(R \mid Y_{\text{obs}}, Y_{\text{mis}}, \psi) \neq P(R \mid Y_{\text{obs}}, \psi)
+\]</span></p>
+<ul>
+<li><p><strong>Ví dụ lâm sàng:</strong> Bệnh nhân có cơn đau dữ dội hoặc triệu chứng mày đay bùng phát nặng thường nghỉ việc, nằm viện cấp cứu hoặc bỏ lịch tái khám định kỳ, dẫn đến việc chính các giá trị điểm đau/điểm ngứa cao nhất lại bị khuyết nhiều nhất.</p></li>
+<li><p><strong>Hệ quả thống kê:</strong> Không một thuật toán điền khuyết tiêu chuẩn nào có thể tự động loại bỏ hoàn toàn thiên lệch của cơ chế MNAR chỉ từ dữ liệu quan sát được. Nhà nghiên cứu được khuyến cáo thực hiện <strong>Phân tích độ nhạy (<em>Sensitivity Analysis</em>)</strong> (như mô hình hỗn hợp mẫu hình <em>Pattern-Mixture Models</em> hoặc phân tích điểm tới hạn <em>Tipping-Point Analysis</em>) để đánh giá mức độ bền vững của kết luận nghiên cứu dưới các giả định kịch bản xấu nhất [<span class="citation" data-cites="ref_118">Little (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>]. [CẦN KIỂM CHỨNG: nguồn khuyến cáo (NRC 2010 hoặc ICH E9(R1)) chưa đối chiếu]</p></li>
+</ul>
+</section>
+</section>
+<section id="nguyên-lý-đa-quy-gán-theo-chuỗi-phương-trình-mice-và-quy-tắc-gộp-rubin" class="level3">
+<h3 class="anchored" data-anchor-id="nguyên-lý-đa-quy-gán-theo-chuỗi-phương-trình-mice-và-quy-tắc-gộp-rubin">4.1.5. Nguyên lý Đa quy gán theo chuỗi phương trình (MICE) và quy tắc gộp Rubin</h3>
+<p><strong>Đa quy gán theo chuỗi phương trình (<em>Multiple Imputation by Chained Equations — MICE</em>)</strong>, còn gọi là phương pháp đặc tả điều kiện đầy đủ (<em>Fully Conditional Specification — FCS</em>), là kỹ thuật chuẩn mực để xử lý dữ liệu khuyết đa biến dưới giả định MAR [<span class="citation" data-cites="ref_032">Sterne (<a href="#ref-ref_032" role="doc-biblioref">2009</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>]. Thay vì điền một giá trị đơn lẻ duy nhất (vốn bỏ qua sai số ước lượng của chính giá trị bị khuyết), MICE vận hành qua <strong>3 pha tuần tự</strong>:</p>
+<ol type="1">
+<li><p><strong>Pha 1 — Quy gán bội (<em>Imputation Phase</em>):</strong> Khởi tạo <span class="math inline">\(m\)</span> bộ dữ liệu hoàn chỉnh độc lập <span class="math inline">\(\mathbf{D}^{(1)}, \mathbf{D}^{(2)}, \ldots, \mathbf{D}^{(m)}\)</span> (thông thường <span class="math inline">\(m = 5\text{–}10\)</span>, hoặc tăng lên <span class="math inline">\(m = 20\text{–}50\)</span> khi tỷ lệ khuyết lớn) [<span class="citation" data-cites="ref_032">Sterne (<a href="#ref-ref_032" role="doc-biblioref">2009</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>]. Trong mỗi bộ dữ liệu <span class="math inline">\(\mathbf{D}^{(i)}\)</span>, thuật toán thực hiện lấy mẫu Gibbs lặp lại qua từng biến có dữ liệu khuyết <span class="math inline">\(Y_j\)</span>: xây dựng mô hình hồi quy dự đoán <span class="math inline">\(Y_j\)</span> dựa trên tất cả các biến còn lại <span class="math inline">\(Y_{-j}\)</span> và rút ngẫu nhiên một giá trị từ phân phối hậu nghiệm dự đoán (<em>posterior predictive distribution</em>) để điền vào các ô khuyết. Quá trình lặp qua toàn bộ các biến được duy trì qua nhiều chu kỳ (thường 10–20 vòng lặp) cho tới khi phân phối hội tụ. [CẦN KIỂM CHỨNG: nguồn cho giá trị m và số vòng lặp (van Buuren 2018; White và cộng sự 2011)]</p></li>
+<li><p><strong>Pha 2 — Phân tích độc lập (<em>Analysis Phase</em>):</strong> Chạy mô hình thống kê mục tiêu (ví dụ hồi quy tuyến tính hoặc hồi quy logistic) riêng rẽ trên từng tập dữ liệu hoàn chỉnh <span class="math inline">\(\mathbf{D}^{(i)}\)</span> (<span class="math inline">\(i = 1, \ldots, m\)</span>) để thu được <span class="math inline">\(m\)</span> cặp ước lượng tham số <span class="math inline">\(\hat{\theta}_i\)</span> và phương sai nội tại <span class="math inline">\(\hat{V}_i\)</span> [<span class="citation" data-cites="ref_031">Rubin (<a href="#ref-ref_031" role="doc-biblioref">1976</a>)</span>; <span class="citation" data-cites="ref_118">Little (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>].</p></li>
+<li><p><strong>Pha 3 — Gộp kết quả theo Quy tắc Rubin (<em>Pooling Phase — Rubin’s Rules</em>):</strong> Tổng hợp <span class="math inline">\(m\)</span> kết quả thành một suy luận thống kê duy nhất phản ánh đầy đủ cả biến thiên lấy mẫu lẫn độ bất định do dữ liệu khuyết [<span class="citation" data-cites="ref_118">Little (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>]: [CẦN KIỂM CHỨNG: thêm khóa Rubin 1987 vào thư mục tham khảo]</p>
+<ul>
+<li><p><strong>Ước lượng tham số gộp (</strong><span class="math inline">\(\bar{\theta}\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+\bar{\theta} = \frac{1}{m}\sum_{i=1}^{m}\hat{\theta}_i
+\]</span></p></li>
+<li><p><strong>Phương sai trong từng lần quy gán (<em>Within-imputation variance</em>,</strong> <span class="math inline">\(\bar{U}\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+\bar{U} = \frac{1}{m}\sum_{i=1}^{m}\hat{V}_i
+\]</span></p></li>
+<li><p><strong>Phương sai giữa các lần quy gán (<em>Between-imputation variance</em>,</strong> <span class="math inline">\(B\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+B = \frac{1}{m-1}\sum_{i=1}^{m}(\hat{\theta}_i - \bar{\theta})^2
+\]</span></p></li>
+<li><p><strong>Tổng phương sai (<em>Total variance</em>,</strong> <span class="math inline">\(T\)</span><strong>) và Sai số chuẩn gộp (</strong><span class="math inline">\(\text{SE}_{\text{pooled}}\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+T = \bar{U} + \left(1 + \frac{1}{m}\right)B, \qquad \text{SE}_{\text{pooled}} = \sqrt{T}
+\]</span></p></li>
+</ul></li>
+</ol>
+</section>
+<section id="ý-nghĩa-thống-kê-của-thành-phần-phương-sai-giữa-các-lần-quy-gán-b" class="level3 fundamental">
+<h3 class="anchored" data-anchor-id="ý-nghĩa-thống-kê-của-thành-phần-phương-sai-giữa-các-lần-quy-gán-b">Ý nghĩa thống kê của thành phần phương sai giữa các lần quy gán (<span class="math inline">\(B\)</span>)</h3>
+<p>Sai số chuẩn gộp <span class="math inline">\(\text{SE}_{\text{pooled}}\)</span> từ quy trình <strong>MICE</strong> thường lớn hơn sai số chuẩn tính từ phương pháp điền giá trị trung bình (<em>Mean Imputation</em>), vì phương pháp này bỏ qua độ bất định của giá trị khuyết; đây là xu hướng chung, không phải kết quả đúng trong mọi trường hợp. Đây không phải là nhược điểm mà là <strong>ưu thế toán học cốt lõi của MICE</strong>: thành phần <span class="math inline">\((1 + 1/m)B\)</span> định lượng trung thực độ bất định phát sinh do dữ liệu bị khuyết, giúp ngăn chặn tình trạng thu hẹp khoảng tin cậy giả tạo và giảm tỷ lệ dương tính giả (<em>Type I error</em>) trong kiểm định giả thuyết lâm sàng [<span class="citation" data-cites="ref_032">Sterne (<a href="#ref-ref_032" role="doc-biblioref">2009</a>)</span>; <span class="citation" data-cites="ref_118">Little (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>].</p>
+</section>
+<section id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-4" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-4">4.1.6. Bảng tổng hợp bằng chứng khoa học và chuẩn mực cốt lõi của Chương 4</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nhận định / Chuẩn mực khoa học</th>
+<th>Khóa trích dẫn</th>
+<th>Loại nguồn</th>
+<th>Trạng thái đối chiếu</th>
+<th>Ghi chú kiểm soát chất lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Năm chiều chất lượng dữ liệu EHR (<em>Completeness, Correctness, Concordance, Plausibility, Currency</em>) tổng hợp từ 95 nghiên cứu.</td>
+<td><code>[@ref_028]</code>, <code>[@ref_123]</code></td>
+<td>Bài báo (<em>JAMIA</em>) &amp; Sách chuyên khảo</td>
+<td><code>VERIFIED_UNAUDITED</code> (siêu dữ liệu khớp; chưa đối chiếu nội dung theo trang)</td>
+<td>Nền tảng lý luận đánh giá dữ liệu y tế thứ cấp.</td>
+</tr>
+<tr class="even">
+<td>Khung đánh giá chất lượng dữ liệu hài hòa 3 trục (<em>Plausibility, Conformance, Completeness</em>) và phân tách <em>Verification</em> vs.&nbsp;<em>Validation</em>.</td>
+<td><code>[@ref_030]</code></td>
+<td>Bài báo (<em>eGEMs</em>)</td>
+<td><code>BIB_PENDING</code> (chưa đối chiếu)</td>
+<td>Giữ cờ kiểm toán metadata <code>ref_030</code> trong <code>citation-audit.csv</code>.</td>
+</tr>
+<tr class="odd">
+<td>Kiến trúc công cụ mã nguồn mở OHDSI Data Quality Dashboard (DQD) tự động kiểm định chất lượng kho OMOP CDM.</td>
+<td><code>[@ref_125]</code>, <code>[@ref_038]</code></td>
+<td>Sách mở &amp; Bài báo</td>
+<td><code>VERIFIED_UNAUDITED</code> (siêu dữ liệu khớp; chưa đối chiếu nội dung theo trang)</td>
+<td>Khóa <code>[@ref_125]</code> đã chuẩn hóa về <em>The Book of OHDSI</em> (2021).</td>
+</tr>
+<tr class="even">
+<td>Phân loại toán học cơ chế dữ liệu khuyết (MCAR, MAR, MNAR) và hệ thống công thức gộp phương sai <em>Rubin’s Rules</em>.</td>
+<td><code>[@ref_031]</code>, <code>[@ref_118]</code></td>
+<td>Bài báo (<em>Biometrika</em>) &amp; Sách chuyên khảo</td>
+<td><code>VERIFIED_UNAUDITED</code> (siêu dữ liệu khớp; chưa đối chiếu nội dung theo trang)</td>
+<td>Giáo trình chuẩn của Little &amp; Rubin (ấn bản 3, 2019).</td>
+</tr>
+<tr class="odd">
+<td>Nguyên lý thuật toán Đa quy gán theo chuỗi phương trình (MICE / FCS) và khuyến nghị áp dụng trong nghiên cứu dịch tễ – lâm sàng.</td>
+<td><code>[@ref_032]</code>, <code>[@ref_119]</code></td>
+<td>Bài báo (<em>BMJ</em>) &amp; Sách chuyên khảo</td>
+<td><code>VERIFIED_UNAUDITED</code> (siêu dữ liệu khớp; chưa đối chiếu nội dung theo trang)</td>
+<td>Giáo trình chuẩn mở của van Buuren (ấn bản 2, 2018).</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="tình-huống-nghiên-cứu-và-phân-tích-thất-bại-nâng-cao-case-study">4.2. Tình huống nghiên cứu và phân tích thất bại <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="tình-huống-giả-định-minh-họa-1-kiểm-toán-chất-lượng-dqd-và-nhận-diện-cơ-chế-mnar-trên-dữ-liệu-đoàn-hệ-mày-đay-mạn-tính-csu" class="level3">
+<h3 class="anchored" data-anchor-id="tình-huống-giả-định-minh-họa-1-kiểm-toán-chất-lượng-dqd-và-nhận-diện-cơ-chế-mnar-trên-dữ-liệu-đoàn-hệ-mày-đay-mạn-tính-csu">4.2.1. Tình huống giả định minh họa 1: Kiểm toán chất lượng DQD và nhận diện cơ chế MNAR trên dữ liệu đoàn hệ mày đay mạn tính (CSU)</h3>
+<ul>
+<li><strong>Bối cảnh:</strong> Đây là tình huống giả định minh họa mô phỏng một nghiên cứu đoàn hệ theo dõi 500 bệnh nhân mày đay mạn tính tự phát (<em>Chronic Spontaneous Urticaria — CSU</em>) trong 6 tháng tại một bệnh viện đại học. Dữ liệu lâm sàng được thu thập qua biểu mẫu REDCap và chuyển đổi sang kho <strong>OMOP CDM</strong> trước khi chạy quy trình kiểm định chất lượng tự động <strong>OHDSI Data Quality Dashboard (DQD)</strong>.</li>
+<li><strong>Các phát hiện từ báo cáo DQD (số liệu minh họa cấu trúc lỗi):</strong></li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mã vấn đề</th>
+<th style="text-align: left;">Trục kiểm định (Kahn)</th>
+<th style="text-align: left;">Mô tả chi tiết phát hiện</th>
+<th style="text-align: center;">Tỷ lệ bản ghi ảnh hưởng <em>(minh họa)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>Q-01</code></td>
+<td style="text-align: left;"><strong>Plausibility</strong> <em>(Atemporal)</em></td>
+<td style="text-align: left;">Giá trị biến tuổi (<code>age</code>) nhận số âm hoặc <span class="math inline">\(&gt; 130\)</span>.</td>
+<td style="text-align: center;"><code>0,4%</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Q-02</code></td>
+<td style="text-align: left;"><strong>Plausibility</strong> <em>(Atemporal)</em></td>
+<td style="text-align: left;">Chỉ số huyết áp tâm thu (<code>sys_bp</code>) <span class="math inline">\(&lt; 60\text{ mmHg}\)</span> hoặc <span class="math inline">\(&gt; 250\text{ mmHg}\)</span>.</td>
+<td style="text-align: center;"><code>0,2%</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Q-03</code></td>
+<td style="text-align: left;"><strong>Completeness</strong></td>
+<td style="text-align: left;">Trường điểm hoạt động mày đay 7 ngày (<code>uas7</code>) bị khuyết giá trị (<code>NULL</code>).</td>
+<td style="text-align: center;"><code>23,0%</code> (số minh họa)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Q-04</code></td>
+<td style="text-align: left;"><strong>Completeness</strong></td>
+<td style="text-align: left;">Trường nồng độ kháng thể IgE toàn phần (<code>ige_level</code>) bị khuyết giá trị (<code>NULL</code>).</td>
+<td style="text-align: center;"><code>31,0%</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Q-05</code></td>
+<td style="text-align: left;"><strong>Conformance</strong> <em>(Value)</em></td>
+<td style="text-align: left;">Mã giới tính chứa ký tự ngoài tập khái niệm chuẩn của từ vựng OMOP.</td>
+<td style="text-align: center;"><code>1,1%</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Phân tích nguyên nhân lâm sàng và cơ chế dữ liệu khuyết:</strong>
+<ul>
+<li>Qua rà soát quy trình lâm sàng, nhóm nghiên cứu phát hiện chỉ định xét nghiệm <code>ige_level</code> (<code>Q-04</code>) thường được bác sĩ yêu cầu nhiều hơn ở nhóm bệnh nhân có tiền sử dị ứng hoặc thời gian mắc bệnh kéo dài (các biến đã quan sát được trong hồ sơ), do đó dữ liệu này phù hợp với giả định <strong>MAR</strong> (<em>Missing At Random</em>).</li>
+<li>Ngược lại, đối với biến <code>uas7</code> (<code>Q-03</code>), phỏng vấn điều phối viên lâm sàng cho thấy những bệnh nhân đang ở đợt bùng phát ngứa dữ dội (điểm <code>UAS7</code> rất cao) thường mệt mỏi, nghỉ làm hoặc bỏ lịch tái khám định kỳ nên không hoàn thành phiếu tự đánh giá. Đây là dấu hiệu điển hình của cơ chế <strong>MNAR</strong> (<em>Missing Not At Random</em>), vì xác suất khuyết phụ thuộc trực tiếp vào chính mức độ nặng chưa quan sát được của triệu chứng.</li>
+</ul></li>
+<li><strong>Chiến lược xử lý phân tầng:</strong>
+<ol type="1">
+<li>Đối với <code>Q-01</code> và <code>Q-02</code>: Chuyển toàn bộ giá trị vi phạm ngưỡng sinh lý thành <code>NaN</code> để đưa vào quy trình quy gán thống kê, tuyệt đối không giữ nguyên giá trị phi lý trong mô hình hồi quy.</li>
+<li>Đối với <code>Q-04</code> (cơ chế MAR): Áp dụng đa quy gán <strong>MICE</strong> (<span class="math inline">\(m = 5\)</span>) sử dụng đầy đủ các biến dự báo lâm sàng liên quan.</li>
+<li>Đối với <code>Q-03</code> (nghi ngờ MNAR): Sử dụng MICE làm phân tích cơ sở tạm thời nhưng <strong>được khuyến cáo bổ sung Phân tích độ nhạy (<em>Sensitivity Analysis</em>)</strong> theo kịch bản <em>Pattern-Mixture</em> (cộng thêm một độ lệch <span class="math inline">\(\delta &gt; 0\)</span> cho nhóm khuyết điểm <code>UAS7</code>) để kiểm chứng tính bền vững của kết luận điều trị <span class="citation" data-cites="ref_118 ref_119">(<a href="#ref-ref_118" role="doc-biblioref">Little 2019</a>; <a href="#ref-ref_119" role="doc-biblioref">Buuren 2018</a>)</span>.</li>
+</ol></li>
+</ul>
+</section>
+<section id="tình-huống-giả-định-minh-họa-2-sai-lệch-suy-luận-do-xóa-danh-sách-listwise-deletion-và-rò-rỉ-biến-kết-cục-outcome-leakage-khi-thực-hiện-mice-sai-quy-trình" class="level3">
+<h3 class="anchored" data-anchor-id="tình-huống-giả-định-minh-họa-2-sai-lệch-suy-luận-do-xóa-danh-sách-listwise-deletion-và-rò-rỉ-biến-kết-cục-outcome-leakage-khi-thực-hiện-mice-sai-quy-trình">4.2.2. Tình huống giả định minh họa 2: Sai lệch suy luận do xóa danh sách (<em>Listwise Deletion</em>) và rò rỉ biến kết cục (<em>Outcome Leakage</em>) khi thực hiện MICE sai quy trình</h3>
+<ul>
+<li><strong>Bối cảnh:</strong> Đây là tình huống giả định minh họa trong một bài toán xây dựng mô hình tiên lượng đáp ứng điều trị sinh học (<code>response_status</code>: <span class="math inline">\(0/1\)</span>) từ tập dữ liệu lâm sàng có <span class="math inline">\(30\%\)</span> bản ghi bị khuyết ít nhất một chỉ số xét nghiệm.</li>
+</ul>
+</section>
+<section id="phân-tích-thất-bại-failure-analysis-hai-lỗi-kinh-điển-khi-xử-lý-dữ-liệu-khuyết" class="level3 advanced-case">
+<h3 class="anchored" data-anchor-id="phân-tích-thất-bại-failure-analysis-hai-lỗi-kinh-điển-khi-xử-lý-dữ-liệu-khuyết">Phân tích thất bại (Failure Analysis): Hai lỗi kinh điển khi xử lý dữ liệu khuyết</h3>
+<ol type="1">
+<li><strong>Lỗi 1 — Lạm dụng xóa danh sách (<em>Complete-Case Analysis / Listwise Deletion</em>):</strong> Nhóm nghiên cứu loại bỏ toàn bộ các bệnh nhân thiếu chỉ số xét nghiệm, làm cỡ mẫu giảm từ <span class="math inline">\(N = 1.000\)</span> (số minh họa) xuống còn <span class="math inline">\(N = 680\)</span> (số minh họa). Do các bệnh nhân bệnh nặng được chỉ định xét nghiệm đầy đủ hơn nhóm bệnh nhẹ (cơ chế MAR), tập mẫu còn lại bị lệch nghiêm trọng về phía nhóm bệnh nặng, làm sai lệch tỷ số chênh (<em>Odds Ratio</em>) và mất <span class="math inline">\(32\%\)</span> công suất thống kê <span class="citation" data-cites="ref_032 ref_123">(<a href="#ref-ref_032" role="doc-biblioref">Sterne 2009</a>; <a href="#ref-ref_123" role="doc-biblioref">Data 2016</a>)</span>.</li>
+<li><strong>Lỗi 2 — Rò rỉ dữ liệu (<em>Data Leakage</em>) khi quy gán trước khi phân chia Train/Test:</strong> Kỹ sư dữ liệu chạy thuật toán <code>IterativeImputer</code> (MICE) trên toàn bộ <span class="math inline">\(1.000\)</span> bản ghi (số minh họa) bao gồm cả biến kết cục <code>response_status</code> rồi mới chia tập huấn luyện (<span class="math inline">\(80\%\)</span>) và tập kiểm thử (<span class="math inline">\(20\%\)</span>). Khi đó, thông tin phân phối của tập kiểm thử và nhãn kết cục đã thấm ngược vào các giá trị được điền khuyết của tập huấn luyện, khiến chỉ số AUC trên tập kiểm thử bị thổi phồng giả tạo nhưng sụp đổ khi áp dụng trên bệnh nhân mới <span class="citation" data-cites="ref_119">(<a href="#ref-ref_119" role="doc-biblioref">Buuren 2018</a>)</span>.</li>
+<li><strong>Giải pháp chuẩn mực:</strong> Đối với bài toán suy luận thống kê dịch tễ, thực hiện MICE (<span class="math inline">\(m = 5\text{–}10\)</span>) trên các biến dự báo và gộp ước lượng theo <strong>Rubin’s Rules</strong> <span class="citation" data-cites="ref_032">(<a href="#ref-ref_032" role="doc-biblioref">Sterne 2009</a>)</span>. Trong Lab 4, biến <code>uas7</code> (biến phụ thuộc của mô hình hồi quy) được đưa vào ma trận quy gán cùng các biến còn lại. [CẦN KIỂM CHỨNG: cách xử lý biến kết cục khi quy gán cho suy luận và cho dự báo; cần reviewer thống kê] Đối với bài toán học máy dự báo, bắt buộc phải <strong>chia tách tập Train/Test trước</strong>, sau đó chỉ khớp (<code>fit</code>) bộ quy gán MICE trên tập Train (tuyệt đối loại trừ biến kết cục khỏi ma trận biến đầu vào của bộ quy gán) rồi áp dụng (<code>transform</code>) lên tập Test.</li>
+</ol>
+</section>
+<section id="liên-kết-thực-tiễn-kiểm-soát-chất-lượng-và-xử-lý-dữ-liệu-khuyết-thang-đo-tự-báo-cáo" class="level3">
+<h3 class="anchored" data-anchor-id="liên-kết-thực-tiễn-kiểm-soát-chất-lượng-và-xử-lý-dữ-liệu-khuyết-thang-đo-tự-báo-cáo">4.2.3. Liên kết thực tiễn: Kiểm soát chất lượng và xử lý dữ liệu khuyết thang đo tự báo cáo</h3>
+<p>Để đối chiếu cách thức giám sát tỷ lệ hoàn thành dữ liệu theo thời gian thực và quy tắc xử lý giá trị khuyết của các thang đo triệu chứng do người bệnh tự báo cáo trong nghiên cứu lâm sàng thực tế tại Việt Nam, độc giả tham khảo chi tiết tại <strong>Phụ lục <code>docs/appendices/case-study-drmayday.md</code></strong> và <strong>Phụ lục <code>docs/appendices/quality-ai-lab-notes.md</code></strong>.</p>
+</section>
+</section>
+<section id="thực-hành-phòng-máy-lab-4-kiểm-định-plausibility-và-triển-khai-mice-đúng-chuẩn-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="thực-hành-phòng-máy-lab-4-kiểm-định-plausibility-và-triển-khai-mice-đúng-chuẩn-nâng-cao-case-study">4.3. Thực hành phòng máy (Lab 4): Kiểm định Plausibility và triển khai MICE đúng chuẩn <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="bối-cảnh-bài-toán-cài-đặt-môi-trường-python-và-đặc-tả-tập-dữ-liệu-mẫu" class="level3">
+<h3 class="anchored" data-anchor-id="bối-cảnh-bài-toán-cài-đặt-môi-trường-python-và-đặc-tả-tập-dữ-liệu-mẫu">4.3.1. Bối cảnh bài toán, cài đặt môi trường Python và đặc tả tập dữ liệu mẫu</h3>
+<blockquote class="blockquote">
+<p><strong>Lưu ý đạo đức dữ liệu:</strong> Toàn bộ tập dữ liệu <code>csu_quality_lab4.csv</code> sử dụng trong bài thực hành này là <strong>dữ liệu tổng hợp mô phỏng (<em>synthetic data</em>)</strong>, được tạo ra phục vụ mục đích kiểm thử thuật toán chất lượng dữ liệu và thống kê, không chứa thông tin người bệnh thật.</p>
+</blockquote>
+<p>Tập dữ liệu Lab 4 là mô phỏng; các tỷ lệ khuyết Lab (<code>UAS7</code> 14,0%, <code>IgE</code> 26,4% khi chạy mã với hạt giống cố định) khác với các số minh họa trong Bảng 4.2.1 và không thay thế các số liệu trong bảng.</p>
+<ul>
+<li><strong>Mục tiêu thực hành:</strong>
+<ol type="1">
+<li>Triển khai các quy tắc kiểm tra tính hợp lý sinh học (<em>Atemporal Plausibility</em>) theo khung <strong>Kahn et al.&nbsp;(2016)</strong> bằng Python để phát hiện các bản ghi lỗi tuổi (<span class="math inline">\(&lt; 0\)</span> hoặc <span class="math inline">\(&gt; 130\)</span>) và huyết áp tâm thu (<span class="math inline">\(&lt; 60\)</span> hoặc <span class="math inline">\(&gt; 250\text{ mmHg}\)</span>), sau đó chuyển đổi các giá trị vi phạm thành <code>NaN</code>.</li>
+<li>Thống kê báo cáo tỷ lệ dữ liệu khuyết (<em>Completeness Check</em>) cho từng biến số.</li>
+<li>So sánh thực nghiệm ba phương pháp xử lý dữ liệu khuyết: <strong>Listwise Deletion</strong>, <strong>Mean Imputation</strong> và <strong>MICE đúng chuẩn (<span class="math inline">\(m = 5\)</span>)</strong> kết hợp công thức gộp phương sai <strong>Rubin’s Rules</strong>.</li>
+</ol></li>
+<li><strong>Cài đặt môi trường tính toán:</strong> Yêu cầu Python <span class="math inline">\(\ge 3.10\)</span>, <code>scikit-learn</code> <span class="math inline">\(\ge 1.3\)</span> và <code>statsmodels</code> <span class="math inline">\(\ge 0.14\)</span> (xem chi tiết cấu hình tại Phụ lục <code>docs/appendices/quality-ai-lab-notes.md</code>):</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install numpy pandas scikit-learn statsmodels</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="mã-nguồn-python-thực-thi-kiểm-định-kahn-plausibility-listwise-deletion-mean-imputation-và-mice" class="level3">
+<h3 class="anchored" data-anchor-id="mã-nguồn-python-thực-thi-kiểm-định-kahn-plausibility-listwise-deletion-mean-imputation-và-mice">4.3.2. Mã nguồn Python thực thi kiểm định Kahn Plausibility, Listwise Deletion, Mean Imputation và MICE</h3>
+<p>Đoạn mã dưới đây (<code>labs/ch04_dqd_mice/quality_and_mice_lab4.py</code>) thực hiện trọn vẹn quy trình từ kiểm định tính hợp lý sinh học đến đa quy gán và gộp kết quả hồi quy tuyến tính:</p>
+<pre class="text"><code>"""
+Mô-đun thực hành Lab 4: Kiểm định Chất lượng Dữ liệu &amp; Đa quy gán MICE (Rubin's Rules)
+Sách chuyên khảo: Quản lý Dữ liệu Nghiên cứu Y sinh (Biomedical RDM)
+"""
+
+import warnings
+import numpy as np
+import pandas as pd
+from sklearn.experimental import enable_iterative_imputer  # noqa: F401
+from sklearn.impute import IterativeImputer, SimpleImputer
+import statsmodels.formula.api as smf
+
+warnings.filterwarnings("ignore")
+
+# -------------------------------------------------------------------------
+# 0. KHỞI TẠO HOẶC ĐỌC TẬP DỮ LIỆU TỔNG HỢP (SYNTHETIC DATA)
+# -------------------------------------------------------------------------
+# Nếu chưa có tệp CSV cục bộ, đoạn mã tự động sinh tập dữ liệu tổng hợp mô phỏng (N = 500)
+rng = np.random.default_rng(seed=42)
+n_samples = 500
+
+age_sim = rng.normal(loc=42, scale=14, size=n_samples).round(0)
+sys_bp_sim = rng.normal(loc=124, scale=16, size=n_samples).round(0)
+ige_sim = rng.lognormal(mean=4.8, sigma=0.7, size=n_samples).round(1)
+uas7_sim = (12.0 + 0.03 * ige_sim + 0.12 * age_sim + rng.normal(0, 5.5, n_samples)).clip(0, 42).round(1)
+
+# Cấy chủ đích một số lỗi Plausibility (Kahn Atemporal)
+age_sim[0], age_sim[1] = -5, 148
+sys_bp_sim[2], sys_bp_sim[3] = 25, 310
+
+# Cấy dữ liệu khuyết theo cơ chế MAR (xác suất khuyết phụ thuộc vào tuổi)
+mar_prob = 1 / (1 + np.exp(-(age_sim - 52) / 8))
+uas7_sim[rng.random(n_samples) &lt; (mar_prob * 0.45)] = np.nan
+ige_sim[rng.random(n_samples) &lt; 0.25] = np.nan
+
+df = pd.DataFrame({
+    "patient_id": [f"SYN-{i+1:04d}" for i in range(n_samples)],
+    "age": age_sim,
+    "sys_bp": sys_bp_sim,
+    "uas7": uas7_sim,
+    "ige_level": ige_sim,
+})
+print(f"Tổng số bản ghi nghiên cứu mô phỏng: {len(df)}")
+
+# -------------------------------------------------------------------------
+# 1. KIỂM ĐỊNH TÍNH HỢP LÝ SINH HỌC (KAHN ATEMPORAL PLAUSIBILITY)
+#    Ngưỡng tuổi hợp lệ: [0, 130]; Huyết áp tâm thu: [60, 250] mmHg
+# -------------------------------------------------------------------------
+invalid_age = df[(df["age"] &lt; 0) | (df["age"] &gt; 130)]
+invalid_bp = df[(df["sys_bp"] &lt; 60) | (df["sys_bp"] &gt; 250)]
+
+print("\n--- 1. BÁO CÁO VI PHẠM TÍNH HỢP LÝ SINH HỌC (PLAUSIBILITY) ---")
+print(f"Số bản ghi vi phạm ngưỡng tuổi (&lt; 0 hoặc &gt; 130): {len(invalid_age)}")
+print(f"Số bản ghi vi phạm huyết áp tâm thu (&lt; 60 hoặc &gt; 250): {len(invalid_bp)}")
+
+# Chuyển các giá trị phi lý thành NaN để xử lý trong quy trình quy gán
+df.loc[(df["age"] &lt; 0) | (df["age"] &gt; 130), "age"] = np.nan
+df.loc[(df["sys_bp"] &lt; 60) | (df["sys_bp"] &gt; 250), "sys_bp"] = np.nan
+
+# -------------------------------------------------------------------------
+# 2. KIỂM ĐỊNH TÍNH ĐẦY ĐỦ DỮ LIỆU (COMPLETENESS CHECK)
+# -------------------------------------------------------------------------
+print("\n--- 2. BÁO CÁO TỶ LỆ DỮ LIỆU KHUYẾT (COMPLETENESS) ---")
+missing_count = df.isnull().sum()
+missing_pct = (missing_count / len(df) * 100).round(2)
+report_df = pd.DataFrame({"So_ban_ghi_khuyet": missing_count, "Ty_le_khuyet (%)": missing_pct})
+print(report_df[report_df["So_ban_ghi_khuyet"] &gt; 0])
+
+# Chỉ chọn các biến dự báo/đo lường vào ma trận quy gán (không đưa nhãn kết cục nếu chia Train/Test)
+cols_to_impute = ["age", "sys_bp", "uas7", "ige_level"]
+df_num = df[cols_to_impute].copy()
+
+# -------------------------------------------------------------------------
+# 3. PHƯƠNG PHÁP 1: XÓA DANH SÁCH (LISTWISE DELETION / COMPLETE-CASE)
+# -------------------------------------------------------------------------
+df_listwise = df_num.dropna()
+mean_lw = df_listwise["uas7"].mean()
+sd_lw = df_listwise["uas7"].std(ddof=1)
+se_lw = sd_lw / np.sqrt(len(df_listwise))
+
+# -------------------------------------------------------------------------
+# 4. PHƯƠNG PHÁP 2: ĐIỀN GIÁ TRỊ TRUNG BÌNH (MEAN IMPUTATION)
+# -------------------------------------------------------------------------
+mean_imp = SimpleImputer(strategy="mean")
+df_mean_imp = pd.DataFrame(mean_imp.fit_transform(df_num), columns=cols_to_impute)
+mean_mi = df_mean_imp["uas7"].mean()
+sd_mi = df_mean_imp["uas7"].std(ddof=1)
+se_mi = sd_mi / np.sqrt(len(df_mean_imp))
+
+# -------------------------------------------------------------------------
+# 5. PHƯƠNG PHÁP 3: ĐA QUY GÁN MICE (m = 5) &amp; GỘP THEO RUBIN'S RULES
+# -------------------------------------------------------------------------
+M = 5
+betas = []
+variances = []
+mice_uas7_means = []
+
+for i in range(M):
+    imp = IterativeImputer(max_iter=15, sample_posterior=True, random_state=100 + i)
+    df_imp = pd.DataFrame(imp.fit_transform(df_num), columns=cols_to_impute)
+    mice_uas7_means.append(df_imp["uas7"].mean())
+
+    # Ước lượng mô hình hồi quy tuyến tính đa biến trên từng tập dữ liệu hoàn chỉnh
+    model = smf.ols("uas7 ~ ige_level + age", data=df_imp).fit()
+    betas.append(model.params.values)
+    variances.append((model.bse.values) ** 2)
+
+betas_arr = np.array(betas)
+vars_arr = np.array(variances)
+
+# Áp dụng công thức gộp Rubin's Rules (Rubin, 1987)
+Q_bar = betas_arr.mean(axis=0)            # Ước lượng tham số gộp
+U_bar = vars_arr.mean(axis=0)             # Phương sai trong từng lần quy gán (Within)
+B = betas_arr.var(axis=0, ddof=1)         # Phương sai giữa các lần quy gán (Between)
+T = U_bar + (1.0 + 1.0 / M) * B           # Tổng phương sai toàn phần
+SE_pooled = np.sqrt(T)                    # Sai số chuẩn gộp (Pooled SE)
+
+print("\n--- 3. KẾT QUẢ HỒI QUY ĐA BIẾN GỘP THEO RUBIN'S RULES (MICE, m = 5) ---")
+param_names = model.params.index.tolist()
+print(f"{'Tham số mô hình':&lt;18} {'Beta_pooled':&gt;14} {'SE_pooled':&gt;14} {'Ty_trong_B (%)':&gt;16}")
+print("-" * 64)
+for name, q, se, b_var, t_var in zip(param_names, Q_bar, SE_pooled, B, T):
+    fmi = ((1.0 + 1.0 / M) * b_var / t_var) * 100  # Tỷ trọng phương sai do dữ liệu khuyết
+    print(f"{name:&lt;18} {q:&gt;14.4f} {se:&gt;14.4f} {fmi:&gt;15.2f}%")
+
+# -------------------------------------------------------------------------
+# 6. BẢNG SO SÁNH BA CHIẾN LƯỢC XỬ LÝ DỮ LIỆU KHUYẾT
+# -------------------------------------------------------------------------
+comparison = pd.DataFrame({
+    "Phương pháp": ["Listwise Deletion", "Mean Imputation", "MICE (m = 5)"],
+    "Cỡ mẫu phân tích (N)": [len(df_listwise), len(df_mean_imp), len(df_num)],
+    "Mean UAS7": [round(mean_lw, 2), round(mean_mi, 2), round(float(np.mean(mice_uas7_means)), 2)],
+    "SD UAS7": [round(sd_lw, 2), round(sd_mi, 2), "Phản ánh qua B"],
+    "SE Mean UAS7": [round(se_lw, 3), round(se_mi, 3), "Tính từ Rubin's Rules"],
+    "Đánh giá thống kê": [
+        "Giảm cỡ mẫu mạnh; gây chệch dưới MAR/MNAR",
+        "Thu hẹp phương sai giả tạo; bóp méo tương quan",
+        "Bảo toàn cỡ mẫu và định lượng đúng bất định"
+    ]
+})
+
+print("\n--- 4. BẢNG ĐỐI CHIẾU BA CHIẾN LƯỢC XỬ LÝ DỮ LIỆU KHUYẾT ---")
+print(comparison.to_string(index=False))</code></pre>
+</section>
+<section id="checklist-tự-đánh-giá-kết-quả-thực-hành-lab-4" class="level3">
+<h3 class="anchored" data-anchor-id="checklist-tự-đánh-giá-kết-quả-thực-hành-lab-4">4.3.3. Checklist tự đánh giá kết quả thực hành Lab 4</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tiêu chí kỹ thuật</th>
+<th style="text-align: left;">Yêu cầu kiểm chứng đầu ra</th>
+<th style="text-align: center;">Trạng thái tự kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1. Kiểm định Plausibility</strong></td>
+<td style="text-align: left;">Phát hiện chính xác các bản ghi vi phạm ngưỡng tuổi (<span class="math inline">\(&lt; 0\)</span> hoặc <span class="math inline">\(&gt; 130\)</span>) và huyết áp tâm thu (<span class="math inline">\(&lt; 60\)</span> hoặc <span class="math inline">\(&gt; 250\)</span>), chuyển đổi thành giá trị <code>NaN</code> trước khi quy gán.</td>
+<td style="text-align: center;"><span class="math inline">\(\square\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2. Báo cáo Completeness</strong></td>
+<td style="text-align: left;">Thống kê đầy đủ số lượng và tỷ lệ phần trăm giá trị khuyết của từng biến số sau bước làm sạch <em>Plausibility</em>.</td>
+<td style="text-align: center;"><span class="math inline">\(\square\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3. Cơ chế lấy mẫu hậu nghiệm MICE</strong></td>
+<td style="text-align: left;">Kích hoạt <code>sample_posterior=True</code> (hoặc tương đương) qua <span class="math inline">\(m = 5\)</span> vòng lặp với các hạt giống ngẫu nhiên (<code>random_state</code>) độc lập, không chạy đơn gán 1 lần.</td>
+<td style="text-align: center;"><span class="math inline">\(\square\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4. Tính toán đúng Rubin’s Rules</strong></td>
+<td style="text-align: left;">Tính toán đầy đủ bốn đại lượng <span class="math inline">\(\bar{\theta}\)</span>, <span class="math inline">\(\bar{U}\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(T\)</span> và suy ra sai số chuẩn gộp <span class="math inline">\(\text{SE}_{\text{pooled}} = \sqrt{T}\)</span>.</td>
+<td style="text-align: center;"><span class="math inline">\(\square\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>5. Diễn giải so sánh 3 phương pháp</strong></td>
+<td style="text-align: left;">Giải thích được sự sụt giảm cỡ mẫu của <em>Listwise Deletion</em>, sự thu hẹp phương sai giả tạo của <em>Mean Imputation</em> và ý nghĩa của tỷ trọng biến thiên giữa các lần quy gán trong <em>MICE</em>.</td>
+<td style="text-align: center;"><span class="math inline">\(\square\)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study" class="level2">
+<h2 class="anchored" data-anchor-id="cạm-bẫy-thực-hành-tốt-và-hướng-mở-nâng-cao-case-study">4.4. Cạm bẫy, thực hành tốt và hướng mở <code>[Nâng cao &amp; Case Study]</code></h2>
+<section id="đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị" class="level3">
+<h3 class="anchored" data-anchor-id="đối-chiếu-6-cặp-cạm-bẫy-thường-gặp-và-thực-hành-tốt-khuyến-nghị">4.4.1. Đối chiếu 6 cặp cạm bẫy thường gặp và thực hành tốt khuyến nghị</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">STT</th>
+<th style="text-align: left;">Cạm bẫy thường gặp (<em>Pitfalls</em>)</th>
+<th style="text-align: left;">Hệ quả trong nghiên cứu y sinh</th>
+<th style="text-align: left;">Thực hành tốt khuyến nghị (<em>Best Practices</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;"><strong>Đồng nhất tỷ lệ đạt chuẩn kỹ thuật (DQD Pass Rate cao) với tính đúng đắn lâm sàng.</strong></td>
+<td style="text-align: left;">Dữ liệu đúng định dạng chuỗi/số (<code>Verification</code>) nhưng sai lệch bản chất chẩn đoán hoặc phác đồ điều trị thực tế (<code>Validation</code>).</td>
+<td style="text-align: left;">Kết hợp kiểm định tự động <strong>OHDSI DQD</strong> với kiểm toán đối chiếu hồ sơ nguồn trên mẫu ngẫu nhiên có phân tầng bởi bác sĩ chuyên khoa.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;"><strong>Sử dụng điền giá trị trung bình (<em>Mean/Median Imputation</em>) cho các biến có tỷ lệ khuyết lớn.</strong></td>
+<td style="text-align: left;">Làm triệt tiêu phương sai tự nhiên của biến, bóp méo hệ số tương quan giữa các biến và tạo ra khoảng tin cậy hẹp giả tạo.</td>
+<td style="text-align: left;">Không nên dùng Mean Imputation cho phân tích suy luận thống kê; dùng quy gán đa biến (MICE) kèm quy tắc gộp.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3</strong></td>
+<td style="text-align: left;"><strong>Chạy thuật toán quy gán trên toàn bộ tập dữ liệu trước khi chia Train/Test.</strong></td>
+<td style="text-align: left;">Gây <strong>rò rỉ dữ liệu (<em>Data Leakage</em>)</strong>, khiến mô hình học máy đạt hiệu năng cao giả tạo trên tập kiểm thử nội bộ nhưng thất bại trên dữ liệu bệnh viện khác.</td>
+<td style="text-align: left;">Tách biệt nghiêm ngặt tập Train và Test ngay từ đầu; chỉ khớp (<code>fit</code>) bộ quy gán trên tập Train và loại bỏ biến kết cục khỏi đầu vào quy gán.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4</strong></td>
+<td style="text-align: left;"><strong>Bỏ qua việc kiểm tra tính phân phối và chuyển đổi biến lệch (<em>Skewed Variables</em>) trước khi chạy MICE.</strong></td>
+<td style="text-align: left;">Các chỉ số sinh hóa có phân phối lệch phải mạnh (như nồng độ IgE, CRP, men gan) bị quy gán ra giá trị âm phi lý nếu dùng hồi quy tuyến tính chuẩn.</td>
+<td style="text-align: left;">Thực hiện biến đổi logarit (<span class="math inline">\(\log\)</span>) trước khi quy gán rồi biến đổi ngược (<span class="math inline">\(\exp\)</span>), hoặc sử dụng phương pháp <strong>Khớp trung bình dự đoán (<em>Predictive Mean Matching — PMM</em>)</strong> <span class="citation" data-cites="ref_119">(<a href="#ref-ref_119" role="doc-biblioref">Buuren 2018</a>)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>5</strong></td>
+<td style="text-align: left;"><strong>Che giấu tỷ lệ dữ liệu khuyết và giả định cơ chế khuyết khi công bố bài báo khoa học.</strong></td>
+<td style="text-align: left;">Người phản biện và độc giả không thể đánh giá mức độ tin cậy của ước lượng tham số lâm sàng.</td>
+<td style="text-align: left;">Báo cáo minh bạch tỷ lệ khuyết từng biến, lý giải cơ chế (MCAR/MAR/MNAR), số lần quy gán <span class="math inline">\(m\)</span> và kết quả phân tích độ nhạy theo chuẩn <strong>STROBE / TRIPOD</strong>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>6</strong></td>
+<td style="text-align: left;"><strong>Coi các quy tắc kiểm tra chất lượng của bộ phận CNTT là việc riêng sau khi khóa dữ liệu.</strong></td>
+<td style="text-align: left;">Phát hiện lỗi nhập liệu hàng loạt quá muộn khi bệnh nhân đã kết thúc theo dõi và không thể truy vấn lại bệnh án gốc.</td>
+<td style="text-align: left;">Thiết lập quy trình kiểm định chất lượng liên tục theo tuần/tháng ngay trong giai đoạn thu thập dữ liệu.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cầu-nối-lâm-sàng-kỹ-thuật-giải-mã-nguyên-nhân-dữ-liệu-khuyết-bằng-tri-thức-bệnh-học" class="level3 clinical-bridge">
+<h3 class="anchored" data-anchor-id="cầu-nối-lâm-sàng-kỹ-thuật-giải-mã-nguyên-nhân-dữ-liệu-khuyết-bằng-tri-thức-bệnh-học">Cầu nối Lâm sàng – Kỹ thuật: Giải mã nguyên nhân dữ liệu khuyết bằng tri thức bệnh học</h3>
+<p>Thuật toán thống kê không thể tự phân biệt chắc chắn giữa cơ chế <strong>MAR</strong> và <strong>MNAR</strong> chỉ dựa trên bảng số liệu quan sát được <span class="citation" data-cites="ref_118">(<a href="#ref-ref_118" role="doc-biblioref">Little 2019</a>)</span>. Chính <strong>Bác sĩ lâm sàng và Điều phối viên nghiên cứu</strong> là người nắm giữ chìa khóa giải mã: <em>Tại sao xét nghiệm này lại không được chỉ định cho bệnh nhân X? Tại sao bệnh nhân Y lại bỏ lỡ buổi tái khám tuần thứ 12?</em> Sự trao đổi trực tiếp giữa bác sĩ và nhà thống kê giúp lựa chọn đúng các biến phụ trợ (<em>auxiliary variables</em>) đưa vào mô hình MICE và thiết kế kịch bản phân tích độ nhạy sát thực tế lâm sàng.</p>
+</section>
+<section id="giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở" class="level3">
+<h3 class="anchored" data-anchor-id="giới-hạn-hiện-tại-và-hướng-nghiên-cứu-mở">4.4.2. Giới hạn hiện tại và hướng nghiên cứu mở</h3>
+<ol type="1">
+<li><strong>Giới hạn trong xử lý dữ liệu khuyết không ngẫu nhiên (MNAR):</strong> Khi dữ liệu rơi vào cơ chế MNAR thực sự, mọi phương pháp quy gán chuẩn đều phụ thuộc vào các giả định không thể kiểm chứng trực tiếp từ dữ liệu quan sát, đòi hỏi kinh nghiệm chuyên sâu về mô hình hóa độ nhạy (<em>Pattern-Mixture Models</em>, <em>Selection Models</em>) <span class="citation" data-cites="ref_118">(<a href="#ref-ref_118" role="doc-biblioref">Little 2019</a>)</span>.</li>
+<li><strong>Hướng nghiên cứu mở:</strong>
+<ul>
+<li><strong>Đa quy gán cho dữ liệu y sinh đa phương thức và dữ liệu dọc phức tạp:</strong> Phát triển các mô hình quy gán đa tầng (<em>Multilevel MICE</em>) và mạng nơ-ron sinh sâu (như GAIN, Diffusion Models) có khả năng bảo toàn cấu trúc tương quan thời gian và đa phương thức giữa bảng lâm sàng, tín hiệu sinh lý và hình ảnh y tế <span class="citation" data-cites="ref_119">(<a href="#ref-ref_119" role="doc-biblioref">Buuren 2018</a>)</span>.</li>
+<li><strong>Kiểm định chất lượng dữ liệu y tế theo thời gian thực (<em>Streaming Data Quality Monitoring</em>):</strong> Tích hợp các quy tắc kiểm định Kahn/DQD trực tiếp vào luồng bản tin HL7 FHIR để cảnh báo sai số ngay tại thời điểm bác sĩ nhập bệnh án điện tử.</li>
+</ul></li>
+</ol>
+</section>
+<section id="nhật-ký-cập-nhật-chương-changelog" class="level3">
+<h3 class="anchored" data-anchor-id="nhật-ký-cập-nhật-chương-changelog">4.4.3. Nhật ký cập nhật chương (<code>Changelog</code>)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Phiên bản</th>
+<th style="text-align: left;">Ngày cập nhật</th>
+<th style="text-align: left;">Tóm tắt nội dung thay đổi</th>
+<th style="text-align: left;">Người thực hiện</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>1.0.0</code></td>
+<td style="text-align: left;"><code>2026-11-26</code></td>
+<td style="text-align: left;">Bản sơ thảo 8 mục trình bày khung Kahn, Weiskopf &amp; Weng, OHDSI DQD, phân loại Rubin và Lab 4 Python MICE.</td>
+<td style="text-align: left;">TS. Hoàng Quang Huy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>2.0.0</code></td>
+<td style="text-align: left;"><code>2026-11-27</code></td>
+<td style="text-align: left;">Tái cấu trúc sang mô hình hình cây 2 tầng (<code>[Cơ sở]</code> và <code>[Nâng cao &amp; Case Study]</code>); chuẩn hóa đánh số phân cấp thập phân gắn tiền tố số chương (<code>4.1.</code>, <code>4.1.1.</code>); chuyển sơ đồ ASCII sang <code>mermaid</code> (<code>Hình 4.1</code>, <code>Hình 4.2</code>); sửa khóa <code>[@ref_125]</code> về <em>The Book of OHDSI</em> (2021); bổ sung phân tích rò rỉ dữ liệu trong MICE, 6 cặp Cạm bẫy – Thực hành tốt và các sách nền tảng <code>[@ref_118]</code>, <code>[@ref_119]</code>, <code>[@ref_123]</code>.</td>
+<td style="text-align: left;">TS. Hoàng Quang Huy</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tổng-kết-thảo-luận-và-thuật-ngữ-mới" class="level2">
+<h2 class="anchored" data-anchor-id="tổng-kết-thảo-luận-và-thuật-ngữ-mới">4.5. Tổng kết, thảo luận và thuật ngữ mới</h2>
+<section id="tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-4" class="level3">
+<h3 class="anchored" data-anchor-id="tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-4">4.5.1. Tóm tắt các luận điểm cốt lõi của Chương 4</h3>
+<ol type="1">
+<li><strong>Đánh giá chất lượng dữ liệu EHR đòi hỏi tiếp cận đa chiều:</strong> Kết hợp 5 chiều của Weiskopf &amp; Weng (<em>Completeness, Correctness, Concordance, Plausibility, Currency</em>) và khung hài hòa 3 trục của Kahn et al.&nbsp;(<em>Plausibility, Conformance, Completeness</em>), phân tách rõ giữa xác minh kỹ thuật (<em>Verification</em>) và thẩm định lâm sàng (<em>Validation</em>) <span class="citation" data-cites="ref_028 ref_030">(<a href="#ref-ref_028" role="doc-biblioref">Weiskopf 2013</a>; <a href="#ref-ref_030" role="doc-biblioref">Kahn 2016</a>)</span>.</li>
+<li><strong>Câu hỏi đầu tiên khi đối diện với dữ liệu khuyết là <em>“Vì sao dữ liệu bị khuyết?”</em> chứ không phải <em>“Điền giá trị gì vào?”</em>:</strong> Việc phân định chính xác ba cơ chế <strong>MCAR</strong>, <strong>MAR</strong> và <strong>MNAR</strong> quyết định tính hợp lệ của toàn bộ suy luận thống kê phía sau <span class="citation" data-cites="ref_031 ref_118">(<a href="#ref-ref_031" role="doc-biblioref">Rubin 1976</a>; <a href="#ref-ref_118" role="doc-biblioref">Little 2019</a>)</span>.</li>
+<li><strong>MICE là quy trình 3 pha (<em>Imputation <span class="math inline">\(\rightarrow\)</span> Analysis <span class="math inline">\(\rightarrow\)</span> Pooling</em>) chứ không phải phép điền đơn lẻ:</strong> Công thức gộp <strong>Rubin’s Rules</strong> định lượng chính xác tổng phương sai <span class="math inline">\(T = \bar{U} + (1 + 1/m)B\)</span>, bảo đảm sai số chuẩn phản ánh trung thực độ bất định của dữ liệu khuyết <span class="citation" data-cites="ref_032 ref_119">(<a href="#ref-ref_032" role="doc-biblioref">Sterne 2009</a>; <a href="#ref-ref_119" role="doc-biblioref">Buuren 2018</a>)</span>.</li>
+<li><strong>Dữ liệu khuyết không ngẫu nhiên (MNAR) được khuyến cáo đi kèm Phân tích độ nhạy (<em>Sensitivity Analysis</em>)</strong> nhằm đánh giá tính vững của kết luận nghiên cứu trước các giả định thiên lệch khác nhau.</li>
+</ol>
+</section>
+<section id="câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao" class="level3">
+<h3 class="anchored" data-anchor-id="câu-hỏi-thảo-luận-và-bài-tập-tình-huống-nâng-cao">4.5.2. Câu hỏi thảo luận và bài tập tình huống nâng cao</h3>
+<ol type="1">
+<li><strong>Câu hỏi thảo luận 1 (Phản biện phương pháp phân tích ca hoàn chỉnh):</strong> Một nghiên cứu viên lập luận rằng: <em>“Để bảo đảm tính khách quan tuyệt đối, tôi chỉ phân tích những bệnh nhân có đầy đủ 100% số liệu (Complete-Case Analysis) vì cách làm này không tự ý sinh thêm giá trị nhân tạo”</em>. Dựa trên lý thuyết của Rubin (1976) <span class="citation" data-cites="ref_031">(<a href="#ref-ref_031" role="doc-biblioref">Rubin 1976</a>)</span> và Sterne et al.&nbsp;(2009) <span class="citation" data-cites="ref_032">(<a href="#ref-ref_032" role="doc-biblioref">Sterne 2009</a>)</span>, hãy phân tích những sai lầm thống kê của lập luận này khi cơ chế khuyết là MAR hoặc MNAR.</li>
+<li><strong>Câu hỏi thảo luận 2 (Giới hạn của kiểm định tự động DQD):</strong> Một kho dữ liệu OMOP CDM đạt tỷ lệ vượt qua kiểm định tự động <strong>OHDSI DQD Pass Rate = 98,5%</strong>. Liệu con số này có cho phép khẳng định tập dữ liệu đã hoàn toàn chính xác về mặt lâm sàng hay không? Hãy phân biệt rõ phạm vi của <em>Verification</em> và <em>Validation</em> trong tình huống này.</li>
+<li><strong>Bài tập tình huống nâng cao (Kiểm toán cơ chế dữ liệu khuyết đa trung tâm):</strong> Trong một nghiên cứu sổ bộ đánh giá chất lượng cuộc sống (thang điểm <strong>DLQI</strong>) ở bệnh nhân mày đay mạn tính kháng trị tại 3 bệnh viện, tỷ lệ khuyết biến số DLQI tại tháng thứ 6 lên tới <span class="math inline">\(45\%\)</span>:
+<ul>
+<li><em>Bệnh viện A:</em> Điều dưỡng chủ động nhắc bệnh nhân hoàn thành phiếu trước giờ khám <span class="math inline">\(\rightarrow\)</span> Tỷ lệ khuyết <span class="math inline">\(10\%\)</span>.</li>
+<li><em>Bệnh viện B:</em> Đặt phiếu khảo sát tự nguyện tại quầy tiếp đón <span class="math inline">\(\rightarrow\)</span> Tỷ lệ khuyết <span class="math inline">\(50\%\)</span>.</li>
+<li><em>Bệnh viện C:</em> Bác sĩ chỉ phát phiếu cho bệnh nhân còn triệu chứng nặng, không phát phiếu cho bệnh nhân đã thuyên giảm hoàn toàn <span class="math inline">\(\rightarrow\)</span> Tỷ lệ khuyết <span class="math inline">\(75\%\)</span> (số minh họa). Dưới góc độ <em>Data Steward</em> và chuyên gia thống kê sinh học, hãy phân tích cơ chế khuyết (MCAR, MAR, MNAR) tại từng bệnh viện, giải thích rủi ro khi gộp chung dữ liệu thô của 3 cơ sở và đề xuất chiến lược xử lý kèm phân tích độ nhạy phù hợp.</li>
+</ul></li>
+</ol>
+</section>
+<section id="bảng-thuật-ngữ-mới-của-chương" class="level3">
+<h3 class="anchored" data-anchor-id="bảng-thuật-ngữ-mới-của-chương">4.5.3. Bảng thuật ngữ mới của chương</h3>
+<p><em>(Đồng bộ với cơ sở dữ liệu thuật ngữ chuẩn <code>editorial/glossary.yml</code>)</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Thuật ngữ tiếng Việt</th>
+<th style="text-align: left;">Thuật ngữ tiếng Anh</th>
+<th style="text-align: center;">Viết tắt</th>
+<th style="text-align: center;">Phân tầng</th>
+<th style="text-align: left;">Định nghĩa chuẩn hóa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Tính hợp lý sinh học dữ liệu</strong></td>
+<td style="text-align: left;">Data Plausibility</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Mức độ phù hợp của giá trị dữ liệu với các quy luật sinh lý, giải phẫu, trình tự thời gian và tương quan y học thực tế.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Tính tuân thủ cấu trúc dữ liệu</strong></td>
+<td style="text-align: left;">Data Conformance</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Mức độ đáp ứng của dữ liệu đối với các quy tắc định dạng, kiểu dữ liệu, toàn vẹn khóa quan hệ và bộ từ vựng chuẩn quy định.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Khuyết hoàn toàn ngẫu nhiên</strong></td>
+<td style="text-align: left;">Missing Completely At Random</td>
+<td style="text-align: center;">MCAR</td>
+<td style="text-align: center;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Cơ chế dữ liệu khuyết trong đó xác suất khuyết độc lập hoàn toàn với cả biến đã quan sát lẫn giá trị bị khuyết.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Khuyết ngẫu nhiên có điều kiện</strong></td>
+<td style="text-align: left;">Missing At Random</td>
+<td style="text-align: center;">MAR</td>
+<td style="text-align: center;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Cơ chế dữ liệu khuyết trong đó xác suất khuyết phụ thuộc vào các biến đã quan sát được trong hồ sơ nhưng độc lập với chính giá trị bị khuyết sau khi kiểm soát biến quan sát.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Khuyết không ngẫu nhiên</strong></td>
+<td style="text-align: left;">Missing Not At Random</td>
+<td style="text-align: center;">MNAR</td>
+<td style="text-align: center;"><code>[Cơ sở]</code></td>
+<td style="text-align: left;">Cơ chế dữ liệu khuyết trong đó xác suất khuyết phụ thuộc trực tiếp vào chính giá trị không quan sát được của biến bị khuyết.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Đa quy gán theo chuỗi phương trình</strong></td>
+<td style="text-align: left;">Multiple Imputation by Chained Equations</td>
+<td style="text-align: center;">MICE</td>
+<td style="text-align: center;"><code>[Nâng cao]</code></td>
+<td style="text-align: left;">Kỹ thuật thống kê tạo ra <span class="math inline">\(m\)</span> bộ dữ liệu hoàn chỉnh bằng lấy mẫu hồi quy có điều kiện lặp lại, sau đó phân tích độc lập và gộp kết quả theo quy tắc Rubin.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tài-liệu-tham-khảo" class="level2">
+<h2 class="anchored" data-anchor-id="tài-liệu-tham-khảo">Tài liệu tham khảo</h2>
+<ul>
+<li><code>[@ref_125]</code> Observational Health Data Sciences and Informatics (OHDSI). (2021). <em>The Book of OHDSI</em>. OHDSI. https://ohdsi.github.io/TheBookOfOhdsi/</li>
+<li><code>[@ref_028]</code> Weiskopf, N. G., &amp; Weng, C. (2013). Methods and dimensions of electronic health record data quality assessment: Enabling reuse for clinical research. <em>Journal of the American Medical Informatics Association</em>, 20(1), 144–151. https://doi.org/10.1136/amiajnl-2011-000681</li>
+<li><code>[@ref_030]</code> Kahn, M. G., Callahan, T. J., Barnard, J., Bauck, A. E., Brown, J., Davidson, B. N., Estiri, H., Goerg, C., Holve, E., Johnson, S. G., Liaw, S.-T., Hamilton-Lopez, M., Meeker, D., Ong, T. C., Ryan, P., Shang, N., Weiskopf, N. G., Weng, C., Zozus, M. N., &amp; Schilling, L. (2016). A harmonized data quality assessment terminology and framework for the secondary use of electronic health record data. <em>eGEMs (Generating Evidence &amp; Methods to Improve Patient Outcomes)</em>, 4(1), 1244. https://doi.org/10.13063/2327-9214.1244 <code>[CẦN KIỂM CHỨNG: ref_030 đang BIB_PENDING trong references.bib]</code></li>
+<li><code>[@ref_031]</code> Rubin, D. B. (1976). Inference and missing data. <em>Biometrika</em>, 63(3), 581–592. https://doi.org/10.1093/biomet/63.3.581</li>
+<li><code>[@ref_032]</code> Sterne, J. A. C., White, I. R., Carlin, J. B., Spratt, M., Royston, P., Kenward, M. G., Wood, A. M., &amp; Carpenter, J. R. (2009). Multiple imputation for missing data in epidemiological and clinical research: Potential and pitfalls. <em>BMJ</em>, 338, b2393. https://doi.org/10.1136/bmj.b2393</li>
+<li><code>[@ref_033]</code> Baker, M. (2016). 1,500 scientists lift the lid on reproducibility. <em>Nature</em>, 533(7604), 452–454. https://doi.org/10.1038/533452a</li>
+<li><code>[@ref_038]</code> Hripcsak, G., Duke, J. D., Shah, N. H., Reich, C. G., Huser, V., Schuemie, M. J., Suchard, M. A., Park, R. W., Wong, I. C. K., Rijnbeek, P. R., van der Lei, J., Pratt, N., Norén, G. N., Li, Y.-C., Stang, P. E., Madigan, D., &amp; Ryan, P. B. (2015). Observational Health Data Sciences and Informatics (OHDSI): Opportunities for observational researchers. <em>Studies in Health Technology and Informatics</em>, 216, 574–578.</li>
+<li><code>[@ref_118]</code> Little, R. J. A., &amp; Rubin, D. B. (2019). <em>Statistical Analysis with Missing Data</em> (3rd ed.). John Wiley &amp; Sons. https://doi.org/10.1002/9781119482260</li>
+<li><code>[@ref_119]</code> van Buuren, S. (2018). <em>Flexible Imputation of Missing Data</em> (2nd ed.). Chapman and Hall/CRC. https://stefvanbuuren.name/fimd/</li>
+<li><code>[@ref_123]</code> MIT Critical Data. (Ed.). (2016). <em>Secondary Analysis of Electronic Health Records</em>. Springer. https://doi.org/10.1007/978-3-319-43742-2</li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ref_033" class="csl-entry" role="listitem">
+Baker, M. 2016. <span>“1,500 scientists lift the lid on reproducibility”</span>. <em>Nature</em> 533: 452–54. <a href="https://doi.org/10.1038/533452a">https://doi.org/10.1038/533452a</a>.
+</div>
+<div id="ref-ref_119" class="csl-entry" role="listitem">
+Buuren, S. van. 2018. <em>Flexible Imputation of Missing Data</em>. 2nd a.b. Chapman; Hall/CRC. <a href="https://doi.org/10.1201/9780429492259">https://doi.org/10.1201/9780429492259</a>.
+</div>
+<div id="ref-ref_123" class="csl-entry" role="listitem">
+Data, MIT Critical. 2016. <em>Secondary Analysis of Electronic Health Records</em>. Springer. <a href="https://doi.org/10.1007/978-3-319-43742-2">https://doi.org/10.1007/978-3-319-43742-2</a>.
+</div>
+<div id="ref-ref_038" class="csl-entry" role="listitem">
+Hripcsak, Duke, G. 2015. <span>“Observational Health Data Sciences and Informatics (OHDSI): Opportunities for observational researchers”</span>. <em>Studies in Health Technology and Informatics</em> 216: 574–78. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4815923/">https://pmc.ncbi.nlm.nih.gov/articles/PMC4815923/</a>.
+</div>
+<div id="ref-ref_030" class="csl-entry" role="listitem">
+Kahn, Callahan, M. G. 2016. <span>“A harmonized data quality assessment terminology and framework for the secondary use of electronic health record data”</span>. <em>eGEMs</em> 4: 1244. <a href="https://doi.org/10.13063/2327-9214.1244">https://doi.org/10.13063/2327-9214.1244</a>.
+</div>
+<div id="ref-ref_118" class="csl-entry" role="listitem">
+Little, &amp; Rubin, R. J. A. 2019. <em>Statistical Analysis with Missing Data</em>. 3rd a.b. John Wiley &amp; Sons. <a href="https://doi.org/10.1002/9781119482260">https://doi.org/10.1002/9781119482260</a>.
+</div>
+<div id="ref-ref_031" class="csl-entry" role="listitem">
+Rubin, D. B. 1976. <span>“Inference and missing data”</span>. <em>Biometrika</em> 63: 581–92. <a href="https://doi.org/10.1093/biomet/63.3.581">https://doi.org/10.1093/biomet/63.3.581</a>.
+</div>
+<div id="ref-ref_125" class="csl-entry" role="listitem">
+Sciences, Observational Health Data, và Informatics (OHDSI). 2021. <em>The Book of OHDSI: Observational Health Data Sciences and Informatics</em>. OHDSI. <a href="https://ohdsi.github.io/TheBookOfOhdsi/">https://ohdsi.github.io/TheBookOfOhdsi/</a>.
+</div>
+<div id="ref-ref_032" class="csl-entry" role="listitem">
+Sterne, White, J. A. C. 2009. <span>“Multiple imputation for missing data in epidemiological and clinical research: Potential and pitfalls”</span>. <em>BMJ</em> 338: b2393. <a href="https://doi.org/10.1136/bmj.b2393">https://doi.org/10.1136/bmj.b2393</a>.
+</div>
+<div id="ref-ref_028" class="csl-entry" role="listitem">
+Weiskopf, &amp; Weng, N. G. 2013. <span>“Methods and dimensions of electronic health record data quality assessment: Enabling reuse for clinical research”</span>. <em>Journal of the American Medical Informatics Association</em> 20: 144–51. <a href="https://doi.org/10.1136/amiajnl-2011-000681">https://doi.org/10.1136/amiajnl-2011-000681</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../docs/chapters/ch03_standards_cdisc_fhir_omop.html" class="pagination-link" aria-label="Chuẩn hóa dữ liệu y tế quốc tế: CDISC, HL7 FHIR và OMOP CDM (OHDSI)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Chuẩn hóa dữ liệu y tế quốc tế: CDISC, HL7 FHIR và OMOP CDM (OHDSI)</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../docs/chapters/ch05_privacy_and_deidentification.html" class="pagination-link" aria-label="Bảo mật dữ liệu y tế và khử định danh (De-identification)">
+        <span class="nav-page-text"><span class="chapter-title">Bảo mật dữ liệu y tế và khử định danh (De-identification)</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

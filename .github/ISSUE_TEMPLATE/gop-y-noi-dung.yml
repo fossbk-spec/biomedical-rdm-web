@@ -1,0 +1,39 @@
+name: Góp ý nội dung
+description: Báo lỗi hoặc đề xuất cải thiện cho một chương hay mục.
+title: "[Góp ý] "
+labels: ["content-review"]
+body:
+  - type: input
+    id: chapter
+    attributes:
+      label: Chương và mục
+      description: Ghi số chương, tiêu đề mục và liên kết nếu có.
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Loại góp ý
+      options:
+        - Sai khoa học
+        - Thiếu nguồn
+        - Nói quá
+        - Diễn đạt
+        - Khác
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: Nội dung góp ý
+      description: Mô tả chính xác vấn đề và đề xuất sửa nếu có.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Nguồn đề xuất
+  - type: textarea
+    id: conflict
+    attributes:
+      label: Xung đột lợi ích hoặc ghi chú
