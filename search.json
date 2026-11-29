@@ -1024,7 +1024,7 @@
     "href": "docs/appendices/privacy-lab-notes.html#kết-quả-chạy-thử",
     "title": "Ghi chú Lab 5: khử định danh minh họa",
     "section": "Kết quả chạy thử",
-    "text": "Kết quả chạy thử\nLệnh chạy trong thư mục tạm ngoài repository:\npython C:\\Antigravity\\RDM\\lab5_brief11_runner.py\nKết quả:\nk=1\ngaps_preserved=True\n\nMã thoát: 0.\nk tính được trên (gender, age_group, city): 1.\nKiểm khoảng cách thời gian bảo toàn: True.\nDữ liệu được dùng chỉ là dữ liệu tổng hợp; kết quả không chứng minh Safe Harbor.",
+    "text": "Kết quả chạy thử\nLệnh chạy trong thư mục tạm ngoài repository:\npython lab5_brief11_runner.py\nKết quả:\nk=1\ngaps_preserved=True\n\nMã thoát: 0.\nk tính được trên (gender, age_group, city): 1.\nKiểm khoảng cách thời gian bảo toàn: True.\nDữ liệu được dùng chỉ là dữ liệu tổng hợp; kết quả không chứng minh Safe Harbor.",
     "crumbs": [
       "<span class='chapter-number'>16</span>  <span class='chapter-title'>Ghi chú Lab 5: khử định danh minh họa</span>"
     ]
