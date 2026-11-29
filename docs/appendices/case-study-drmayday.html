@@ -232,6 +232,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#bối-cảnh-dự-án-thật" id="toc-bối-cảnh-dự-án-thật" class="nav-link active" data-scroll-target="#bối-cảnh-dự-án-thật">1. Bối cảnh dự án thật</a></li>
   <li><a href="#vòng-đời-7-giai-đoạn-áp-vào-một-dự-án-thật" id="toc-vòng-đời-7-giai-đoạn-áp-vào-một-dự-án-thật" class="nav-link" data-scroll-target="#vòng-đời-7-giai-đoạn-áp-vào-một-dự-án-thật">2. Vòng đời 7 giai đoạn, áp vào một dự án thật</a></li>
   <li><a href="#sơ-đồ-workflow-8-chặng-từ-trang-pipeline-dữ-liệu-drmayday" id="toc-sơ-đồ-workflow-8-chặng-từ-trang-pipeline-dữ-liệu-drmayday" class="nav-link" data-scroll-target="#sơ-đồ-workflow-8-chặng-từ-trang-pipeline-dữ-liệu-drmayday">3. Sơ đồ workflow 8 chặng (từ trang Pipeline dữ liệu DrMayDay)</a></li>
+  <li><a href="#bis.-từ-data-dictionary-đến-lược-đồ-có-kiểm-chứng" id="toc-bis.-từ-data-dictionary-đến-lược-đồ-có-kiểm-chứng" class="nav-link" data-scroll-target="#bis.-từ-data-dictionary-đến-lược-đồ-có-kiểm-chứng">3 bis. Từ Data Dictionary đến lược đồ có kiểm chứng</a></li>
   <li><a href="#thu-thập-4-luồng-sop-chụp-ảnh-gán-nhãn-mù-đôi" id="toc-thu-thập-4-luồng-sop-chụp-ảnh-gán-nhãn-mù-đôi" class="nav-link" data-scroll-target="#thu-thập-4-luồng-sop-chụp-ảnh-gán-nhãn-mù-đôi">4. Thu thập: 4 luồng, SOP chụp ảnh, gán nhãn mù đôi</a>
   <ul class="collapse">
   <li><a href="#thu-thập-theo-4-luồng-data-dictionary-v2.0" id="toc-thu-thập-theo-4-luồng-data-dictionary-v2.0" class="nav-link" data-scroll-target="#thu-thập-theo-4-luồng-data-dictionary-v2.0">4.1. Thu thập theo 4 luồng (Data Dictionary v2.0)</a></li>
@@ -287,12 +288,12 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Loại tài liệu:</strong> phụ lục case study cho sách RDM y sinh (repo <code>fossbk-spec/biomedical-rdm</code>). <strong>Vị trí đề xuất trong repo:</strong> <code>docs/appendices/case-study-drmayday.md</code> (phụ lục riêng, không đổi số chương). <strong>Phiên bản:</strong> v2 — ngày 25/11/2026 (v1 ngày 21/11/2026 là file <code>rdm-case-study-drmayday-workflow.md</code>, chỉ nằm local). <strong>Ngày chốt nội dung (content freeze):</strong> 25/11/2026. Rà soát 6 tháng/lần theo quy tắc của sách. <strong>Trạng thái:</strong> Bản v2 đã nằm trên <code>main</code>; chưa qua reviewer ngoài (pháp lý, nghiên cứu lâm sàng); liên kết chéo từ các chương chưa thêm. <strong>Quyết định liên quan:</strong> Ben chốt 25/11/2026 — phụ lục riêng, case study thật (không ẩn danh); các chương ch02–ch07 và capstone ch07 vẫn giữ tình huống giả định theo quyết định 22/11/2026. <strong>Đồng ý công khai: đã có</strong> (Ben xác nhận 25/11/2026 — chủ nhiệm đề tài / bệnh viện đã đồng ý đăng case study dùng tên dự án và bệnh viện thật). Phạm vi số liệu: bản v2 này dùng phạm vi chi tiết (số liệu vận hành từ DMP v1.1 và trang Pipeline); Ben có thể yêu cầu gọn lại thành khung 7 giai đoạn.</p>
+<p><strong>Loại tài liệu:</strong> phụ lục case study cho sách RDM y sinh (repo <code>fossbk-spec/biomedical-rdm</code>). <strong>Vị trí đề xuất trong repo:</strong> <code>docs/appendices/case-study-drmayday.md</code> (phụ lục riêng, không đổi số chương). <strong>Phiên bản:</strong> v3.0 — ngày 29/11/2026 (bản v2.1 lưu tại <code>archive/appendices/case-study-drmayday_20261129_v2.1.md</code>). <strong>Ngày chốt nội dung (content freeze):</strong> 29/11/2026. Rà soát 6 tháng/lần theo quy tắc của sách. <strong>Trạng thái:</strong> Bản v3.0 bổ sung kết quả kiểm chứng kỹ thuật đến 29/11/2026; chưa có xác nhận bằng văn bản về ERD và chưa qua reviewer ngoài (pháp lý, nghiên cứu lâm sàng). <strong>Quyết định liên quan:</strong> Ben chốt 25/11/2026 — phụ lục riêng, case study thật (không ẩn danh); các chương ch02–ch07 và capstone ch07 vẫn giữ tình huống giả định theo quyết định 22/11/2026. <strong>Đồng ý công khai: đã có</strong> (Ben xác nhận 25/11/2026 — chủ nhiệm đề tài / bệnh viện đã đồng ý đăng case study dùng tên dự án và bệnh viện thật). Phạm vi v3.0: mô tả cách làm và một số ví dụ bảng, không liệt kê toàn bộ bảng hoặc đưa sơ đồ ERD.</p>
 <blockquote class="blockquote">
-<p><strong>Nguyên tắc an toàn của case study này:</strong> chỉ dùng tài liệu và số liệu tổng hợp đã công bố trong kế hoạch/thuyết minh/DMP của dự án. <strong>Không có dữ liệu bệnh nhân thật nào</strong> trong case study; mọi ví dụ bản ghi đều là giả lập và ghi rõ như vậy. Học viên làm việc với case study này không bao giờ chạm vào dữ liệu thật của dự án. Repo <code>fossbk-spec/drmayday</code> là private — case study phải <strong>tự chứa đầy đủ</strong> nội dung cần thiết, không yêu cầu học viên truy cập repo đó.</p>
+<p><strong>Nguyên tắc an toàn của case study này:</strong> chỉ dùng tài liệu và số liệu tổng hợp đã kiểm chứng của dự án. <strong>Không có dữ liệu bệnh nhân thật nào</strong> trong case study; mọi ví dụ bản ghi đều là giả lập và ghi rõ như vậy. Học viên làm việc với case study này không bao giờ chạm vào dữ liệu thật của dự án. Repo <code>fossbk-spec/drmayday</code> là private — case study phải <strong>tự chứa đầy đủ</strong> nội dung cần thiết, không yêu cầu học viên truy cập repo đó.</p>
 </blockquote>
 <blockquote class="blockquote">
-<p><strong>Quy tắc tách nội dung cố định / cập nhật (theo sách):</strong> thân phụ lục chỉ giữ khái niệm và phương pháp ổn định. Mọi con số, ngày tháng, phiên bản chuẩn, tên công cụ và trạng thái dự án nằm trong các bảng có ghi “Ngày chốt: 25/11/2026” — khi dự án sang giai đoạn mới, chỉ cập nhật các bảng đó (một PR riêng cho mỗi lần cập nhật), không viết lại thân chương.</p>
+<p><strong>Quy tắc tách nội dung cố định / cập nhật (theo sách):</strong> thân phụ lục giữ khái niệm và phương pháp ổn định; dữ kiện vận hành mới trong §3 bis và bảng nguồn §11 chốt ngày 29/11/2026. Khi dự án sang giai đoạn mới, cập nhật các dữ kiện có ngày chốt bằng một PR riêng, không viết lại phần phương pháp.</p>
 </blockquote>
 <section id="bối-cảnh-dự-án-thật" class="level2">
 <h2 class="anchored" data-anchor-id="bối-cảnh-dự-án-thật">1. Bối cảnh dự án thật</h2>
@@ -313,7 +314,7 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>Hồ sơ bệnh án mày đay (183 biến, Data Dictionary v2.0, 16 phân nhóm)</td>
+<td>Hồ sơ bệnh án mày đay (183 biến, Data Dictionary v2.0, 19 nhóm; tiêu đề nguồn ghi 16)</td>
 <td>Mục tiêu ≥ 1.000 hồ sơ</td>
 <td>P2A, P2B, P7, P2</td>
 </tr>
@@ -344,8 +345,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p><strong>Điểm mạnh về RDM (đã có, kiểm chứng 21–22/11/2026):</strong> - <strong>Data Dictionary v2.0</strong> (ban hành 04/09/2026): 183 biến chuẩn hóa, kiểu dữ liệu, danh mục đóng, nguồn thu thập; phân luồng 4 nguồn (HIS 30 biến, app bệnh nhân 44 biến, hệ thống tự sinh 2 biến, bác sĩ nhập 107 biến). - <strong>Kiến trúc giả danh hóa (pseudonymisation):</strong> giả danh bằng <code>patient_uuid</code> (UUIDv4); bảng ánh xạ mã hóa AES-256, lưu độc quyền trên máy chủ cục bộ tại bệnh viện; dữ liệu huấn luyện AI loại bỏ hoàn toàn trường định danh cấp 1; mọi sự kiện có <code>encounter_id</code> + timestamp ISO 8601 UTC. <em>(Sửa ở v2: bản v1 gọi đây là “Zero-PII” — gọi như vậy là sai. Dùng mã giả danh + bảng ánh xạ chính là giả danh hóa, không phải zero-PII. Xem §7, lỗi 3.)</em> - <strong>Rule engine thật:</strong> 52/52 tests pass — dữ liệu kiểm thử có thật, không phải Projected. - <strong>Kế hoạch xuất bản rõ ràng:</strong> 10 bài (P1, P2, P2A, P2B, P3, P4, P5, P6, P7, P8), thứ tự nộp đề xuất P8 → P1 → P2A/P2B → P3 → P7 → P2 → P5 → P4 → P6. - <strong>DMP v1.1 (mới ở v2):</strong> bản thảo DMP theo mẫu NIH 2026 (7 yếu tố), bổ sung Phần III vận hành chi tiết — thu thập 4 luồng, SOP chụp ảnh + gán nhãn, PROMs, dataset theo từng mô hình, QC trước huấn luyện. Bản thảo, chờ duyệt trước khi khép GĐ1.</p>
-<p><strong>Điểm yếu về RDM (Ngày chốt: 25/11/2026 — đây chính là nội dung case study):</strong> - <strong>Chưa chốt CSDL/ERD và docker-compose</strong>; <code>data/raw</code> và <code>data/processed</code> chưa có dữ liệu; <code>docs/reports</code> (BC-01–BC-12) và <code>docs/sop</code> còn trống. - <strong>App/Web v1.0 chưa có code trong repo</strong> — kênh thu thập dữ liệu chính chưa tồn tại. - <strong>Số quyết định IRB chưa có</strong> — IRB đã duyệt nhưng số quyết định vẫn [TODO]; bài báo P1 không nộp được nếu thiếu. <strong>Không tuyển bệnh nhân GĐ2 khi chưa có số này.</strong> - <strong>Ngưỡng Tier 1/2 và Bảng 7 WAO chưa được Hội đồng lâm sàng xác nhận</strong> — cổng an toàn lâm sàng chưa khóa. - <strong>Căn cứ pháp lý lỗi thời trong chính tài liệu của dự án:</strong> README §4 và Data Dictionary v2.0 đều trích <strong>Nghị định 13/2023/NĐ-CP</strong> — nghị định này hết hiệu lực từ 01/01/2026 (Nghị định 356/2025, Điều 42 khoản 2), thay bằng Luật 91/2025 + Nghị định 356/2025. Data Dictionary còn trích EAACI 2021 / WAO 2020 làm chuẩn kỹ thuật trong khi một bản cập nhật quốc tế năm 2026 đã công bố (phần nội dung điều trị cần đối chiếu toàn văn — xem §11) <code>[CẦN KIỂM CHỨNG]</code>. - <strong>Chưa có DPIA, chưa có quy trình hủy dữ liệu, chưa có data availability statement cho các bài báo.</strong> (SOP chụp ảnh/gán nhãn đã có bản thảo trong DMP v1.1 — mới ở v2.) - <strong>Rủi ro PII trong SOP chụp ảnh:</strong> README mô tả bệnh nhân chụp ảnh sẩn phù “có vật đối chuẩn kích thước (thước kẻ/thẻ CCCD)” — chụp thẻ CCCD làm vật đối chuẩn là <strong>rủi ro lộ PII nghiêm trọng</strong> (số CCCD, ảnh chân dung trên thẻ). SOP phải quy định chỉ dùng thước kẻ/thẻ màu chuẩn, <strong>tuyệt đối không dùng CCCD</strong>. (Xem §4.)</p>
+<p><strong>Điểm mạnh về RDM (dữ kiện mới chốt 29/11/2026):</strong> - <strong>Data Dictionary v2.0</strong> (ban hành 04/09/2026): 183 biến chuẩn hóa, kiểu dữ liệu, danh mục đóng, nguồn thu thập; 19 nhóm (tiêu đề nguồn ghi 16). Phân luồng 4 nguồn (HIS 30 biến, app bệnh nhân 44 biến, hệ thống tự sinh 2 biến, bác sĩ nhập 107 biến) theo tiêu đề nguồn, chưa kiểm lại vì bảng nguồn chỉ có đủ cột ở STT 1–48. - <strong>Mô hình dữ liệu có kiểm chứng kỹ thuật (29/11/2026):</strong> sáu migration tạo 36 bảng trong bốn schema; sổ migration kiểm checksum và CI chạy trên PostgreSQL thật. ERD v0.1 đã được người điều phối dự án báo là đã duyệt, còn chờ xác nhận bằng văn bản và ý kiến lâm sàng của bác sĩ. - <strong>Kiến trúc giả danh hóa (pseudonymisation):</strong> giả danh bằng <code>patient_uuid</code> (UUIDv4); bảng ánh xạ mã hóa AES-256, lưu độc quyền trên máy chủ cục bộ tại bệnh viện; dữ liệu huấn luyện AI loại bỏ hoàn toàn trường định danh cấp 1; mọi sự kiện có <code>encounter_id</code> + timestamp ISO 8601 UTC. <em>(Sửa ở v2: bản v1 gọi đây là “Zero-PII” — gọi như vậy là sai. Dùng mã giả danh + bảng ánh xạ chính là giả danh hóa, không phải zero-PII. Xem §7, lỗi 3.)</em> - <strong>Rule engine thật:</strong> 52/52 tests pass — dữ liệu kiểm thử có thật, không phải Projected. - <strong>Kế hoạch xuất bản rõ ràng:</strong> 10 bài (P1, P2, P2A, P2B, P3, P4, P5, P6, P7, P8), thứ tự nộp đề xuất P8 → P1 → P2A/P2B → P3 → P7 → P2 → P5 → P4 → P6. - <strong>DMP v1.1 (mới ở v2):</strong> bản thảo DMP theo mẫu NIH 2026 (7 yếu tố), bổ sung Phần III vận hành chi tiết — thu thập 4 luồng, SOP chụp ảnh + gán nhãn, PROMs, dataset theo từng mô hình, QC trước huấn luyện. Bản thảo, chờ duyệt trước khi khép GĐ1.</p>
+<p><strong>Điểm yếu về RDM (mục CSDL/ERD chốt 29/11/2026; các mục còn lại giữ mốc 25/11/2026):</strong> - <strong>CSDL/ERD đã dựng mô hình v0.1 và migration, chưa chốt phê duyệt:</strong> người điều phối dự án báo đã duyệt ERD ngày 28/11/2026 nhưng chưa có xác nhận bằng văn bản của chủ nhiệm và bác sĩ; docker-compose của ứng dụng chưa chốt, hiện chỉ có cấu hình MinIO để phát triển cục bộ; <code>data/raw</code> và <code>data/processed</code> chưa có dữ liệu; <code>docs/reports</code> (BC-01–BC-12) và <code>docs/sop</code> còn trống. - <strong>App/Web v1.0 chưa có code trong repo</strong> — kênh thu thập dữ liệu chính chưa tồn tại. - <strong>Số quyết định IRB chưa có</strong> — IRB đã duyệt nhưng số quyết định vẫn [TODO]; bài báo P1 không nộp được nếu thiếu. <strong>Không tuyển bệnh nhân GĐ2 khi chưa có số này.</strong> - <strong>Ngưỡng Tier 1/2 và Bảng 7 WAO chưa được Hội đồng lâm sàng xác nhận</strong> — cổng an toàn lâm sàng chưa khóa. - <strong>Căn cứ pháp lý lỗi thời trong chính tài liệu của dự án:</strong> README §4 và Data Dictionary v2.0 đều trích <strong>Nghị định 13/2023/NĐ-CP</strong> — nghị định này hết hiệu lực từ 01/01/2026 (Nghị định 356/2025, Điều 42 khoản 2), thay bằng Luật 91/2025 + Nghị định 356/2025. Data Dictionary còn trích EAACI 2021 / WAO 2020 làm chuẩn kỹ thuật trong khi một bản cập nhật quốc tế năm 2026 đã công bố (phần nội dung điều trị cần đối chiếu toàn văn — xem §11) <code>[CẦN KIỂM CHỨNG]</code>. - <strong>Chưa có DPIA, chưa có quy trình hủy dữ liệu, chưa có data availability statement cho các bài báo.</strong> (SOP chụp ảnh/gán nhãn đã có bản thảo trong DMP v1.1 — mới ở v2.) - <strong>Rủi ro PII trong SOP chụp ảnh:</strong> README mô tả bệnh nhân chụp ảnh sẩn phù “có vật đối chuẩn kích thước (thước kẻ/thẻ CCCD)” — chụp thẻ CCCD làm vật đối chuẩn là <strong>rủi ro lộ PII nghiêm trọng</strong> (số CCCD, ảnh chân dung trên thẻ). SOP phải quy định chỉ dùng thước kẻ/thẻ màu chuẩn, <strong>tuyệt đối không dùng CCCD</strong>. (Xem §4.)</p>
 </section>
 <section id="vòng-đời-7-giai-đoạn-áp-vào-một-dự-án-thật" class="level2">
 <h2 class="anchored" data-anchor-id="vòng-đời-7-giai-đoạn-áp-vào-một-dự-án-thật">2. Vòng đời 7 giai đoạn, áp vào một dự án thật</h2>
@@ -437,6 +438,17 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <p>Hai vòng lặp phản hồi trong sơ đồ là điểm dạy chính của case study: (1) ảnh/QC không đạt thì quay lại bước chụp ảnh, không “chữa” bằng cách sửa ảnh gốc; (2) chạy ngầm phát hiện gợi ý vi phạm chống chỉ định cứng thì quay lại huấn luyện/thuật toán, không chuyển sang thử nghiệm đối đầu. Cổng kiểm soát GĐ1–GĐ5 (18 mục, DMP v1.1 Phụ lục I) là phiên bản quản trị của hai vòng lặp này: cổng không đạt thì giai đoạn sau không tự động bắt đầu.</p>
+</section>
+<section id="bis.-từ-data-dictionary-đến-lược-đồ-có-kiểm-chứng" class="level2">
+<h2 class="anchored" data-anchor-id="bis.-từ-data-dictionary-đến-lược-đồ-có-kiểm-chứng">3 bis. Từ Data Dictionary đến lược đồ có kiểm chứng</h2>
+<p><strong>1. Ghi lại quyết định công cụ.</strong> Nhóm chọn SQL thuần theo phiên bản trong bản ghi quyết định kiến trúc ADR-001 ngày 27/11/2026. Sổ <code>schema_migrations</code> lưu tên tệp, checksum và thời điểm chạy; nếu sửa một tệp đã chạy, hệ thống từ chối áp dụng tiếp để giữ lịch sử triển khai nhất quán.</p>
+<p><strong>2. Đối chiếu biến với cột.</strong> Sổ biến máy đọc được có đủ 183 STT từ 1 đến 183, không thiếu hoặc trùng; sáu tệp migration 0001–0006 đã tạo lược đồ nhưng không tự đặt tên cột cho tám biến chưa có mã riêng. Ví dụ STT 166, 167 và 169 thuộc các dải mà nguồn chỉ ghi mã ở đầu dải ba biến; người thiết kế phải để trống ánh xạ chưa rõ thay vì suy đoán mã.</p>
+<p><strong>3. Mô hình hóa theo miền dữ liệu.</strong> Bản v0.1 có 36 bảng trong bốn schema: lâm sàng 23, quản trị 9, nghiên cứu 3 và kiểm toán 1; các ví dụ gồm <code>patient</code>, <code>visit</code>, <code>prom_score</code>, <code>image_asset</code>, <code>audit_log</code>. <code>patient</code> chỉ dùng <code>patient_uuid</code> giả danh; PROM được lưu thành chuỗi thời gian với khóa gồm <code>visit_id</code> và <code>measured_at</code>, còn ảnh tách thành <code>image_asset</code>, <code>image_label</code>, <code>image_agreement</code>. Khóa đối tượng ảnh là 32 chữ cái thường sinh ngẫu nhiên, không chứa mã bệnh nhân, ngày hoặc tên tệp; kho phát triển MinIO chỉ mở cổng trên máy cục bộ và không chứa ảnh thật.</p>
+<p><strong>4. Đưa quy tắc nghiệp vụ vào lược đồ.</strong> <code>audit_log</code> có trigger chặn sửa, xóa và cắt bảng; cả ba thao tác đã được thử nghiệm. <code>change_request</code> chỉ nhận Minor, Moderate, Major hoặc Critical, còn <code>dataset_split</code> gán tập theo bệnh nhân để các bản ghi của một người không bị chia sang các tập khác nhau. Bảng <code>consent</code> ghi phạm vi, mục đích, phiên bản và thời điểm rút đồng thuận.</p>
+<p><strong>5. Kiểm tra chất lượng theo điều kiện kích hoạt.</strong> Bộ kiểm tra hiện chạy trên 19 biến có điều kiện bằng dữ liệu giả lập <code>SYN-*</code>, gồm một bản ghi vi phạm có chủ ý và đã bắt được vi phạm đó. Ví dụ biến STT 30 (<code>hien_tai_co_san_phu</code>) và STT 31 (<code>anh_san_phu</code>) chỉ nhận giá trị khi biến kích hoạt STT 29 là <code>Chi san phu</code> hoặc <code>San phu + phu mach</code>; biến STT 40 (<code>hien_tai_co_phu_mach</code>) chỉ nhận giá trị khi STT 29 là <code>Chi phu mach</code> hoặc <code>San phu + phu mach</code>. Có giá trị khi điều kiện không thỏa thì bị báo lỗi. Quy ước nguồn kích hoạt thiếu thì coi là chưa kích hoạt, và cách diễn giải “có giá trị khi chưa kích hoạt là vi phạm”, vẫn chờ bác sĩ xác nhận.</p>
+<p><strong>6. Ghim phiên bản khi kiểm tra liên tục.</strong> CI dựng lược đồ từ cơ sở dữ liệu trống qua mọi migration trên PostgreSQL 16 và TimescaleDB 2.32.1, với image <code>timescale/timescaledb:2.32.1-pg16</code> được ghim phiên bản. Bảng PROM giữ điểm ở kiểu chữ vì bác sĩ chưa trả lời điểm nên là số hay chữ, và chưa bật nén. Phiên bản trên máy chủ bệnh viện và thẻ image MinIO còn cần kiểm chứng.</p>
+<p><strong>7. Phê duyệt theo mức ảnh hưởng.</strong> Minor qua kiểm tra và CI rồi đến người điều phối; Moderate đối với mô hình dữ liệu cần người điều phối cùng bác sĩ; Major về lâm sàng cần hội đồng lâm sàng; Critical về pháp lý, đạo đức, dữ liệu thật hoặc triển khai chỉ do người phê duyệt. Ví dụ ERD v0.1 được người điều phối dự án báo đã duyệt ngày 28/11/2026, nhưng chưa có xác nhận bằng văn bản và phiếu duyệt gửi bác sĩ chưa có trả lời lâm sàng. Ba câu hỏi còn mở là q2 (kiểu ngày), q5 (điểm PROM số hay chữ) và q7 (số người gán nhãn); hiện <code>image_label</code> cho phép một hoặc hai người gán, chưa chốt hai hay ba người.</p>
+<p><strong>8. Kiểm chứng phát hiện của bước review.</strong> Review tự động độc lập giúp tìm lỗi, nhưng từng phát hiện phải được đối chiếu với nguồn trước khi sửa. Trong ba đợt review, đợt thứ nhất có ba phát hiện (một đúng, hai sai), đợt thứ hai có bốn (hai sai, một đúng về thiếu kiểm khóa ngoại và ràng buộc và đã được bổ sung, một đúng một phần), đợt thứ ba có bốn đều đúng. Tỷ lệ đúng thay đổi từng đợt, nên không áp dụng phát hiện nào mà chưa kiểm lại.</p>
 </section>
 <section id="thu-thập-4-luồng-sop-chụp-ảnh-gán-nhãn-mù-đôi" class="level2">
 <h2 class="anchored" data-anchor-id="thu-thập-4-luồng-sop-chụp-ảnh-gán-nhãn-mù-đôi">4. Thu thập: 4 luồng, SOP chụp ảnh, gán nhãn mù đôi</h2>
@@ -709,7 +721,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>GĐ1</td>
-<td>DMP v1.1 duyệt; IRB có số; DPIA lập; CSDL/ERD chốt; SOP chụp ảnh + gán nhãn duyệt; DD dạng máy đọc được; rule-engine kiểm thử 100% bao phủ, cảnh báo &lt;30 giây, logic &lt;100 ms</td>
+<td>DMP v1.1 duyệt; IRB có số; DPIA lập; CSDL/ERD: kỹ thuật đã dựng mô hình v0.1 và sáu migration, người điều phối báo duyệt ERD ngày 28/11/2026 nhưng còn chờ xác nhận bằng văn bản và trả lời của bác sĩ về q2 (kiểu ngày), q5 (điểm PROM số hay chữ), q7 (số người gán nhãn); SOP chụp ảnh + gán nhãn duyệt; DD dạng máy đọc được; rule-engine kiểm thử 100% bao phủ, cảnh báo &lt;30 giây, logic &lt;100 ms</td>
 <td>IRB phê duyệt; Hội đồng lâm sàng duyệt bảng luật</td>
 </tr>
 <tr class="even">
@@ -833,7 +845,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="bài-tập-và-thảo-luận" class="level2">
 <h2 class="anchored" data-anchor-id="bài-tập-và-thảo-luận">9. Bài tập và thảo luận</h2>
 <p><strong>Mục tiêu học tập:</strong> sau case study, học viên (1) viết được DMP yếu tố 6 (bảng loại dữ liệu + kho) cho một dự án thật; (2) phát hiện được lỗi pháp lý (Nghị định 13/2023) và lỗi PII (thẻ CCCD làm vật đối chuẩn) trong tài liệu thật; (3) ánh xạ được 5 biến DD v2.0 sang OMOP; (4) phân biệt được Safe Harbor và Expert Determination trên một pipeline thật; (5) đọc được pipeline 8 chặng và chỉ ra điểm rò rỉ khi chia tập sai; (6) đối chiếu một bản thảo DMP với hai mẫu công khai và kể tên 3 điểm còn thiếu.</p>
-<p><strong>Bài tập (6 bài, có đáp án):</strong></p>
+<p><strong>Bài tập (8 bài, có đáp án):</strong></p>
 <ol type="1">
 <li><p><strong>Tìm lỗi pháp lý:</strong> README §4 và DD v2.0 trích văn bản nào đã hết hiệu lực? Viết lại câu đó theo khung hiện hành. <em>(Đáp án: Nghị định 13/2023/NĐ-CP, hết hiệu lực 01/01/2026; viết lại theo Luật 91/2025/QH15 + Nghị định 356/2025/NĐ-CP. Xem §7, lỗi 1.)</em></p></li>
 <li><p><strong>Tìm rủi ro PII:</strong> SOP chụp ảnh dùng thẻ CCCD làm vật đối chuẩn có vấn đề gì? Viết lại quy định. <em>(Đáp án: CCCD chứa số định danh + ảnh chân dung — rò rỉ PII không thu hồi được sau khi chia sẻ có DOI; quy định lại: chỉ thước kẻ/thẻ màu chuẩn, kiểm tra PII trước khi nhập kho. Xem §4.2 và §7, lỗi 2.)</em></p></li>
@@ -842,6 +854,7 @@ ul.task-list li input[type="checkbox"] {
 <li><p><strong>Tìm điểm rò rỉ (mới ở v2):</strong> cho pipeline 8 chặng ở §3, nếu đội dự án chia D-vision theo ảnh thay vì theo bệnh nhân thì điều gì xảy ra với số đo hiệu năng của mô hình P4? <em>(Đáp án: cùng một bệnh nhân có nhiều ảnh sẽ xuất hiện ở cả train và test — mô hình “nhớ” bệnh nhân thay vì học đặc trưng tổn thương, số đo hiệu năng bị thổi phồng; test set không còn đo khả năng tổng quát hóa. Cách đúng: chia theo bệnh nhân, test set khoá trước khi huấn luyện. Xem §5 và §5.7.)</em></p></li>
 <li><p><strong>Đọc cổng kiểm soát (mới ở v2):</strong> dùng bảng §6, kể tên 3 điều kiện chặn mở tuyển bệnh nhân GĐ2. <em>(Đáp án: bất kỳ 3 trong các điều kiện sau — số quyết định IRB, DPIA đã lập và gửi cơ quan chuyên trách, DMP v1.1 đã duyệt, CSDL/ERD đã chốt, SOP chụp ảnh + gán nhãn đã duyệt, ICF đủ 3 điều khoản, rule-engine kiểm thử bao phủ 100% đã khoá. Xem §4.1 checklist.)</em></p></li>
 <li><p><strong>Đối chiếu DMP (mới ở v2):</strong> dùng bảng §8.3, kể tên 3 điểm bản thảo DMP v1.1 của DrMayDay còn thiếu hoặc còn [CHƯA CHỐT] so với hai mẫu A và B. <em>(Đáp án: bất kỳ 3 trong các điểm sau — người giám sát việc tuân thủ DMP (mẫu A có quản lý dữ liệu + họp hằng tháng); lịch nộp kho theo lô/mốc thời gian cụ thể (mẫu A nộp lô đầu sau 500 người); tên kho + mã truy cập cụ thể cho dataset chính (mẫu B: ImmPort SDY1234); giấy phép dataset (mẫu B chia sẻ code mở qua Zenodo; DrMayDay còn [CHƯA CHỐT]); phân biệt rạch ròi dữ liệu gốc không chia sẻ với dữ liệu khử định danh được chia sẻ (mẫu B); phương pháp khử định danh cụ thể (mẫu A: loại 18 định danh HIPAA; mẫu B: masking/perturbation/generalization). Xem §8.)</em></p></li>
+<li><p><strong>Kiểm tra điều kiện kích hoạt (mới ở v3.0):</strong> dùng ba biến STT 30, 31 và 40 và quy tắc ở §3 bis ý 5. Với mỗi biến, viết điều kiện để biến được nhận giá trị; viết một bản ghi giả lập hợp lệ và một bản ghi giả lập vi phạm (mã <code>SYN-*</code>, không dùng dữ liệu thật). <em>(Đáp án mẫu: STT 30 và 31 chỉ có giá trị khi STT 29 thuộc {<code>Chi san phu</code>, <code>San phu + phu mach</code>}; STT 40 chỉ có giá trị khi STT 29 thuộc {<code>Chi phu mach</code>, <code>San phu + phu mach</code>}. <code>SYN-OK-01</code>: STT 29 = <code>San phu + phu mach</code>, STT 30, 31 và 40 đều có giá trị, hợp lệ. <code>SYN-ERR-01</code>: STT 29 = <code>Chi phu mach</code>, STT 30 có giá trị, vi phạm vì STT 30 không được kích hoạt. Cách diễn giải “có giá trị khi chưa kích hoạt là vi phạm” còn chờ bác sĩ xác nhận.)</em></p></li>
 </ol>
 <p><strong>Quy tắc quiz (theo sách):</strong> bài tập không hỏi dữ kiện dễ đổi (số ca, ngày, phiên bản chuẩn, tên công cụ) — chỉ hỏi khái niệm, suy luận và kỹ năng phát hiện lỗi.</p>
 <p><strong>Câu hỏi thảo luận:</strong> - Vì sao Data Dictionary đầy đủ (183 biến) vẫn chưa đủ để gọi là đã quản trị dữ liệu tốt? (Thiếu DMP, SOP, DPIA, quyết định lưu trữ/hủy.) - Dự án có kiến trúc giả danh hóa nhưng README vẫn trích luật hết hiệu lực — điều này nói gì về khác biệt giữa bảo mật kỹ thuật và tuân thủ pháp lý? - Khi nào nên giữ dữ liệu ở bệnh viện (truy cập có kiểm soát) thay vì đưa lên kho mở, dù FAIR khuyến khích chia sẻ?</p>
@@ -888,9 +901,59 @@ ul.task-list li input[type="checkbox"] {
 <td>Đã đọc mô tả bảng; concept chuẩn cho UAS7 chưa tra (cần tra Athena), <code>[CẦN KIỂM CHỨNG]</code></td>
 </tr>
 <tr class="even">
-<td>183 biến, 16 nhóm; phân luồng HIS 30 / app 44 / hệ thống 2 / bác sĩ 107</td>
+<td>183 biến, 19 nhóm (tiêu đề nguồn ghi 16); phân luồng HIS 30 / app 44 / hệ thống 2 / bác sĩ 107 theo tiêu đề nguồn, chưa kiểm lại</td>
 <td>Data Dictionary v2.0 (04/09/2026), tiêu đề mục III và mục I.3</td>
 <td>Đã kiểm chứng 183 biến, 16 nhóm (theo tiêu đề mục III) và các số 30/44/107 (đọc 26/11); các tiêu đề phụ trong mục III gồm 19 nhóm nên cách đếm “16” chưa được đối chiếu <code>[CẦN KIỂM CHỨNG]</code></td>
+</tr>
+<tr class="odd">
+<td>Sổ biến có đủ STT 1–183; 19 tiêu đề nhóm A0, A1, A2, B1, 2.1–2.5, 3.1–3.4, 4–9; tám STT 166, 167, 169, 170, 172, 173, 175, 176 không có mã riêng; bảng nguồn đủ cột đến STT 48</td>
+<td>tài liệu nội bộ đề tài (kho dữ liệu), chốt 29/11/2026</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="even">
+<td>Mô hình v0.1 có 36 bảng trong bốn schema (23 lâm sàng, 9 quản trị, 3 nghiên cứu, 1 kiểm toán); ví dụ <code>patient</code>, <code>visit</code>, <code>prom_score</code>, <code>image_asset</code>, <code>audit_log</code>; người điều phối báo duyệt ERD 28/11 nhưng chưa có xác nhận bằng văn bản và trả lời lâm sàng của bác sĩ</td>
+<td>tài liệu nội bộ đề tài (kho dữ liệu), chốt 29/11/2026</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="odd">
+<td>ADR-001 chọn SQL thuần 27/11; <code>schema_migrations</code> lưu tên, checksum, thời điểm và từ chối tệp đã chạy bị sửa; sáu migration 0001–0006 tạo 36 bảng, không tạo cột cho tám biến chưa có mã</td>
+<td>tài liệu nội bộ đề tài (kho dữ liệu), chốt 29/11/2026</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="even">
+<td>PROM dùng TimescaleDB với khóa <code>visit_id</code>, <code>measured_at</code>, điểm kiểu chữ và chưa bật nén; q5 về kiểu điểm còn chờ bác sĩ</td>
+<td>tài liệu nội bộ đề tài (kho dữ liệu), chốt 29/11/2026</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="odd">
+<td>Ảnh tách <code>image_asset</code>, <code>image_label</code>, <code>image_agreement</code>; khóa đối tượng gồm 32 chữ cái thường ngẫu nhiên, không chứa mã bệnh nhân, ngày, tên tệp; một hoặc hai người gán, q7 chưa được trả lời; MinIO phát triển chỉ mở cổng cục bộ, không có ảnh thật trong kho</td>
+<td>tài liệu nội bộ đề tài (kho dữ liệu), chốt 29/11/2026</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="even">
+<td><code>audit_log</code> chặn sửa, xóa, cắt bảng qua trigger và đã thử nghiệm; <code>change_request</code> nhận bốn mức; <code>dataset_split</code> gán theo bệnh nhân; <code>consent</code> có phạm vi, mục đích, phiên bản, thời điểm rút</td>
+<td>tài liệu nội bộ đề tài (kho dữ liệu), chốt 29/11/2026</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="odd">
+<td>Bộ kiểm tra 19 biến có điều kiện với dữ liệu giả lập <code>SYN-*</code> bắt được bản ghi vi phạm; STT 30 và 31 chỉ nhận giá trị khi STT 29 là <code>Chi san phu</code> hoặc <code>San phu + phu mach</code>, STT 40 khi STT 29 là <code>Chi phu mach</code> hoặc <code>San phu + phu mach</code>; quy tắc nguồn thiếu và cách diễn giải còn chờ bác sĩ</td>
+<td>tài liệu nội bộ đề tài (kho dữ liệu), chốt 29/11/2026</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="even">
+<td>CI chạy migration từ trống trên PostgreSQL 16 và TimescaleDB 2.32.1 bằng <code>timescale/timescaledb:2.32.1-pg16</code>; phiên bản bệnh viện và thẻ MinIO còn cần kiểm chứng</td>
+<td>tài liệu nội bộ đề tài (kho dữ liệu), chốt 29/11/2026</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="odd">
+<td>Ma trận duyệt Minor/Moderate/Major/Critical và ba câu hỏi còn mở q2, q5, q7; docker-compose ứng dụng chưa chốt</td>
+<td>tài liệu nội bộ đề tài (kho dữ liệu), chốt 29/11/2026</td>
+<td>Đã kiểm chứng</td>
+</tr>
+<tr class="even">
+<td>Review tự động: D5 bốn phát hiện (hai sai, một đúng, một đúng một phần), D4 ba phát hiện (một đúng, hai sai), D8 bốn phát hiện đều đúng</td>
+<td>tài liệu nội bộ đề tài (kho dữ liệu), chốt 29/11/2026</td>
+<td>Đã kiểm chứng</td>
 </tr>
 <tr class="odd">
 <td><code>patient_uuid</code> UUIDv4 + bảng ánh xạ AES-256; <code>encounter_id</code> + timestamp ISO 8601 UTC</td>
@@ -994,23 +1057,21 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p><em>Mục nào trong bảng trên chưa có nguồn mức trang/mục thì không được ghi là “đã kiểm chứng” — giữ ở dạng nháp hoặc bỏ ra. Danh mục tham khảo của phụ lục chỉ dùng các mục đã có trong <code>references.bib</code> của sách hoặc thêm mới qua quy trình Gate 1 (PR #29).</em></p>
+<p><em>Hàng 183 biến cũ giữ nguyên trạng thái ghi ngày 26/11; hàng sổ biến chốt 29/11 ở ngay dưới ghi kết quả đếm mới và giới hạn kiểm tra phân luồng. Mục nào trong bảng trên chưa có nguồn mức trang/mục thì không được ghi là “đã kiểm chứng” — giữ ở dạng nháp hoặc bỏ ra. Danh mục tham khảo của phụ lục chỉ dùng các mục đã có trong <code>references.bib</code> của sách hoặc thêm mới qua quy trình Gate 1 (PR #29).</em></p>
 </section>
 <section id="lịch-sử-phiên-bản" class="level2">
 <h2 class="anchored" data-anchor-id="lịch-sử-phiên-bản">Lịch sử phiên bản</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Phiên bản</th>
 <th>Ngày</th>
 <th>Thay đổi</th>
-<th></th>
 </tr>
 </thead>
 <tbody>
@@ -1018,19 +1079,21 @@ ul.task-list li input[type="checkbox"] {
 <td>v1</td>
 <td>21/11/2026</td>
 <td>Bản đầu tiên: khung 7 giai đoạn, điểm mạnh/yếu, 4 bài tập, 3 câu hỏi thảo luận.</td>
-<td></td>
 </tr>
 <tr class="even">
 <td>v2.1</td>
 <td>27/11/2026</td>
 <td>Thống nhất §2 và §9 về bảng OMOP cho UAS7: bảng do domain của concept chuẩn quyết định (trước đó §2 ghi measurement, §9 ghi observation); ghi <code>[CẦN KIỂM CHỨNG]</code> vì chưa tra concept.</td>
-<td></td>
 </tr>
 <tr class="odd">
 <td>v2</td>
 <td>25/11/2026</td>
 <td>Sửa 3 lỗi (giả danh hóa thay “Zero-PII”; UAS7 → miền QS SDTM; căn cứ pháp lý Luật 91/2025 + NĐ 356/2025); cập nhật trạng thái dự án 25/11; bổ sung DMP v1.1 Phần III (4 luồng, SOP, PROMs, dataset theo mô hình, QC) + sơ đồ pipeline 8 chặng (Mermaid) + lộ trình cổng kiểm soát + 2 bài tập mới (rò rỉ, cổng GĐ2); tách nội dung cố định/cập nhật; bảng nguồn mức trang/mục; quyết định vị trí: phụ lục riêng, case study thật (Ben chốt 25/11); đồng ý công khai: đã có (Ben xác nhận 25/11); bỏ thông tin hành chính không cần thiết (tên người, số issue, ngày hành chính); thêm 2 trường hợp đối chiếu (mẫu NIH + DMPTool PERSIST) + bài tập 7.</td>
-<td></td>
+</tr>
+<tr class="even">
+<td>v3.0</td>
+<td>29/11/2026</td>
+<td>Đối chiếu sổ 183 biến và 19 nhóm; mô tả mô hình, migration, kiểm tra chất lượng, CI, phê duyệt và review; cập nhật cổng GĐ1, bài tập và nguồn; lưu bản v2.1.</td>
 </tr>
 </tbody>
 </table>

@@ -3,7 +3,7 @@
 - Source: `book`
 - Mode: `preview`
 - HTML pages: **20**
-- Manifest SHA-256: `de0335f6f8a89680f84bcb8d102b594871c8c5b004cce6ff28ff2c9b2f5abdf9`
+- Manifest SHA-256: `c815953a044b355fa3d1ea1b56438783ecdad34e24873d19b4193be7ee922eda`
 
 ## Cảnh báo
 - WARN docs/chapters/ch02_collection_and_redcap.md: cảnh báo khóa trích dẫn ref_117 đang ở trạng thái chờ (PENDING)
@@ -42,6 +42,8 @@
 - `docs/appendices/retention.md`: đổi đuôi .md -> .qmd
 - `docs/appendices/standards.md`: đổi đuôi .md -> .qmd
 - `index.qmd`: PREVIEW-STATUS.md -> PREVIEW-STATUS.qmd, LICENSE.md -> văn bản thường (tài liệu nội bộ, không công bố)
+- `docs/chapters/ch01_overview_and_dmp.qmd`: ../appendices/case-study-drmayday.md -> ../appendices/case-study-drmayday.qmd
+- `docs/chapters/ch02_collection_and_redcap.qmd`: ../appendices/case-study-drmayday.md -> ../appendices/case-study-drmayday.qmd
 - `docs/appendices/funder-templates.qmd`: retention.md -> retention.qmd
 - `docs/appendices/legal.qmd`: ../legal-verification.md -> văn bản thường (tài liệu nội bộ, không công bố)
 
