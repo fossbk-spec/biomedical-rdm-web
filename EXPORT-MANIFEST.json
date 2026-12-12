@@ -1,9 +1,7 @@
 {
   "mode": "preview",
-  "manifest_id": "preview-2026-11-30-b17223c9ec1d",
+  "manifest_id": "preview-2026-12-12-c0e1d11d22ad",
   "warnings": [
-    "docs/appendices/case-study-drmayday.md: `consent_erd_written` chưa là true (hiện: pending); chặn ở bản release",
-    "docs/appendices/case-study-drmayday.md: `consent_copyright_owner` chưa là true (hiện: pending); chặn ở bản release",
     "docs/chapters/ch02_collection_and_redcap.md: cảnh báo khóa trích dẫn ref_117 đang ở trạng thái chờ (PENDING)",
     "docs/chapters/ch03_standards_cdisc_fhir_omop.md: cảnh báo khóa trích dẫn ref_117 đang ở trạng thái chờ (PENDING)",
     "docs/chapters/ch04_quality_and_imputation.md: cảnh báo khóa trích dẫn ref_030 đang ở trạng thái chờ (PENDING)",
@@ -14,15 +12,8 @@
     "docs/chapters/ch09_integration_and_synthesis.md: cảnh báo khóa trích dẫn ref_068 đang ở trạng thái chờ (PENDING)",
     "docs/chapters/ch09_integration_and_synthesis.md: cảnh báo khóa trích dẫn ref_100 đang ở trạng thái chờ (PENDING)"
   ],
-  "preview_status_sha256": "e92b3886e21782cf7780474d95216417680cc992e0d40931df544964673a1aaa",
+  "preview_status_sha256": "c26433f4f02fe00bc6d0c3dfb69bdf82460934a64003e49007976175db072dfd",
   "files": [
-    {
-      "path": "docs/appendices/case-study-drmayday.md",
-      "source_sha256": "00febd00c5f9b0d3a4787fde9c33bb431492dcf4d8623d17ad76ee31bf68ae8a",
-      "output_sha256": "00febd00c5f9b0d3a4787fde9c33bb431492dcf4d8623d17ad76ee31bf68ae8a",
-      "bytes": 71293,
-      "changed": false
-    },
     {
       "path": "docs/appendices/fhir-omop-lab-notes.md",
       "source_sha256": "cb17f1d5ba5e082ef3bcf0a8f82d9ff378bb31f8780bba838d0a9f59000e4e0a",
@@ -82,64 +73,64 @@
     {
       "path": "docs/chapters/ch01_overview_and_dmp.md",
       "source_sha256": "424805e8a9228bf854a2f22bb664c4a80bb88a64c391d699356b846ab3e5694a",
-      "output_sha256": "d5b4acb60ffbeb8c1129ca535f109dc1532d7268669928382f3d233322560c14",
-      "bytes": 79380,
+      "output_sha256": "c2711a47effa3c794673595b327355dc7e9f4729a3f9e4723d0c21c14aca08a2",
+      "bytes": 78959,
       "changed": true
     },
     {
       "path": "docs/chapters/ch02_collection_and_redcap.md",
       "source_sha256": "2b1330828c93e5618ad673aa8621e0c9e9df46a41816ec6fc66ef151b804272b",
-      "output_sha256": "1b9056f8336bc7f48a9e82a13c6984feded4f28e5ad213d16328bff38a1ac9b7",
-      "bytes": 80581,
+      "output_sha256": "d30cb59ba1d96cdc2ab6183b7f01ba14b00909a849ec810e1f6ea3231973058d",
+      "bytes": 80048,
       "changed": true
     },
     {
       "path": "docs/chapters/ch03_standards_cdisc_fhir_omop.md",
       "source_sha256": "83129abe966c11bb27ecb7aa6e614772b3651f282740776f333b4f9c3fd2a364",
-      "output_sha256": "9d2828d9a72fc2a3bbd9ecb1975fdc4bdd977b02bd53adf82c52e9e6b63840d8",
+      "output_sha256": "b6fdeaa4096f2e6e24bd35f5d3fbf73b1ef8874f4b6f58ae8782e79ef4705623",
       "bytes": 33032,
       "changed": true
     },
     {
       "path": "docs/chapters/ch04_quality_and_imputation.md",
       "source_sha256": "1f6a6f8afadd011169fdd830a1ba3c78660bd146411a1c9be42f941e1047bf31",
-      "output_sha256": "582ed3d88aafa1db39ae23606548d04aba14ca6af86bac83bf731bd7d207bade",
-      "bytes": 63102,
+      "output_sha256": "b2cf1eb2128a7e115d18b60ee1b977dcd7e1a673fd4b31391659a0d8ef9e69fe",
+      "bytes": 62660,
       "changed": true
     },
     {
       "path": "docs/chapters/ch05_privacy_and_deidentification.md",
       "source_sha256": "9dcb7e5628968ae9577f8e46dd1d574e591d33bd1545da7d9b34e0aac6c26b61",
-      "output_sha256": "a0540ae001cb86fd1bc1ca43d47e45aafd464a99f6944ee7a69961b5a08abf5e",
-      "bytes": 61883,
+      "output_sha256": "a845897e20e5ec1093c0dc5e284ba74805b412737e88e1be9bb86f322559203d",
+      "bytes": 61412,
       "changed": true
     },
     {
       "path": "docs/chapters/ch06_fair_and_ai_ready.md",
       "source_sha256": "5155a8b6c5ac5636e90a15dc3b1277b5ebea492ca414a21b0fd73cb9d307fc3f",
-      "output_sha256": "706951ba42564a2b1fabadd1784ac7f5f3f33782a68e0f49594f37a0e8c47e38",
-      "bytes": 68173,
+      "output_sha256": "1391f9f5aa27413fe94b2c34b349d2271d8497149a367a96596fe9993ed33795",
+      "bytes": 67712,
       "changed": true
     },
     {
       "path": "docs/chapters/ch07_reproducibility_and_software.md",
       "source_sha256": "73948776992f08a982ba9d1ca7ecefc00c059895fda94c4fe2bb45f2e0afe534",
-      "output_sha256": "e0b61ba4286c2a626dabac128fe177dfe076b394024077f3c635824bfbc9b19d",
-      "bytes": 59006,
+      "output_sha256": "79c1d3692d2de744ef20e8be7ee68d6a107bfedc6f258485d287d3606e3a69ed",
+      "bytes": 58610,
       "changed": true
     },
     {
       "path": "docs/chapters/ch08_vietnam_governance_and_law.md",
       "source_sha256": "78319c48c9a52c5b7dd731362a47575439f02416359ee3e39e86322094f7c352",
-      "output_sha256": "3f02755280c43d08c7b779699e64a9fb39f3f57ae4f9577924b15dc4cdc4a885",
-      "bytes": 61828,
+      "output_sha256": "38191edcda5f52dd07c1709eff030a6f9409aca03e8f2097022ef4713695ed07",
+      "bytes": 61386,
       "changed": true
     },
     {
       "path": "docs/chapters/ch09_integration_and_synthesis.md",
-      "source_sha256": "4d4563cee329a743aa196bc9dbac965e4ea5a2283227011fe0eebd9690b865c3",
-      "output_sha256": "fd5bd723e1f9e032fba749a82647b111c19ae580f2c690d021803912170966d8",
-      "bytes": 72548,
+      "source_sha256": "7574e38396ddf4d07b5ff8d2375b1322201898cfd3011f7b85747c7eb09e8891",
+      "output_sha256": "bbe10c4666e3a941ae1db613e01a6ca3ab10a6b08207ab5442c0344119711828",
+      "bytes": 72502,
       "changed": true
     },
     {
