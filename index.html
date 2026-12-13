@@ -223,8 +223,11 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#quản-lý-dữ-liệu-nghiên-cứu-y-sinh" id="toc-quản-lý-dữ-liệu-nghiên-cứu-y-sinh" class="nav-link active" data-scroll-target="#quản-lý-dữ-liệu-nghiên-cứu-y-sinh">Quản lý dữ liệu nghiên cứu y sinh</a>
   <ul class="collapse">
+  <li><a href="#lời-nói-đầu" id="toc-lời-nói-đầu" class="nav-link" data-scroll-target="#lời-nói-đầu">Lời nói đầu</a></li>
+  <li><a href="#cấu-trúc-sách" id="toc-cấu-trúc-sách" class="nav-link" data-scroll-target="#cấu-trúc-sách">Cấu trúc sách</a></li>
   <li><a href="#tình-trạng-bản-nháp" id="toc-tình-trạng-bản-nháp" class="nav-link" data-scroll-target="#tình-trạng-bản-nháp">Tình trạng bản nháp</a></li>
   <li><a href="#cách-đọc" id="toc-cách-đọc" class="nav-link" data-scroll-target="#cách-đọc">Cách đọc</a></li>
+  <li><a href="#trích-dẫn-cuốn-sách" id="toc-trích-dẫn-cuốn-sách" class="nav-link" data-scroll-target="#trích-dẫn-cuốn-sách">Trích dẫn cuốn sách</a></li>
   <li><a href="#góp-ý" id="toc-góp-ý" class="nav-link" data-scroll-target="#góp-ý">Góp ý</a></li>
   <li><a href="#giấy-phép-và-phạm-vi-sử-dụng" id="toc-giấy-phép-và-phạm-vi-sử-dụng" class="nav-link" data-scroll-target="#giấy-phép-và-phạm-vi-sử-dụng">Giấy phép và phạm vi sử dụng</a></li>
   </ul></li>
@@ -264,17 +267,78 @@ ul.task-list li input[type="checkbox"] {
 <section id="quản-lý-dữ-liệu-nghiên-cứu-y-sinh" class="level1">
 <h1>Quản lý dữ liệu nghiên cứu y sinh</h1>
 <p><strong>Chủ biên:</strong> TS. Hoàng Quang Huy, Đại học Bách khoa Hà Nội</p>
+<section id="lời-nói-đầu" class="level2">
+<h2 class="anchored" data-anchor-id="lời-nói-đầu">Lời nói đầu</h2>
+<p>Trong nghiên cứu y sinh, dữ liệu thường được thu thập bằng nguồn lực rất lớn — thời gian của bác sĩ, sự tham gia của người bệnh, chi phí xét nghiệm và thiết bị — nhưng lại được quản trị bằng những công cụ và thói quen không tương xứng: bảng tính cá nhân, từ điển biến số truyền miệng, tệp dữ liệu không rõ phiên bản, và những quyết định quan trọng về chuẩn hóa, bảo mật hay chia sẻ bị để đến cuối dự án mới xét. Hệ quả không chỉ là tốn công làm sạch. Dữ liệu thiếu dấu vết chỉnh sửa thì không kiểm chứng độc lập được; dữ liệu không rõ căn cứ pháp lý thì không chia sẻ được; dữ liệu không sẵn sàng về cấu trúc và ngữ nghĩa thì không dùng để huấn luyện hay đánh giá mô hình trí tuệ nhân tạo y tế một cách an toàn được.</p>
+<p>Cuốn sách này xử lý đúng điểm nghẽn đó: <strong>quản lý dữ liệu nghiên cứu y sinh như một hệ thống kỹ thuật – quản trị xuyên suốt vòng đời dữ liệu</strong>, từ thiết kế và lập kế hoạch, thu thập, chuẩn hóa, kiểm định chất lượng, bảo vệ quyền riêng tư, đóng gói FAIR và sẵn sàng cho AI, tái lập tính toán, cho đến quản trị pháp lý – đạo đức tại Việt Nam và tích hợp thành một kiến trúc đầu-cuối. Luận điểm xuyên suốt là các quyết định ở thượng nguồn — định nghĩa biến, chọn chuẩn, thiết kế đồng thuận, phân quyền truy cập — chi phối trực tiếp chi phí, chất lượng và tính hợp pháp của mọi công việc ở hạ nguồn.</p>
+<p>Sách phục vụ đồng thời hai nhóm độc giả: <strong>kỹ thuật y sinh và khoa học dữ liệu</strong>, cần nền tảng chuẩn dữ liệu, chất lượng dữ liệu, khử định danh, FAIR/AI-Ready và tái lập tính toán; và <strong>y học lâm sàng, dược học, điều phối nghiên cứu và quản trị</strong>, cần hiểu vì sao các yêu cầu kỹ thuật đó tồn tại và chúng liên hệ thế nào với đề cương, hội đồng đạo đức và quy định pháp luật. Mỗi chương đặt mục tiêu năng lực riêng cho hai nhóm và có mục cầu nối lâm sàng – kỹ thuật.</p>
+</section>
+<section id="cấu-trúc-sách" class="level2">
+<h2 class="anchored" data-anchor-id="cấu-trúc-sách">Cấu trúc sách</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Chương</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Tổng quan RDM, vòng đời dữ liệu và kế hoạch quản lý dữ liệu</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Thu thập dữ liệu lâm sàng, ALCOA++ và REDCap</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Chuẩn hóa dữ liệu y tế quốc tế CDISC, HL7 FHIR và OMOP</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Chất lượng dữ liệu và xử lý dữ liệu khuyết</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Bảo mật dữ liệu y tế và khử định danh</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Nguyên tắc FAIR, kho lưu trữ và dữ liệu sẵn sàng cho AI</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Tái lập tính toán và phần mềm nghiên cứu</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Quản trị, đạo đức và khung pháp lý dữ liệu y tế Việt Nam</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Tích hợp kiến trúc quản lý dữ liệu y sinh và đồ án tổng hợp</td>
+</tr>
+</tbody>
+</table>
+<p>Phần nội dung biến động nhanh — văn bản pháp lý, phiên bản chuẩn, mẫu của nhà tài trợ, thời hạn lưu giữ — nằm ở phụ lục cập nhật kèm ngày kiểm tra nguồn; thân chương giữ nguyên tắc và phương pháp. Khi hai nơi có vẻ mâu thuẫn, phụ lục có ngày kiểm mới hơn là căn cứ để đối chiếu, và văn bản gốc của cơ quan ban hành vẫn là nguồn quyết định cuối cùng.</p>
+</section>
 <section id="tình-trạng-bản-nháp" class="level2">
 <h2 class="anchored" data-anchor-id="tình-trạng-bản-nháp">Tình trạng bản nháp</h2>
-<p>Đây là bản xem thử để review. Trạng thái qua cổng chặn của từng chương được ghi tại <a href="./PREVIEW-STATUS.html">PREVIEW-STATUS</a>; các khẳng định chưa kiểm chứng vẫn được đánh dấu <code>[CẦN KIỂM CHỨNG]</code>.</p>
+<p>Đây là bản xem thử để review của bản thảo <strong>2.0.0</strong>, chưa qua rà soát chuyên môn độc lập và chưa phát hành chính thức. Trạng thái qua cổng chặn của từng chương được ghi tại <a href="./PREVIEW-STATUS.html">PREVIEW-STATUS</a>; các khẳng định chưa kiểm chứng vẫn được đánh dấu <code>[CẦN KIỂM CHỨNG]</code> và không dùng làm căn cứ pháp lý hay lâm sàng.</p>
 </section>
 <section id="cách-đọc" class="level2">
 <h2 class="anchored" data-anchor-id="cách-đọc">Cách đọc</h2>
 <p>Mỗi chương được tổ chức theo hai tầng:</p>
 <ul>
-<li><code>[Cơ sở]</code>: khái niệm, nguyên tắc và thực hành nền tảng.</li>
-<li><code>[Nâng cao &amp; Case Study]</code>: tình huống, quyết định thiết kế và ví dụ tích hợp.</li>
+<li><code>[Cơ sở]</code>: khái niệm, nguyên tắc và thực hành nền tảng (mục X.1).</li>
+<li><code>[Nâng cao &amp; Case Study]</code>: tình huống phân tích thất bại, bài thực hành phòng máy và các cặp cạm bẫy – thực hành tốt (mục X.2–X.4).</li>
 </ul>
+<p>Mục X.5 tổng kết chương, đặt câu hỏi thảo luận và lập bảng thuật ngữ mới. Người đọc ít thời gian có thể đọc Lời mở đầu, X.1 và X.5 của mỗi chương để nắm mạch chính. Bài thực hành, câu hỏi tự kiểm tra và đồ án tổng hợp là học liệu đi kèm của khóa học, được tách khỏi bản đọc chính này.</p>
+</section>
+<section id="trích-dẫn-cuốn-sách" class="level2">
+<h2 class="anchored" data-anchor-id="trích-dẫn-cuốn-sách">Trích dẫn cuốn sách</h2>
+<p>Hoàng Quang Huy (2026). <em>Biomedical Research Data Management — Quản lý dữ liệu nghiên cứu y sinh</em> (bản thảo 2.0.0). iBME Lab, Đại học Bách khoa Hà Nội. DOI: [CHƯA CHỐT — bổ sung khi đăng ký lưu trữ chính thức].</p>
 </section>
 <section id="góp-ý" class="level2">
 <h2 class="anchored" data-anchor-id="góp-ý">Góp ý</h2>
