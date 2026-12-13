@@ -3,12 +3,10 @@
 - Source: `book`
 - Mode: `preview`
 - HTML pages: **19**
-- Manifest SHA-256: `d33e209642e444a95462b92687bd39e4b43a993b8de40c881dd11d6728e54b56`
+- Manifest SHA-256: `41c402e013476d247c5d903d46d9998d5517b65c47fbe236aba527b14e92d2c2`
 
 ## Cảnh báo
-- WARN docs/chapters/ch07_reproducibility_and_software.md: cảnh báo khóa trích dẫn ref_100 đang ở trạng thái chờ (PENDING)
-- WARN docs/chapters/ch07_reproducibility_and_software.md: cảnh báo khóa trích dẫn ref_101 đang ở trạng thái chờ (PENDING)
-- WARN docs/chapters/ch09_integration_and_synthesis.md: cảnh báo khóa trích dẫn ref_100 đang ở trạng thái chờ (PENDING)
+- Không có
 - Không có
 
 ## Lỗi
@@ -55,9 +53,6 @@
 ## Log bộ lọc
 
 ```text
-WARN docs/chapters/ch07_reproducibility_and_software.md: cảnh báo khóa trích dẫn ref_100 đang ở trạng thái chờ (PENDING)
-WARN docs/chapters/ch07_reproducibility_and_software.md: cảnh báo khóa trích dẫn ref_101 đang ở trạng thái chờ (PENDING)
-WARN docs/chapters/ch09_integration_and_synthesis.md: cảnh báo khóa trích dẫn ref_100 đang ở trạng thái chờ (PENDING)
 Tệp được chọn: 18; đã đổi nội dung: 10
 Đạt: mọi cổng; đã ghi bản xuất và EXPORT-MANIFEST.json
 ```
@@ -65,44 +60,43 @@ Tệp được chọn: 18; đã đổi nội dung: 10
 ## Log Quarto
 
 ```text
-[1m[34m
-[ 1/19] index.qmd[39m[22m
-[1m[34m
-[ 2/19] PREVIEW-STATUS.qmd[39m[22m
-[1m[34m
-[ 3/19] docs/chapters/ch01_overview_and_dmp.qmd[39m[22m
-[1m[34m
-[ 4/19] docs/chapters/ch02_collection_and_redcap.qmd[39m[22m
-[1m[34m
-[ 5/19] docs/chapters/ch03_standards_cdisc_fhir_omop.qmd[39m[22m
-[1m[34m
-[ 6/19] docs/chapters/ch04_quality_and_imputation.qmd[39m[22m
-[1m[34m
-[ 7/19] docs/chapters/ch05_privacy_and_deidentification.qmd[39m[22m
-[1m[34m
-[ 8/19] docs/chapters/ch06_fair_and_ai_ready.qmd[39m[22m
-[1m[34m
-[ 9/19] docs/chapters/ch07_reproducibility_and_software.qmd[39m[22m
-[1m[34m
-[10/19] docs/chapters/ch08_vietnam_governance_and_law.qmd[39m[22m
-[1m[34m
-[11/19] docs/chapters/ch09_integration_and_synthesis.qmd[39m[22m
-[1m[34m
-[12/19] docs/appendices/fhir-omop-lab-notes.qmd[39m[22m
-[1m[34m
-[13/19] docs/appendices/funder-templates.qmd[39m[22m
-[1m[34m
-[14/19] docs/appendices/legal.qmd[39m[22m
-[1m[34m
-[15/19] docs/appendices/privacy-lab-notes.qmd[39m[22m
-[1m[34m
-[16/19] docs/appendices/quality-ai-lab-notes.qmd[39m[22m
-[1m[34m
-[17/19] docs/appendices/redcap-lab-notes.qmd[39m[22m
-[1m[34m
-[18/19] docs/appendices/retention.qmd[39m[22m
-[1m[34m
-[19/19] docs/appendices/standards.qmd[39m[22m
+[ 1/19] index.qmd
 
-Output created: _book/index.html
+[ 2/19] PREVIEW-STATUS.qmd
+
+[ 3/19] docs\chapters\ch01_overview_and_dmp.qmd
+
+[ 4/19] docs\chapters\ch02_collection_and_redcap.qmd
+
+[ 5/19] docs\chapters\ch03_standards_cdisc_fhir_omop.qmd
+
+[ 6/19] docs\chapters\ch04_quality_and_imputation.qmd
+
+[ 7/19] docs\chapters\ch05_privacy_and_deidentification.qmd
+
+[ 8/19] docs\chapters\ch06_fair_and_ai_ready.qmd
+
+[ 9/19] docs\chapters\ch07_reproducibility_and_software.qmd
+
+[10/19] docs\chapters\ch08_vietnam_governance_and_law.qmd
+
+[11/19] docs\chapters\ch09_integration_and_synthesis.qmd
+
+[12/19] docs\appendices\fhir-omop-lab-notes.qmd
+
+[13/19] docs\appendices\funder-templates.qmd
+
+[14/19] docs\appendices\legal.qmd
+
+[15/19] docs\appendices\privacy-lab-notes.qmd
+
+[16/19] docs\appendices\quality-ai-lab-notes.qmd
+
+[17/19] docs\appendices\redcap-lab-notes.qmd
+
+[18/19] docs\appendices\retention.qmd
+
+[19/19] docs\appendices\standards.qmd
+
+Output created: _book\index.html
 ```
