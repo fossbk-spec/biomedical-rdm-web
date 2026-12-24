@@ -346,7 +346,7 @@ window.Quarto = {
 
 
 <blockquote class="blockquote">
-<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-12-14 Manifest: preview-2026-12-14-ddbc291bb7a2</p>
+<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-12-24 Manifest: preview-2026-12-24-c9445cacf6c6</p>
 </blockquote>
 <section id="chương-5.-bảo-mật-dữ-liệu-y-tế-và-khử-định-danh-de-identification" class="level1">
 <h1>Chương 5. Bảo mật dữ liệu y tế và khử định danh (De-identification)</h1>
@@ -535,7 +535,7 @@ window.Quarto = {
 <p>Khác với <span class="math inline">\(k\)</span>-Anonymity và <span class="math inline">\(l\)</span>-Diversity vốn dựa trên việc biến đổi cấu trúc bảng dữ liệu và dễ bị tổn thương nếu kẻ tấn công sở hữu nguồn dữ liệu phụ trợ bất ngờ, <strong>Riêng tư Vi phân (<em>Differential Privacy — DP</em>)</strong> do Cynthia Dwork (2006/2008) phát triển thiết lập một đảm bảo toán học hình thức về xác suất trên chính cơ chế truy vấn hoặc thuật toán phân tích <span class="citation" data-cites="ref_070 ref_121">(<a href="#ref-ref_070" role="doc-biblioref">Dwork 2008</a>; <a href="#ref-ref_121" role="doc-biblioref">Dwork và Roth 2014</a>)</span>.</p>
 <p>Một thuật toán ngẫu nhiên hóa <span class="math inline">\(\mathcal{M}\)</span> thỏa mãn <strong><span class="math inline">\(\varepsilon\)</span>-Differential Privacy</strong> nếu với mọi cặp cơ sở dữ liệu lân cận <span class="math inline">\(D_1\)</span> và <span class="math inline">\(D_2\)</span> chỉ sai khác nhau đúng một bản ghi của một cá nhân duy nhất, và với mọi tập hợp kết quả đầu ra có thể có <span class="math inline">\(S \subseteq \text{Range}(\mathcal{M})\)</span>, bất đẳng thức sau luôn được thỏa mãn <span class="citation" data-cites="ref_070 ref_121">(<a href="#ref-ref_070" role="doc-biblioref">Dwork 2008</a>; <a href="#ref-ref_121" role="doc-biblioref">Dwork và Roth 2014</a>)</span>:</p>
 <p><span class="math display">\[\Pr[\mathcal{M}(D_1) \in S] \le e^{\varepsilon} \times \Pr[\mathcal{M}(D_2) \in S]\]</span></p>
-<p>Trong đó: * Tham số <span class="math inline">\(\varepsilon &gt; 0\)</span> được gọi là <strong>Ngân sách riêng tư (<em>Privacy Budget</em>)</strong>: giá trị <span class="math inline">\(\varepsilon\)</span> càng nhỏ thì mức độ bảo vệ quyền riêng tư càng cao (xác suất đầu ra gần như bất biến dù cá nhân đó có tham gia vào nghiên cứu hay không), nhưng đồng thời lượng nhiễu cần bổ sung càng lớn làm giảm độ chính xác của kết quả thống kê. * <strong>Cơ chế thực thi phổ biến:</strong> Bổ sung nhiễu ngẫu nhiên tuân theo <strong>phân phối Laplace</strong> (<span class="math inline">\(\text{Lap}(\Delta f / \varepsilon)\)</span>) hoặc <strong>phân phối Gaussian</strong> vào kết quả của hàm truy vấn thống kê <span class="math inline">\(f(D)\)</span>, với <span class="math inline">\(\Delta f = \max_{D_1, D_2} \|f(D_1) - f(D_2)\|_1\)</span> là <strong>độ nhạy toàn cục (<em>global sensitivity</em>)</strong> của truy vấn <span class="citation" data-cites="ref_121">(<a href="#ref-ref_121" role="doc-biblioref">Dwork và Roth 2014</a>)</span>.</p>
+<p>Trong đó: * Tham số <span class="math inline">\(\varepsilon &gt; 0\)</span> được gọi là <strong>Ngân sách riêng tư (<em>Privacy Budget</em>)</strong>: giá trị <span class="math inline">\(\varepsilon\)</span> càng nhỏ thì mức độ bảo vệ quyền riêng tư càng cao (xác suất đầu ra gần như bất biến dù cá nhân đó có tham gia vào nghiên cứu hay không), nhưng đồng thời lượng nhiễu cần bổ sung càng lớn làm giảm độ chính xác của kết quả thống kê. * <strong>Cơ chế Laplace — cho <span class="math inline">\(\varepsilon\)</span>-DP thuần:</strong> Bổ sung nhiễu Laplace (<span class="math inline">\(\text{Lap}(\Delta_1 f / \varepsilon)\)</span>) vào kết quả của hàm truy vấn thống kê <span class="math inline">\(f(D)\)</span>, với <span class="math inline">\(\Delta_1 f = \max_{D_1, D_2} \|f(D_1) - f(D_2)\|_1\)</span> là <strong>độ nhạy toàn cục theo chuẩn <span class="math inline">\(L_1\)</span></strong> của truy vấn <span class="citation" data-cites="ref_121">(<a href="#ref-ref_121" role="doc-biblioref">Dwork và Roth 2014</a>)</span>. * <strong>Cơ chế Gaussian — cho <span class="math inline">\((\varepsilon, \delta)\)</span>-DP, không phải <span class="math inline">\(\varepsilon\)</span>-DP thuần:</strong> Bổ sung nhiễu Gaussian cho đảm bảo yếu hơn một chút, <span class="math inline">\(\Pr[\mathcal{M}(D_1) \in S] \le e^{\varepsilon} \times \Pr[\mathcal{M}(D_2) \in S] + \delta\)</span> với <span class="math inline">\(\delta &gt; 0\)</span> nhỏ, và độ nhạy được đo theo chuẩn <span class="math inline">\(L_2\)</span> (<span class="math inline">\(\Delta_2 f\)</span>). Vì vậy không được viết cơ chế Gaussian là <span class="math inline">\(\varepsilon\)</span>-DP; khi báo cáo phải nêu cả cặp <span class="math inline">\((\varepsilon, \delta)\)</span> <span class="citation" data-cites="ref_121">(<a href="#ref-ref_121" role="doc-biblioref">Dwork và Roth 2014</a>)</span>.</p>
 </section>
 <section id="đường-cong-đánh-đổi-bảo-mật-hữu-dụng-privacyutility-trade-off" class="level3 fundamental">
 <h3 class="anchored" data-anchor-id="đường-cong-đánh-đổi-bảo-mật-hữu-dụng-privacyutility-trade-off">Đường cong đánh đổi Bảo mật – Hữu dụng (Privacy–Utility Trade-off)</h3>
@@ -543,13 +543,13 @@ window.Quarto = {
 </section>
 <section id="kiến-trúc-môi-trường-nghiên-cứu-tin-cậy-tres-và-khung-quản-trị-five-safes" class="level3">
 <h3 class="anchored" data-anchor-id="kiến-trúc-môi-trường-nghiên-cứu-tin-cậy-tres-và-khung-quản-trị-five-safes">5.1.6. Kiến trúc Môi trường Nghiên cứu Tin cậy (TREs) và khung quản trị Five Safes</h3>
-<p>Đối với các tập dữ liệu y sinh có độ nhạy cảm cao (như dữ liệu đa hệ gen, hồ sơ bệnh án điện tử chi tiết hoặc hình ảnh y tế độ phân giải cao) mà việc ẩn danh hóa mạnh sẽ phá hủy giá trị nghiên cứu, xu hướng quản trị hiện đại chuyển từ mô hình <em>“gửi dữ liệu cho nhà nghiên cứu”</em> (<em>Data Sharing</em>) sang mô hình <strong>“đưa thuật toán đến dữ liệu” (<em>Code-to-Data / Data Visiting</em>)</strong> thông qua <strong>Môi trường Nghiên cứu Tin cậy (<em>Trusted Research Environments — TREs</em>)</strong> vận hành theo khung <strong>Five Safes</strong> <em>(mô hình quản trị thực hành tham chiếu; nguồn thư mục cụ thể giữ cờ <code>CONTENT_PENDING</code>)</em>:</p>
+<p>Đối với các tập dữ liệu y sinh có độ nhạy cảm cao (như dữ liệu đa hệ gen, hồ sơ bệnh án điện tử chi tiết hoặc hình ảnh y tế độ phân giải cao) mà việc ẩn danh hóa mạnh sẽ phá hủy giá trị nghiên cứu, xu hướng quản trị hiện đại chuyển từ mô hình <em>“gửi dữ liệu cho nhà nghiên cứu”</em> (<em>Data Sharing</em>) sang mô hình <strong>“đưa thuật toán đến dữ liệu” (<em>Code-to-Data / Data Visiting</em>)</strong> thông qua <strong>Môi trường Nghiên cứu Tin cậy (<em>Trusted Research Environments — TREs</em>)</strong> vận hành theo khung <strong>Five Safes</strong> của Desai, Ritchie &amp; Welpton (2016) — <em>Safe Projects, Safe People, Safe Settings, Safe Data, Safe Outputs</em> — <em>(mô hình quản trị thực hành tham chiếu, không phải quy phạm pháp lý)</em>:</p>
 <ol type="1">
 <li><strong>Con người an toàn (<em>Safe People</em>):</strong> Chỉ cấp quyền truy cập cho các nhà nghiên cứu đã được xác minh danh tính, hoàn thành chứng chỉ đạo đức nghiên cứu và ký cam kết bảo mật dữ liệu.</li>
 <li><strong>Dự án an toàn (<em>Safe Projects</em>):</strong> Mọi phân tích chỉ được thực thi trong phạm vi mục tiêu khoa học của đề cương đã được Hội đồng Đạo đức (IRB) thẩm định và phê duyệt.</li>
 <li><strong>Môi trường an toàn (<em>Safe Settings</em>):</strong> Nhà nghiên cứu thao tác từ xa qua hạ tầng máy tính ảo cô lập (VDI), bị vô hiệu hóa kết nối Internet ra ngoài, khóa cổng lưu trữ ngoại vi và cấm sao chép dữ liệu thô về máy cá nhân.</li>
 <li><strong>Dữ liệu an toàn (<em>Safe Data</em>):</strong> Dữ liệu nạp vào TRE đã được khử toàn bộ định danh trực tiếp và thay thế bằng mã giả danh nội bộ.</li>
-<li><strong>Đầu ra an toàn (<em>Safe Outputs</em>):</strong> Mọi bảng biểu, mô hình AI hoặc kết quả thống kê trước khi xuất ra khỏi TRE đều phải đi qua cổng kiểm duyệt đầu ra (<em>Air-lock Output Checking</em>) nhằm bảo đảm không tồn tại các ô tần suất quá nhỏ (thường <span class="math inline">\(N &lt; 5\)</span> hoặc <span class="math inline">\(N &lt; 10\)</span>) hoặc tham số quá khớp (<em>overfitted model weights</em>) có thể bị khai thác để tái định danh bệnh nhân.</li>
+<li><strong>Đầu ra an toàn (<em>Safe Outputs</em>):</strong> Mọi bảng biểu, mô hình AI hoặc kết quả thống kê trước khi xuất ra khỏi TRE đều phải đi qua cổng kiểm duyệt đầu ra (<em>Air-lock Output Checking</em>) nhằm bảo đảm không tồn tại các ô tần suất quá nhỏ (ngưỡng ô nhỏ do chính sách của từng TRE quy định, thường gặp <span class="math inline">\(N &lt; 5\)</span> hoặc <span class="math inline">\(N &lt; 10\)</span>) hoặc tham số quá khớp (<em>overfitted model weights</em>) có thể bị khai thác để tái định danh bệnh nhân.</li>
 </ol>
 </section>
 <section id="bảng-tổng-hợp-bằng-chứng-khoa-học-và-chuẩn-mực-cốt-lõi-của-chương-5" class="level3">
@@ -608,7 +608,14 @@ window.Quarto = {
 <td style="text-align: left;">Công trình nền tảng của Machanavajjhala et al.&nbsp;(2007).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Nền tảng toán học của <strong><span class="math inline">\(\varepsilon\)</span>-Differential Privacy</strong>, ngân sách riêng tư và cơ chế bổ sung nhiễu Laplace/Gaussian.</td>
+<td style="text-align: left;">Khung quản trị truy cập <strong>Five Safes</strong> (<em>Safe Projects/People/Settings/Data/Outputs</em>) cho Môi trường Nghiên cứu Tin cậy (TRE).</td>
+<td style="text-align: left;">Desai, Ritchie &amp; Welpton (2016) — khóa thư mục bổ sung ở đợt bib</td>
+<td style="text-align: left;">Bài làm việc (<em>working paper</em>)</td>
+<td style="text-align: left;">Đã đối chiếu nguồn gốc 23/12/2026</td>
+<td style="text-align: left;">Mô hình quản trị thực hành tham chiếu, không phải quy phạm pháp lý; ngưỡng ô nhỏ theo chính sách từng TRE.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nền tảng toán học của <strong>Differential Privacy</strong> (<span class="math inline">\(\varepsilon\)</span>-DP và <span class="math inline">\((\varepsilon, \delta)\)</span>-DP), ngân sách riêng tư, cơ chế Laplace cho <span class="math inline">\(\varepsilon\)</span>-DP và cơ chế Gaussian cho <span class="math inline">\((\varepsilon, \delta)\)</span>-DP.</td>
 <td style="text-align: left;"><code>[@ref_070]</code>, <code>[@ref_121]</code></td>
 <td style="text-align: left;">Bài báo &amp; Sách chuyên khảo</td>
 <td style="text-align: left;">Đã xác minh nguồn gốc</td>
@@ -669,7 +676,7 @@ window.Quarto = {
 <li><p><strong>Nhiệm vụ thực hành:</strong></p>
 <ol type="1">
 <li><p>Phân loại các cột dữ liệu thành 3 nhóm: Định danh trực tiếp (<em>Direct Identifiers</em>), Thuộc tính bán định danh (<em>Quasi-Identifiers</em>) và Thuộc tính nhạy cảm (<em>Sensitive Attributes</em>).</p></li>
-<li><p>Cài đặt đường ống Python tự động thực hiện: (i) loại bỏ định danh trực tiếp; (ii) tính tuổi và áp dụng quy tắc tổng quát hóa đỉnh (<em>Top-coding</em>: chuyển tuổi <span class="math inline">\(&gt; 89\)</span> thành <code>90+</code>) cùng phân nhóm tuổi 10 năm; và (iii) thực thi thuật toán <strong>Dịch chuyển ngày tháng ngẫu nhiên theo từng bệnh nhân (<em>Patient-Level Date Shifting</em>)</strong> trong biên độ <span class="math inline">\([-180, +180]\)</span> ngày.</p></li>
+<li><p>Cài đặt đường ống Python tự động thực hiện: (i) loại bỏ định danh trực tiếp; (ii) tính tuổi và áp dụng quy tắc tổng quát hóa đỉnh (<em>Top-coding</em>: chuyển tuổi <span class="math inline">\(&gt; 89\)</span> thành <code>90+</code>) cùng phân nhóm tuổi theo khoảng lâm sàng không đều (nhãn nhóm khớp biên khoảng); và (iii) thực thi thuật toán <strong>Dịch chuyển ngày tháng ngẫu nhiên theo từng bệnh nhân (<em>Patient-Level Date Shifting</em>)</strong> trong biên độ <span class="math inline">\([-180, +180]\)</span> ngày.</p></li>
 <li><p>Kiểm chứng tính toàn vẹn lâm sàng bằng cách chứng minh khoảng cách thời gian (<span class="math inline">\(\Delta t\)</span>) giữa lần khám ban đầu và lần tái khám được bảo toàn chính xác <span class="math inline">\(100\%\)</span>.</p></li>
 <li><p>Tính toán chỉ số <span class="math inline">\(k\)</span>-Anonymity trên tổ hợp các thuộc tính bán định danh <code>{gender, age_group, city}</code>.</p></li>
 </ol></li>
@@ -715,13 +722,19 @@ print(f"Đã loại bỏ các thuộc tính định danh trực tiếp: {direct_
 # -------------------------------------------------------------------------
 df_clean["dob_dt"] = pd.to_datetime(df_clean["dob"])
 ref_date = pd.to_datetime("2026-01-01")
-df_clean["age_years"] = ((ref_date - df_clean["dob_dt"]).dt.days // 365.25).astype(int)
+# Tuổi tròn theo ngày sinh nhật (không chia 365,25: dễ lệch 1 tuổi quanh sinh nhật)
+_dob = df_clean["dob_dt"]
+_before_birthday = (_dob.dt.month &gt; ref_date.month) | (
+    (_dob.dt.month == ref_date.month) &amp; (_dob.dt.day &gt; ref_date.day)
+)
+df_clean["age_years"] = (ref_date.year - _dob.dt.year - _before_birthday.astype(int)).astype(int)
 
 # Che giấu độ tuổi &gt; 89 thành nhóm '90+'
 df_clean["age_display"] = df_clean["age_years"].apply(lambda x: "90+" if x &gt; 89 else str(x))
 
 # Phân nhóm tuổi (Generalization) để giảm tính duy nhất của Quasi-Identifiers
-bins = [0, 18, 30, 45, 60, 75, 89, 130]
+# Biên phải đóng: [(-1,17], (17,29], ...] khớp đúng nhãn &lt;18, 18-29, ...
+bins = [-1, 17, 29, 44, 59, 74, 89, 130]
 labels = ["&lt;18", "18-29", "30-44", "45-59", "60-74", "75-89", "90+"]
 df_clean["age_group"] = pd.cut(df_clean["age_years"], bins=bins, labels=labels, right=True)
 
@@ -951,6 +964,18 @@ print(f"\nĐã xuất tệp dữ liệu sau xử lý tại: {output_file}")</cod
 <td style="text-align: left;"><code>2026-11-26</code></td>
 <td style="text-align: left;">Bản sơ thảo 7 mục bao gồm HIPAA, GDPR, pháp lý Việt Nam, <span class="math inline">\(k\)</span>-Anonymity, <span class="math inline">\(l\)</span>-Diversity, Differential Privacy, Five Safes/TRE và Lab 5 Python.</td>
 <td style="text-align: left;">TS. Hoàng Quang Huy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>2.1.1</code></td>
+<td style="text-align: left;"><code>2026-12-23</code></td>
+<td style="text-align: left;">Chạy sạch Lab 5 (23/12/2026): sửa biên nhóm tuổi khớp nhãn, tính tuổi tròn theo sinh nhật, bỏ mô tả nhóm tuổi 10 năm không khớp mã.</td>
+<td style="text-align: left;">Chờ Ben duyệt</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>2.1.0</code></td>
+<td style="text-align: left;"><code>2026-12-23</code></td>
+<td style="text-align: left;">Gỡ CONTENT_PENDING Five Safes: bổ sung nguồn Desai, Ritchie &amp; Welpton (2016) vào thân chương và bảng bằng chứng; ngưỡng ô nhỏ ghi theo chính sách từng TRE.</td>
+<td style="text-align: left;">Muse (chờ Ben duyệt)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>2.0.0</code></td>

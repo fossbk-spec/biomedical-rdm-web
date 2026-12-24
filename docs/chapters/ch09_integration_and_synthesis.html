@@ -379,14 +379,14 @@ window.Quarto = {
 
 
 <blockquote class="blockquote">
-<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-12-14 Manifest: preview-2026-12-14-ddbc291bb7a2</p>
+<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-12-24 Manifest: preview-2026-12-24-c9445cacf6c6</p>
 </blockquote>
 <section id="chương-9.-tích-hợp-kiến-trúc-quản-lý-dữ-liệu-y-sinh-đầu-cuối-lập-kế-hoạch-dmsp-và-đồ-án-tổng-hợp" class="level1">
 <h1>Chương 9. Tích hợp kiến trúc quản lý dữ liệu y sinh đầu-cuối, lập kế hoạch DMSP và đồ án tổng hợp</h1>
 <section id="lời-mở-đầu" class="level2">
 <h2 class="anchored" data-anchor-id="lời-mở-đầu">Lời mở đầu</h2>
 <p>Qua tám chương trước của bộ sách chuyên khảo, từng mắt xích cốt lõi của <strong>quản lý dữ liệu nghiên cứu y sinh học (<em>Biomedical Research Data Management — Biomedical RDM</em>)</strong> đã được bóc tách chuyên sâu: từ nền tảng vòng đời dữ liệu (Chương 1), thu thập điện tử chuẩn ALCOA++ và ICH E6(R3) (Chương 2), chuẩn hóa cấu trúc và ngữ nghĩa theo CDISC, HL7 FHIR và OMOP CDM (Chương 3), kiểm định chất lượng đa chiều và đa quy gán dữ liệu khuyết MICE (Chương 4), bảo mật quyền riêng tư và khử định danh toán học (Chương 5), đóng gói chuẩn FAIR, RO-Crate và dữ liệu sẵn sàng cho AI (Chương 6), tái lập tính toán với Git, DVC, Container và Workflow Engine (Chương 7), đến hành lang pháp lý, đạo đức IRB/IEC và quản trị dữ liệu y tế tại Việt Nam (Chương 8) <span class="citation" data-cites="ref_004 ref_125 ref_012 ref_030 ref_072 ref_081 ref_126 ref_122">(<a href="#ref-ref_004" role="doc-biblioref">International Council for Harmonisation 2025</a>; <a href="#ref-ref_125" role="doc-biblioref">Observational Health Data Sciences and Informatics (OHDSI) 2021</a>; <a href="#ref-ref_012" role="doc-biblioref"><span class="nocase">Wilkinson và c.s.</span> 2016</a>; <a href="#ref-ref_030" role="doc-biblioref">Kahn và c.s. 2016</a>; <a href="#ref-ref_072" role="doc-biblioref"><span class="nocase">Clark và c.s.</span> 2024</a>; <a href="#ref-ref_081" role="doc-biblioref">Thủ tướng Chính phủ 2026</a>; <a href="#ref-ref_126" role="doc-biblioref">Sandve và c.s. 2013</a>; <a href="#ref-ref_122" role="doc-biblioref">National Academies of Sciences, Engineering, and Medicine 2019</a>)</span>. Tuy nhiên, trong thực tiễn vận hành tại bệnh viện đại học, viện nghiên cứu và các liên minh thử nghiệm lâm sàng đa trung tâm, giá trị khoa học không nảy sinh từ từng công cụ đơn lẻ mà được quyết định bởi <strong>khả năng khớp nối liền mạch (<em>end-to-end integration</em>)</strong> giữa tất cả các tầng công nghệ, pháp lý và con người.</p>
-<p>Chương 9 đóng vai trò chương tổng hợp kiến trúc và chuyển hóa năng lực thực hành toàn khóa. Nội dung nhánh cơ sở thiết lập mô hình kiến trúc RDM đầu-cuối, phương pháp luận xây dựng <strong>Kế hoạch Quản lý và Chia sẻ Dữ liệu (<em>Data Management and Sharing Plan — DMSP / DMP</em>)</strong> theo chuẩn quốc tế (NIH 7 yếu tố, Horizon Europe) gắn với ma trận phân công trách nhiệm <strong>RACI</strong>, chiến lược lưu trữ sao lưu <strong>3-2-1-1-0</strong> và hủy dữ liệu an toàn, mô hình đánh giá mức độ trưởng thành RDM của tổ chức, cùng cơ chế vận hành tài liệu sống (<strong>Living Book Governance</strong>) <span class="citation" data-cites="ref_003 ref_012 ref_122 ref_123">(<a href="#ref-ref_003" role="doc-biblioref">European Commission n.d.</a>; <a href="#ref-ref_012" role="doc-biblioref"><span class="nocase">Wilkinson và c.s.</span> 2016</a>; <a href="#ref-ref_122" role="doc-biblioref">National Academies of Sciences, Engineering, and Medicine 2019</a>; <a href="#ref-ref_123" role="doc-biblioref">MIT Critical Data 2016</a>)</span>.</p>
+<p>Chương 9 đóng vai trò chương tổng hợp kiến trúc và chuyển hóa năng lực thực hành toàn khóa. Nội dung nhánh cơ sở thiết lập mô hình kiến trúc RDM đầu-cuối, phương pháp luận xây dựng <strong>Kế hoạch Quản lý và Chia sẻ Dữ liệu (<em>Data Management and Sharing Plan — DMSP / DMP</em>)</strong> theo chuẩn quốc tế (NIH DMSP — định dạng 6 thành tố tới hạn nộp trước 25/05/2026, định dạng rút gọn theo NOT-OD-26-046 từ 25/05/2026; Horizon Europe) gắn với ma trận phân công trách nhiệm <strong>RACI</strong>, chiến lược lưu trữ sao lưu <strong>3-2-1-1-0</strong> và hủy dữ liệu an toàn, mô hình đánh giá mức độ trưởng thành RDM của tổ chức, cùng cơ chế vận hành tài liệu sống (<strong>Living Book Governance</strong>) <span class="citation" data-cites="ref_003 ref_012 ref_122 ref_123">(<a href="#ref-ref_003" role="doc-biblioref">European Commission 2022</a>; <a href="#ref-ref_012" role="doc-biblioref"><span class="nocase">Wilkinson và c.s.</span> 2016</a>; <a href="#ref-ref_122" role="doc-biblioref">National Academies of Sciences, Engineering, and Medicine 2019</a>; <a href="#ref-ref_123" role="doc-biblioref">MIT Critical Data 2016</a>)</span>.</p>
 <section id="mục-tiêu-năng-lực-phân-hóa-liên-ngành" class="level3">
 <h3 class="anchored" data-anchor-id="mục-tiêu-năng-lực-phân-hóa-liên-ngành">Mục tiêu năng lực phân hóa liên ngành</h3>
 <p>Để bảo đảm sự phối hợp nhịp nhàng giữa bộ phận thiết kế kiến trúc kỹ thuật và đội ngũ chủ trì nghiên cứu lâm sàng trong việc lập kế hoạch và nghiệm thu toàn bộ vòng đời dữ liệu, mục tiêu năng lực của Chương 9 được phân định cụ thể như sau:</p>
@@ -510,15 +510,15 @@ window.Quarto = {
 </section>
 <section id="xây-dựng-kế-hoạch-quản-lý-và-chia-sẻ-dữ-liệu-toàn-diện-comprehensive-dmsp-dmp" class="level3">
 <h3 class="anchored" data-anchor-id="xây-dựng-kế-hoạch-quản-lý-và-chia-sẻ-dữ-liệu-toàn-diện-comprehensive-dmsp-dmp">9.1.2. Xây dựng Kế hoạch Quản lý và Chia sẻ Dữ liệu toàn diện (<em>Comprehensive DMSP / DMP</em>)</h3>
-<p><strong>Kế hoạch Quản lý và Chia sẻ Dữ liệu (<em>Data Management and Sharing Plan — DMSP / DMP</em>)</strong> là bản thiết kế kiến trúc kỹ thuật và cam kết quản trị chính thức mô tả cách thức dữ liệu nghiên cứu được tạo lập, chuẩn hóa, bảo mật, lưu trữ, chia sẻ và hủy bỏ an toàn xuyên suốt và sau khi kết thúc dự án <span class="citation" data-cites="ref_003 ref_012">(<a href="#ref-ref_003" role="doc-biblioref">European Commission n.d.</a>; <a href="#ref-ref_012" role="doc-biblioref"><span class="nocase">Wilkinson và c.s.</span> 2016</a>)</span>.</p>
+<p><strong>Kế hoạch Quản lý và Chia sẻ Dữ liệu (<em>Data Management and Sharing Plan — DMSP / DMP</em>)</strong> là bản thiết kế kiến trúc kỹ thuật và cam kết quản trị chính thức mô tả cách thức dữ liệu nghiên cứu được tạo lập, chuẩn hóa, bảo mật, lưu trữ, chia sẻ và hủy bỏ an toàn xuyên suốt và sau khi kết thúc dự án <span class="citation" data-cites="ref_003 ref_012">(<a href="#ref-ref_003" role="doc-biblioref">European Commission 2022</a>; <a href="#ref-ref_012" role="doc-biblioref"><span class="nocase">Wilkinson và c.s.</span> 2016</a>)</span>.</p>
 <section id="cấu-trúc-các-miền-cốt-lõi-của-dmsp-nih-horizon-europe-và-ma-trận-raci" class="level4">
 <h4 class="anchored" data-anchor-id="cấu-trúc-các-miền-cốt-lõi-của-dmsp-nih-horizon-europe-và-ma-trận-raci">9.1.2.1. Cấu trúc các miền cốt lõi của DMSP (NIH / Horizon Europe) và ma trận RACI</h4>
-<p>Tùy thuộc vào cơ quan tài trợ hoặc tổ chức chủ quản (như mẫu <strong>NIH DMSP gồm 7 yếu tố cốt lõi</strong> hoặc mẫu <strong>Horizon Europe FAIR DMP</strong>; đối chiếu cấu trúc biểu mẫu cập nhật tại <strong>Phụ lục <code>docs/appendices/funder-templates.md</code></strong>), một bản kế hoạch hoàn chỉnh cần giải trình rõ 6 miền nội dung sau <span class="citation" data-cites="ref_003">(<a href="#ref-ref_003" role="doc-biblioref">European Commission n.d.</a>)</span>:</p>
+<p>Tùy thuộc vào cơ quan tài trợ hoặc tổ chức chủ quản (như mẫu <strong>NIH DMSP</strong> — 6 thành tố cốt lõi ở định dạng 2023, biểu mẫu rút gọn Có/Không kèm bảng loại dữ liệu–kho lưu trữ theo <code>NOT-OD-26-046</code> cho hạn nộp từ 25/05/2026 — hoặc mẫu <strong>Horizon Europe FAIR DMP</strong>; đối chiếu cấu trúc biểu mẫu cập nhật tại <strong>Phụ lục <code>docs/appendices/funder-templates.md</code></strong>), một bản kế hoạch hoàn chỉnh cần giải trình rõ 6 miền nội dung sau <span class="citation" data-cites="ref_003">(<a href="#ref-ref_003" role="doc-biblioref">European Commission 2022</a>)</span>:</p>
 <ol type="1">
 <li><strong>Loại dữ liệu, định dạng và quy mô dự kiến (<em>Data Types, Formats &amp; Volume</em>):</strong> Phân loại rõ dữ liệu bảng lâm sàng (<code>.csv</code>, <code>.parquet</code>), dữ liệu xét nghiệm/chuẩn hóa (OMOP CDM, HL7 FHIR JSON), tín hiệu sinh lý hoặc hình ảnh y tế (DICOM, NIfTI), kèm ước tính dung lượng lưu trữ tại từng giai đoạn.</li>
 <li><strong>Công cụ, phần mềm và quy trình tái lập (<em>Related Tools, Software &amp; Code</em>):</strong> Liệt kê hệ thống thu thập (REDCap), ngôn ngữ phân tích (Python, R), công cụ quản lý phiên bản (Git, DVC), đóng gói môi trường (Docker/Apptainer) và kế hoạch công bố mã nguồn mở kèm tệp <code>CITATION.cff</code> <span class="citation" data-cites="ref_126">(<a href="#ref-ref_126" role="doc-biblioref">Sandve và c.s. 2013</a>)</span>.</li>
 <li><strong>Chuẩn dữ liệu và siêu dữ liệu (<em>Standards &amp; Metadata</em>):</strong> Cam kết sử dụng mô hình dữ liệu chuẩn (CDISC, FHIR, OMOP CDM), hệ thuật ngữ quốc tế (SNOMED CT, LOINC, ICD-10, RxNorm) và chuẩn đóng gói siêu dữ liệu máy đọc được (RO-Crate JSON-LD, DataCite Schema) <span class="citation" data-cites="ref_125 ref_012">(<a href="#ref-ref_125" role="doc-biblioref">Observational Health Data Sciences and Informatics (OHDSI) 2021</a>; <a href="#ref-ref_012" role="doc-biblioref"><span class="nocase">Wilkinson và c.s.</span> 2016</a>)</span>.</li>
-<li><strong>Bảo quản dữ liệu, truy cập và mốc thời gian (<em>Data Preservation, Access &amp; Associated Timelines</em>):</strong> Chỉ định cụ thể kho lưu trữ số tin cậy (Zenodo, PhysioNet, NCBI GEO/SRA), cơ chế cấp định danh vĩnh viễn DOI, thời điểm công bố (ví dụ: không muộn hơn ngày xuất bản bài báo khoa học hoặc kết thúc thời hạn tài trợ) và cấu hình giấy phép (<strong>CC-BY 4.0 + DUA</strong> hoặc <em>Restricted Access</em>).</li>
+<li><strong>Bảo quản dữ liệu, truy cập và mốc thời gian (<em>Data Preservation, Access &amp; Associated Timelines</em>):</strong> Chỉ định cụ thể kho lưu trữ số tin cậy (Zenodo, PhysioNet, NCBI GEO/SRA), cơ chế cấp định danh vĩnh viễn DOI, thời điểm công bố (ví dụ: không muộn hơn ngày xuất bản bài báo khoa học hoặc kết thúc thời hạn tài trợ) và cơ chế truy cập (<strong>truy cập có kiểm soát — <em>Controlled Access</em> — kèm DUA</strong> đối với dữ liệu lâm sàng; giấy phép Creative Commons chỉ gắn cho phần được công bố mở thật sự, vì giấy phép CC cho phép tái phân phối nên không kết hợp với điều khoản DUA cấm tái phân phối).</li>
 <li><strong>Các yếu tố ảnh hưởng đến truy cập, bảo mật và pháp lý (<em>Factors Affecting Access, Distribution &amp; Reuse</em>):</strong> Phân tích rủi ro quyền riêng tư, quy trình khử định danh (HIPAA Safe Harbor / Expert Determination, <em>Date Shifting</em>, <span class="math inline">\(k\)</span>-Anonymity), kiểm soát truy cập trong TRE, sự đồng thuận của người tham gia (<em>Informed Consent</em>) và tuân thủ quy định pháp luật hiện hành của Việt Nam (<strong>Chương 8</strong> và <code>docs/appendices/legal.md</code>) <span class="citation" data-cites="ref_113 ref_115 ref_120">(<a href="#ref-ref_113" role="doc-biblioref">European Parliament and Council of the European Union 2016</a>; <a href="#ref-ref_115" role="doc-biblioref">United States Department of Health and Human Services n.d.</a>; <a href="#ref-ref_120" role="doc-biblioref">El Emam 2013</a>)</span>.</li>
 <li><strong>Giám sát quản lý dữ liệu và phân công trách nhiệm (<em>Oversight of Data Management &amp; RACI Matrix</em>):</strong> Xác định rõ người chịu trách nhiệm thực thi và giám sát tuân thủ DMSP thông qua <strong>Ma trận RACI</strong> (<em>Responsible</em> — Người trực tiếp thực hiện; <em>Accountable</em> — Người chịu trách nhiệm phê duyệt cuối cùng; <em>Consulted</em> — Người được tham vấn chuyên môn; <em>Informed</em> — Người được thông báo tiến độ):</li>
 </ol>
@@ -573,7 +573,7 @@ window.Quarto = {
 <td style="text-align: center;"><strong>A</strong></td>
 <td style="text-align: center;"><strong>R</strong></td>
 <td style="text-align: center;"><strong>C</strong></td>
-<td style="text-align: center;"><strong>C / A</strong> <em>(phê duyệt)</em></td>
+<td style="text-align: center;"><strong>C</strong> <em>(thẩm định/phê duyệt chuyên môn; A duy nhất là PI)</em></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Đóng gói RO-Crate, cấp DOI &amp; lưu trữ/hủy</td>
@@ -724,9 +724,9 @@ window.Quarto = {
 <li><strong>Kiến trúc tích hợp 5 tầng được thiết kế ngay từ bản kế hoạch DMSP:</strong>
 <ol type="1">
 <li><strong>Tầng thu thập và liên thông lâm sàng (Chương 2 &amp; Chương 3):</strong> Dữ liệu tiến cứu tại phòng khám ngoại trú được thu thập qua biểu mẫu điện tử <strong>REDCap</strong> đạt chuẩn <strong>ALCOA++</strong>; dữ liệu cận lâm sàng từ hệ thống LIS/HIS được trích xuất qua giao diện <strong>HL7 FHIR R4 API</strong> và chuyển đổi định kỳ sang kho dữ liệu nghiên cứu <strong>OMOP CDM v5.4</strong> đặt cục bộ tại từng bệnh viện (ánh xạ chẩn đoán về SNOMED CT, xét nghiệm HbA1c/eGFR/UACR về LOINC và thuốc về RxNorm).</li>
-<li><strong>Tầng kiểm soát chất lượng và xử lý dữ liệu khuyết (Chương 4):</strong> Vận hành định kỳ <strong>OHDSI Data Quality Dashboard (DQD)</strong> hằng tháng để phát hiện sớm lỗi <em>Plausibility</em> và <em>Conformance</em>; đối với các chỉ số xét nghiệm khuyết theo cơ chế MAR (<code>18%</code>), áp dụng <strong>MICE (<span class="math inline">\(m = 10\)</span>)</strong> tách biệt hoàn toàn giữa tập huấn luyện và tập kiểm thử.</li>
+<li><strong>Tầng kiểm soát chất lượng và xử lý dữ liệu khuyết (Chương 4):</strong> Vận hành định kỳ <strong>OHDSI Data Quality Dashboard (DQD)</strong> hằng tháng để phát hiện sớm lỗi <em>Plausibility</em> và <em>Conformance</em>; đối với các chỉ số xét nghiệm khuyết theo cơ chế MAR (<code>18%</code>), áp dụng <strong>MICE (<span class="math inline">\(m = 20\)</span>)</strong> tách biệt hoàn toàn giữa tập huấn luyện và tập kiểm thử. Giá trị <span class="math inline">\(m = 20\)</span> là mức tối thiểu cho thực hành theo chuẩn Chương 4 (mục 4.1.5): chọn <span class="math inline">\(m\)</span> xấp xỉ phần trăm ca không đầy đủ theo White, Royston &amp; Wood (2011), khoảng <span class="math inline">\(m = 20\text{–}100\)</span> thường có lợi cho độ ổn định Monte Carlo theo van Buuren (2018), báo cáo tỷ lệ thông tin khuyết (FMI) và sai số Monte Carlo để quyết định tăng <span class="math inline">\(m\)</span>; biến xét nghiệm lệch phải được quy gán trên thang log hoặc bằng PMM, và khoảng tin cậy suy luận dùng bậc tự do Barnard–Rubin <span class="citation" data-cites="ref_119 ref_131">(<a href="#ref-ref_119" role="doc-biblioref">Buuren 2018</a>; <a href="#ref-ref_131" role="doc-biblioref">White và c.s. 2011</a>)</span>.</li>
 <li><strong>Tầng quản trị quyền riêng tư và phân tích phân tán (Chương 5 &amp; Chương 8):</strong> Hồ sơ phê duyệt của Hội đồng Đạo đức (IRB) và Thỏa thuận Chia sẻ Dữ liệu (DTA/DUA) tuân thủ quy định pháp luật hiện hành tại Việt Nam (<code>docs/appendices/legal.md</code>). Thay vì gom dữ liệu bệnh nhân thô về một máy chủ tập trung, liên minh áp dụng mô hình <strong>phân tích phân tán (OHDSI Federated Analytics)</strong> và <strong>học liên kết (Federated Learning)</strong> trong <strong>Môi trường Nghiên cứu Tin cậy (TRE)</strong> có kiểm duyệt đầu ra (<em>Air-lock</em>).</li>
-<li><strong>Tầng đóng gói FAIR và AI-Ready (Chương 6):</strong> Bộ từ điển biến số, siêu dữ liệu JSON-LD theo chuẩn <strong>RO-Crate</strong>, hồ sơ <strong><code>DATASHEET.md</code></strong> (báo cáo phân tầng giới tính, nhóm tuổi và vùng địa lý theo khuyến nghị <strong>STANDING Together</strong>) được công bố mở kèm định danh <strong>DOI</strong> trên Zenodo, trong khi quyền truy cập dữ liệu huấn luyện được quản trị có kiểm soát kèm giấy phép <strong>CC-BY-NC 4.0 + DUA</strong> <span class="citation" data-cites="ref_012 ref_073 ref_074">(<a href="#ref-ref_012" role="doc-biblioref"><span class="nocase">Wilkinson và c.s.</span> 2016</a>; <a href="#ref-ref_073" role="doc-biblioref"><span class="nocase">Alderman và c.s.</span> 2025</a>; <a href="#ref-ref_074" role="doc-biblioref">Gebru và c.s. 2021</a>)</span>.</li>
+<li><strong>Tầng đóng gói FAIR và AI-Ready (Chương 6):</strong> Bộ từ điển biến số, siêu dữ liệu JSON-LD theo chuẩn <strong>RO-Crate</strong>, hồ sơ <strong><code>DATASHEET.md</code></strong> (báo cáo phân tầng giới tính, nhóm tuổi và vùng địa lý theo khuyến nghị <strong>STANDING Together</strong>) được công bố mở kèm định danh <strong>DOI</strong> trên Zenodo, trong khi quyền truy cập dữ liệu huấn luyện được quản trị theo cơ chế <strong>truy cập có kiểm soát (<em>Controlled Access</em>) kèm DUA</strong> (không gắn giấy phép Creative Commons cho dữ liệu truy cập có kiểm soát) <span class="citation" data-cites="ref_012 ref_073 ref_074">(<a href="#ref-ref_012" role="doc-biblioref"><span class="nocase">Wilkinson và c.s.</span> 2016</a>; <a href="#ref-ref_073" role="doc-biblioref"><span class="nocase">Alderman và c.s.</span> 2025</a>; <a href="#ref-ref_074" role="doc-biblioref">Gebru và c.s. 2021</a>)</span>.</li>
 <li><strong>Tầng tái lập tính toán (Chương 7):</strong> Toàn bộ đường ống ETL, tiền xử lý và huấn luyện mô hình được quản lý phiên bản bằng <strong>Git + DVC</strong>, đóng gói trong <strong>Docker/Apptainer Container</strong> và điều phối tự động bằng <strong>Snakemake</strong> kèm tệp trích dẫn <strong><code>CITATION.cff</code></strong> <span class="citation" data-cites="ref_126">(<a href="#ref-ref_126" role="doc-biblioref">Sandve và c.s. 2013</a>)</span>.</li>
 </ol></li>
 </ul>
@@ -765,7 +765,7 @@ window.Quarto = {
 <ol type="1">
 <li><strong>Tài liệu 1 — Bản Kế hoạch Quản lý và Chia sẻ Dữ liệu (<code>DMSP_endocrine_pilot.md</code>):</strong>
 <ul>
-<li>Áp dụng mẫu <strong>NIH DMSP (7 yếu tố cốt lõi)</strong> hoặc <strong>Horizon Europe FAIR DMP</strong> (tham khảo <code>docs/appendices/funder-templates.md</code>).</li>
+<li>Áp dụng mẫu <strong>NIH DMSP (6 thành tố cốt lõi)</strong> hoặc <strong>Horizon Europe FAIR DMP</strong> (tham khảo <code>docs/appendices/funder-templates.md</code>).</li>
 <li>Xác định rõ loại dữ liệu (bảng lâm sàng theo dõi dọc, kết quả xét nghiệm nội tiết, dữ liệu bảng câu hỏi tự báo cáo; kèm ghi chú mở rộng nếu bổ sung dữ liệu hình ảnh siêu âm/võng mạc), định dạng mở (<code>.csv</code>, <code>.parquet</code>, <code>JSON-LD</code>), công cụ phân tích (REDCap, Python, R, Git/DVC, Docker), chuẩn ngữ nghĩa (OMOP CDM v5.4, SNOMED CT, LOINC, RxNorm), kho lưu trữ dự kiến (Zenodo Sandbox / Zenodo) và phân công giám sát (PI và <em>Data Steward</em>).</li>
 </ul></li>
 <li><strong>Tài liệu 2 — Từ điển Dữ liệu Chuẩn hóa (<code>data_dictionary_endocrine.csv</code>):</strong>
@@ -782,7 +782,7 @@ window.Quarto = {
 <li><strong>Tài liệu 4 — Kế hoạch Đóng gói FAIR và Sẵn sàng cho AI (<code>fair_ai_readiness_plan.md</code> &amp; <code>DATASHEET.md</code>):</strong>
 <ul>
 <li>Đóng gói toàn bộ gói hồ sơ kèm tệp siêu dữ liệu máy đọc được <code>ro-crate-metadata.json</code> (JSON-LD), tệp <code>CITATION.cff</code> và <code>DATASHEET.md</code> mô tả phả hệ nguồn gốc sâu (<em>Deep Provenance</em>) cùng đặc tính nhân khẩu học theo <strong>7 tiêu chí Bridge2AI</strong> và khuyến nghị <strong>STANDING Together</strong> <span class="citation" data-cites="ref_072 ref_073 ref_074">(<a href="#ref-ref_072" role="doc-biblioref"><span class="nocase">Clark và c.s.</span> 2024</a>; <a href="#ref-ref_073" role="doc-biblioref"><span class="nocase">Alderman và c.s.</span> 2025</a>; <a href="#ref-ref_074" role="doc-biblioref">Gebru và c.s. 2021</a>)</span>.</li>
-<li>Quy định cơ chế phân chia tập dữ liệu ở cấp bệnh nhân (<strong>Patient-Level Split</strong>) và lựa chọn giấy phép sử dụng chuẩn mực (<strong>CC-BY 4.0</strong> cho dữ liệu tổng hợp học thuật hoặc <strong>CC-BY 4.0 + DUA</strong> / <em>Restricted Access</em> cho dữ liệu lâm sàng có kiểm soát).</li>
+<li>Quy định cơ chế phân chia tập dữ liệu ở cấp bệnh nhân (<strong>Patient-Level Split</strong>) và lựa chọn cơ chế chia sẻ chuẩn mực (<strong>CC-BY 4.0</strong> chỉ cho dữ liệu tổng hợp được công bố mở thật sự; <strong>truy cập có kiểm soát (<em>Controlled Access</em>) kèm DUA</strong> cho dữ liệu lâm sàng — không kết hợp giấy phép CC với DUA).</li>
 </ul></li>
 </ol>
 <hr>
@@ -795,8 +795,8 @@ window.Quarto = {
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">id</span><span class="kw">:</span><span class="at"> </span><span class="st">"CAPSTONE-ENDOCRINE-2026"</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Nghien cuu thi diem da phuong thuc theo doi benh ly noi tiet (Synthetic Cohort)"</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">data_nature</span><span class="kw">:</span><span class="at"> </span><span class="st">"synthetic_educational_only"</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">principal_investigator</span><span class="kw">:</span><span class="at"> </span><span class="st">"TS. Hoang Quang Huy"</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> </span><span class="st">"0000-0002-4603-1297"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">principal_investigator</span><span class="kw">:</span><span class="at"> </span><span class="st">"&lt;Ho va ten chu nhiem de tai&gt;"</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> </span><span class="st">"&lt;ORCID-cua-ban&gt;"</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">governance_and_legal</span><span class="kw">:</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ethics_approval_required</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
@@ -804,7 +804,7 @@ window.Quarto = {
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"Luat Bao ve du lieu ca nhan 91/2025/QH15 (doi chieu Phu luc legal.md)"</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"Nghi dinh 356/2025/ND-CP (thay the Nghi dinh 13/2023/ND-CP)"</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">deidentification_strategy</span><span class="kw">:</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">safe_harbor_18_identifiers_removed</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">safe_harbor_18_identifiers_reviewed</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">  # Ra soat 18 nhom; ngay dich chuyen van giu lai nen khong phai Safe Harbor day du</span></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">patient_level_date_shifting</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">is_strict_hipaa_safe_harbor</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">  # Vi giu ngay da dich chuyen -&gt; can can cu bo sung</span></span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">k_anonymity_target</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
@@ -814,14 +814,14 @@ window.Quarto = {
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">common_data_model</span><span class="kw">:</span><span class="at"> </span><span class="st">"OMOP CDM v5.4"</span></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">terminologies</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"SNOMED CT"</span><span class="kw">,</span><span class="at"> </span><span class="st">"LOINC"</span><span class="kw">,</span><span class="at"> </span><span class="st">"RxNorm"</span><span class="kw">,</span><span class="at"> </span><span class="st">"UCUM"</span><span class="kw">]</span></span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">quality_framework</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"Kahn et al. (2016)"</span><span class="kw">,</span><span class="at"> </span><span class="st">"OHDSI DQD"</span><span class="kw">]</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">missing_data_method</span><span class="kw">:</span><span class="at"> </span><span class="st">"MICE (m=5, Rubin's Rules)"</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">missing_data_method</span><span class="kw">:</span><span class="at"> </span><span class="st">"MICE (m=20, Rubin's Rules, CI Barnard-Rubin)"</span><span class="co">  # m chon theo % ca khong day du (muc 4.1.5); 20 la muc toi thieu thuc hanh, tang m khi FMI/sai so Monte Carlo con lon; bien lech dung log/PMM</span></span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">fair_and_reproducibility</span><span class="kw">:</span></span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">packaging_standard</span><span class="kw">:</span><span class="at"> </span><span class="st">"RO-Crate v1.1 (ro-crate-metadata.json)"</span></span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ai_readiness_framework</span><span class="kw">:</span><span class="at"> </span><span class="st">"Bridge2AI 7 Criteria + Datasheets for Datasets"</span></span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">split_strategy</span><span class="kw">:</span><span class="at"> </span><span class="st">"Patient-Level Split (Zero Leakage)"</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">reproducibility_stack</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"Git"</span><span class="kw">,</span><span class="at"> </span><span class="st">"DVC (SHA-256)"</span><span class="kw">,</span><span class="at"> </span><span class="st">"Docker"</span><span class="kw">,</span><span class="at"> </span><span class="st">"Snakemake"</span><span class="kw">,</span><span class="at"> </span><span class="st">"CITATION.cff"</span><span class="kw">]</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">license</span><span class="kw">:</span><span class="at"> </span><span class="st">"CC-BY-4.0 + DUA (Controlled Access)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">reproducibility_stack</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"Git"</span><span class="kw">,</span><span class="at"> </span><span class="st">"DVC (MD5)"</span><span class="kw">,</span><span class="at"> </span><span class="st">"Docker"</span><span class="kw">,</span><span class="at"> </span><span class="st">"Snakemake"</span><span class="kw">,</span><span class="at"> </span><span class="st">"CITATION.cff"</span><span class="kw">]</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">access</span><span class="kw">:</span><span class="at"> </span><span class="st">"Controlled Access + DUA (khong gan giay phep Creative Commons cho du lieu truy cap co kiem soat)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Đoạn mã Python dưới đây (<code>labs/ch09_capstone_auditor/audit_capstone_rdm.py</code>) thực hiện kiểm toán tự động sự hiện diện và tính hợp lệ cơ bản của các thành phần cốt lõi trong gói hồ sơ Capstone:</p>
 <pre class="text"><code>"""
 Mô-đun thực hành Lab 9 (Capstone Auditor): Kiểm toán tự động Gói Hồ sơ Quản lý Dữ liệu Y sinh
@@ -852,27 +852,39 @@ def audit_capstone_package(package_dir: Path) -&gt; dict:
         "CITATION.cff",
     ]
     for fname in expected_files:
-        exists = (package_dir / fname).exists()
-        report["required_files"][fname] = "OK" if exists else "MISSING"
-        if not exists:
+        fpath = package_dir / fname
+        # Tệp rỗng không tính là đã nộp: tồn tại mà 0 byte vẫn là thiếu nội dung
+        if fpath.exists() and fpath.stat().st_size &gt; 0:
+            report["required_files"][fname] = "OK"
+        elif fpath.exists():
+            report["required_files"][fname] = "EMPTY"
+            report["overall_status"] = "NEEDS_COMPLETION"
+        else:
+            report["required_files"][fname] = "MISSING"
             report["overall_status"] = "NEEDS_COMPLETION"
 
     # 2. Kiểm tra Từ điển dữ liệu (&gt;= 10 biến và có cột mã hóa chuẩn)
     dict_path = package_dir / "data_dictionary_endocrine.csv"
-    if dict_path.exists():
-        df_dict = pd.read_csv(dict_path)
-        n_vars = len(df_dict)
-        has_standard_code = any(
-            col.lower() in ["standard_code", "loinc_snomed", "concept_code"]
-            for col in df_dict.columns
-        )
-        report["dictionary_check"] = {
-            "variable_count": n_vars,
-            "meets_min_10_vars": n_vars &gt;= 10,
-            "has_standard_terminology_col": has_standard_code,
-        }
-        if n_vars &lt; 10 or not has_standard_code:
+    if dict_path.exists() and dict_path.stat().st_size &gt; 0:
+        try:
+            df_dict = pd.read_csv(dict_path)
+        except Exception as exc:  # CSV hỏng/rỗng: báo cáo, không sập chương trình
+            report["dictionary_check"] = {"readable_csv": False, "error": str(exc)}
             report["overall_status"] = "NEEDS_COMPLETION"
+            df_dict = None
+        if df_dict is not None:
+            n_vars = len(df_dict)
+            has_standard_code = any(
+                col.lower() in ["standard_code", "loinc_snomed", "concept_code"]
+                for col in df_dict.columns
+            )
+            report["dictionary_check"] = {
+                "variable_count": n_vars,
+                "meets_min_10_vars": n_vars &gt;= 10,
+                "has_standard_terminology_col": has_standard_code,
+            }
+            if n_vars &lt; 10 or not has_standard_code:
+                report["overall_status"] = "NEEDS_COMPLETION"
 
     # 3. Kiểm tra cấu trúc JSON-LD của tệp ro-crate-metadata.json
     rocrate_path = package_dir / "ro-crate-metadata.json"
@@ -880,7 +892,11 @@ def audit_capstone_package(package_dir: Path) -&gt; dict:
         try:
             crate_data = json.loads(rocrate_path.read_text(encoding="utf-8"))
             has_context = "@context" in crate_data
-            has_graph = "@graph" in crate_data and isinstance(crate_data["@graph"], list)
+            # @graph rỗng không mô tả thực thể nào: không tính là đạt
+            has_graph = (
+                isinstance(crate_data.get("@graph"), list)
+                and len(crate_data["@graph"]) &gt; 0
+            )
             report["rocrate_check"] = {
                 "valid_json": True,
                 "has_jsonld_context": has_context,
@@ -929,8 +945,8 @@ if __name__ == "__main__":
 </ul></li>
 <li><label><input type="checkbox"><strong>Mục 4 — Kế hoạch FAIR &amp; Chuẩn AI-Ready (<code>fair_ai_readiness_plan.md</code> &amp; <code>DATASHEET.md</code>):</strong></label>
 <ul class="task-list">
-<li><label><input type="checkbox">Gói dữ liệu có tệp <code>ro-crate-metadata.json</code> (JSON-LD) cùng <code>DATASHEET.md</code> / <code>README.md</code> mô tả đặc tính nhân khẩu học và phả hệ nguồn gốc sâu (<em>Deep Provenance</em>: thiết bị xét nghiệm/đo lường, quy trình tiền xử lý, quy gán MICE) theo <strong>7 tiêu chí Bridge2AI</strong>.</label></li>
-<li><label><input type="checkbox">Áp dụng quy tắc phân chia dữ liệu ở cấp bệnh nhân (<strong>Patient-Level Split</strong>) và lựa chọn giấy phép chia sẻ chuẩn mực (<strong>CC-BY 4.0</strong> cho dữ liệu tổng hợp học thuật / <strong>CC-BY 4.0 + DUA</strong> cho dữ liệu lâm sàng truy cập có kiểm soát).</label></li>
+<li><label><input type="checkbox">Gói dữ liệu có tệp <code>ro-crate-metadata.json</code> (JSON-LD) cùng <code>DATASHEET.md</code> / <code>README.md</code> mô tả đặc tính nhân khẩu học và phả hệ nguồn gốc sâu (<em>Deep Provenance</em>: thiết bị xét nghiệm/đo lường, quy trình tiền xử lý, quy gán MICE với <span class="math inline">\(m\)</span> chọn theo mục 4.1.5 — tối thiểu <span class="math inline">\(m = 20\)</span> cho thực hành, tăng theo phần trăm ca không đầy đủ và sai số Monte Carlo) theo <strong>7 tiêu chí Bridge2AI</strong>.</label></li>
+<li><label><input type="checkbox">Áp dụng quy tắc phân chia dữ liệu ở cấp bệnh nhân (<strong>Patient-Level Split</strong>) và lựa chọn cơ chế chia sẻ chuẩn mực (<strong>CC-BY 4.0</strong> chỉ cho dữ liệu tổng hợp công bố mở thật sự / <strong>truy cập có kiểm soát kèm DUA</strong> cho dữ liệu lâm sàng).</label></li>
 </ul></li>
 </ul>
 </section>
@@ -978,7 +994,7 @@ if __name__ == "__main__":
 <tr class="even">
 <td style="text-align: left;"><strong>4. Mức độ hoàn thiện Gói FAIR &amp; AI-Ready</strong></td>
 <td style="text-align: center;"><strong>4 điểm</strong></td>
-<td style="text-align: left;">Có đầy đủ <code>ro-crate-metadata.json</code> hợp lệ JSON-LD, <code>DATASHEET.md</code> giải trình 7 tiêu chí Bridge2AI, cơ chế <em>Patient-Level Split</em> và giấy phép CC-BY 4.0 + DUA.</td>
+<td style="text-align: left;">Có đầy đủ <code>ro-crate-metadata.json</code> hợp lệ JSON-LD, <code>DATASHEET.md</code> giải trình 7 tiêu chí Bridge2AI, cơ chế <em>Patient-Level Split</em> và truy cập có kiểm soát kèm DUA (không gắn giấy phép CC cho dữ liệu truy cập có kiểm soát).</td>
 <td style="text-align: left;">Có <code>README.md</code> nhưng thiếu siêu dữ liệu máy đọc được JSON-LD hoặc chọn nhầm giấy phép <code>CC0</code> cho dữ liệu bệnh nhân.</td>
 <td style="text-align: left;">Không đóng gói siêu dữ liệu và không có phương án chống rò rỉ AI.</td>
 </tr>
@@ -1093,6 +1109,24 @@ if __name__ == "__main__":
 <td style="text-align: left;">TS. Hoàng Quang Huy</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><code>2.1.1</code></td>
+<td style="text-align: left;"><code>2026-12-23</code></td>
+<td style="text-align: left;">Chạy sạch Lab 9 (23/12/2026): blueprint bỏ m=5 cố định, đồng bộ quy tắc chọn m của Lab 4; auditor không còn PASS với tệp rỗng/<span class="citation" data-cites="graph">(<a href="#ref-graph" role="doc-biblioref"><strong>graph?</strong></a>)</span> rỗng và không sập khi CSV từ điển hỏng.</td>
+<td style="text-align: left;">Chờ Ben duyệt</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>2.1.0</code></td>
+<td style="text-align: left;"><code>2026-12-23</code></td>
+<td style="text-align: left;">Đồng bộ MICE với chuẩn Chương 4 (mục 4.1.5): tình huống 9.2.1 <span class="math inline">\(m = 10\)</span> → <span class="math inline">\(m = 20\)</span>, mẫu YAML Capstone <code>m=5</code> → <code>m=20</code>, kèm quy tắc chọn <span class="math inline">\(m\)</span> theo phần trăm ca không đầy đủ (White, Royston &amp; Wood 2011; van Buuren 2018 <span class="math inline">\(m = 20\text{–}100\)</span>), log/PMM cho biến lệch, CI Barnard–Rubin, FMI/sai số Monte Carlo; bổ sung <code>[@ref_119]</code>, <code>[@ref_131]</code>. Chờ reviewer thống kê xác nhận cùng Chương 4.</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>2.1.0</code></td>
+<td style="text-align: left;"><code>2026-12-23</code></td>
+<td style="text-align: left;">Đồng bộ NIH DMSP với định dạng rút gọn NOT-OD-26-046 từ hạn nộp 25/05/2026; gỡ cờ ref_003/ref_030 trong danh mục tham khảo.</td>
+<td style="text-align: left;">Muse (chờ Ben duyệt)</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><code>2.0.0</code></td>
 <td style="text-align: left;"><code>2026-11-27</code></td>
 <td style="text-align: left;">Nâng cấp thành <strong>Chương 9 hoàn chỉnh</strong> của sách chuyên khảo theo kiến trúc hình cây 2 tầng (<code>[Cơ sở]</code> và <code>[Nâng cao &amp; Case Study]</code>); chuẩn hóa đánh số thập phân gắn tiền tố số chương (<code>9.1.</code>, <code>9.1.1.</code>); bổ sung kiến trúc tích hợp đầu-cuối (<code>Hình 9.1</code>), vòng đời Living DMSP (<code>Hình 9.2</code>), ma trận RACI, chiến lược sao lưu 3-2-1-1-0, mô hình trưởng thành RDM, kịch bản Capstone bệnh lý nội tiết kèm mã kiểm toán Python (<code>audit_capstone_rdm.py</code>), đồng bộ hóa toàn bộ 9 chương và di dời 10 câu Quiz tổng hợp vào khối <code>COMPANION: QUIZ</code>.</td>
@@ -1109,7 +1143,7 @@ if __name__ == "__main__":
 <h3 class="anchored" data-anchor-id="tóm-tắt-các-luận-điểm-cốt-lõi-của-chương-9-và-lời-kết-bộ-sách-chuyên-khảo">9.5.1. Tóm tắt các luận điểm cốt lõi của Chương 9 và Lời kết bộ sách chuyên khảo</h3>
 <ol type="1">
 <li><strong>Quản lý dữ liệu nghiên cứu y sinh là một hệ thống tích hợp đầu-cuối (<em>End-to-End System</em>):</strong> Thành công của một dự án nghiên cứu phụ thuộc vào sự khớp nối liền mạch từ thiết kế thu thập (ALCOA++), chuẩn hóa ngữ nghĩa (CDISC/FHIR/OMOP), kiểm soát chất lượng và xử lý dữ liệu khuyết (DQD/MICE), bảo mật quyền riêng tư (HIPAA/GDPR/TRE/Pháp luật Việt Nam), đóng gói FAIR/AI-Ready (RO-Crate/Bridge2AI) đến tái lập tính toán (Git/DVC/Docker/Snakemake).</li>
-<li><strong>Bản Kế hoạch Quản lý và Chia sẻ Dữ liệu (DMSP) là bản vẽ kỹ thuật sống (<em>Living Blueprint</em>):</strong> Được xây dựng ngay từ giai đoạn thiết kế đề cương theo chuẩn quốc tế (NIH 7 yếu tố, Horizon Europe) và cập nhật xuyên suốt dự án cùng ma trận phân công trách nhiệm RACI và chiến lược lưu trữ sao lưu 3-2-1-1-0.</li>
+<li><strong>Bản Kế hoạch Quản lý và Chia sẻ Dữ liệu (DMSP) là bản vẽ kỹ thuật sống (<em>Living Blueprint</em>):</strong> Được xây dựng ngay từ giai đoạn thiết kế đề cương theo chuẩn quốc tế (NIH DMSP — định dạng 6 thành tố tới hạn nộp trước 25/05/2026, định dạng rút gọn theo NOT-OD-26-046 từ 25/05/2026; Horizon Europe) và cập nhật xuyên suốt dự án cùng ma trận phân công trách nhiệm RACI và chiến lược lưu trữ sao lưu 3-2-1-1-0.</li>
 <li><strong>Tuân thủ pháp lý và đạo đức là điều kiện tiên quyết không thể thỏa hiệp:</strong> Mọi giải pháp kỹ thuật đều phải đặt trên nền tảng phê duyệt của Hội đồng Đạo đức (IRB/IEC) và tuân thủ quy định pháp luật hiện hành của Việt Nam (<strong>Chương 8</strong> và <code>docs/appendices/legal.md</code>).</li>
 </ol>
 <blockquote class="blockquote">
@@ -1245,20 +1279,23 @@ if __name__ == "__main__":
 <h2 class="anchored" data-anchor-id="tài-liệu-tham-khảo">Tài liệu tham khảo</h2>
 <p>Danh mục dưới đây tổng hợp các công trình, đặc tả tiêu chuẩn và văn bản nền tảng kết nối xuyên suốt Chương 9 từ cơ sở dữ liệu thư mục đóng (<code>references/references.bib</code>):</p>
 <ul>
-<li><code>[@ref_003]</code> European Commission. (n.d.). <em>Horizon Europe FAIR Data Management Plan</em>. CASRAI. https://casrai.org/guides/horizon-europe-fair-data-management-plan <code>[CẦN KIỂM CHỨNG: ref_003 đang BIB_PENDING trong references.bib]</code></li>
+<li><code>[@ref_003]</code> European Commission. (n.d.). <em>Horizon Europe Programme Guide</em> (phần khoa học mở/quản lý dữ liệu nghiên cứu). European Commission.</li>
 <li><code>[@ref_004]</code> International Council for Harmonisation (ICH). (2025). <em>ICH Harmonised Guideline: Good Clinical Practice (GCP) E6(R3)</em>. ICH.</li>
 <li><code>[@ref_125]</code> Observational Health Data Sciences and Informatics (OHDSI). (2021). <em>The Book of OHDSI</em>. OHDSI. https://ohdsi.github.io/TheBookOfOhdsi/</li>
 <li><code>[@ref_012]</code> Wilkinson, M. D., Dumontier, M., Aalbersberg, I. J., Appleton, G., Axton, M., Baak, A., Blomberg, N., Boiten, J.-W., da Silva Santos, L. B., Bourne, P. E., Bouwman, J., Brookes, A. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T., Finkers, R., … Mons, B. (2016). The FAIR Guiding Principles for scientific data management and stewardship. <em>Scientific Data</em>, 3, 160018. https://doi.org/10.1038/sdata.2016.18</li>
 <li><code>[@ref_021]</code> Jacobsen, A., Kaliyaperumal, R., Bonino da Silva Santos, L. O., Mons, B., Schultes, E., Roos, M., &amp; Thompson, M. (2020). A generic workflow for the data FAIRification process. <em>Data Intelligence</em>, 2(1–2), 56–65. https://doi.org/10.1162/dint_a_00028</li>
-<li><code>[@ref_030]</code> Kahn, M. G., Callahan, T. J., Barnard, J., Bauck, A. E., Brown, J., Davidson, B. N., Estiri, H., Goerg, C., Holve, E., Johnson, S. G., Liaw, S.-T., Hamilton-Lopez, M., Meeker, D., Ong, T. C., Ryan, P., Shang, N., Weiskopf, N. G., Weng, C., Zozus, M. N., &amp; Schilling, L. (2016). A harmonized data quality assessment terminology and framework for the secondary use of electronic health record data. <em>eGEMs (Generating Evidence &amp; Methods to Improve Patient Outcomes)</em>, 4(1), 1244. https://doi.org/10.13063/2327-9214.1244 <code>[CẦN KIỂM CHỨNG: ref_030 đang BIB_PENDING trong references.bib]</code></li>
+<li><code>[@ref_030]</code> Kahn, M. G., Callahan, T. J., Barnard, J., Bauck, A. E., Brown, J., Davidson, B. N., Estiri, H., Goerg, C., Holve, E., Johnson, S. G., Liaw, S.-T., Hamilton-Lopez, M., Meeker, D., Ong, T. C., Ryan, P., Shang, N., Weiskopf, N. G., Weng, C., Zozus, M. N., &amp; Schilling, L. (2016). A harmonized data quality assessment terminology and framework for the secondary use of electronic health record data. <em>eGEMs (Generating Evidence &amp; Methods to Improve Patient Outcomes)</em>, 4(1), 1244. https://doi.org/10.13063/2327-9214.1244</li>
 <li><code>[@ref_031]</code> Rubin, D. B. (1976). Inference and missing data. <em>Biometrika</em>, 63(3), 581–592. https://doi.org/10.1093/biomet/63.3.581</li>
 <li><code>[@ref_032]</code> Sterne, J. A. C., White, I. R., Carlin, J. B., Spratt, M., Royston, P., Kenward, M. G., Wood, A. M., &amp; Carpenter, J. R. (2009). Multiple imputation for missing data in epidemiological and clinical research: Potential and pitfalls. <em>BMJ</em>, 338, b2393. https://doi.org/10.1136/bmj.b2393</li>
+<li><code>[@ref_119]</code> van Buuren, S. (2018). <em>Flexible Imputation of Missing Data</em> (2nd ed.). Chapman and Hall/CRC. https://stefvanbuuren.name/fimd/</li>
+<li><code>[@ref_131]</code> White, I. R., Royston, P., &amp; Wood, A. M. (2011). Multiple imputation using chained equations: Issues and guidance for practice. <em>Statistics in Medicine</em>, 30(4), 377–399. https://doi.org/10.1002/sim.4067</li>
 <li><code>[@ref_033]</code> Baker, M. (2016). 1,500 scientists lift the lid on reproducibility. <em>Nature</em>, 533(7604), 452–454. https://doi.org/10.1038/533452a</li>
 <li><code>[@ref_068]</code> Sweeney, L. (2002). <span class="math inline">\(k\)</span>-Anonymity: A model for protecting privacy. <em>International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems</em>, 10(5), 557–570. https://doi.org/10.1142/S0218488502001648</li>
 <li><code>[@ref_072]</code> Clark, T., Caufield, J. H., Parker, J. A., Al Manir, S., Amorim, E., Eddy, J., Gim, N., Gow, B., Goar, W., Haendel, M., Hansen, J. N., Harris, N., Hermjakob, H., Joachimiak, M., Jordan, G., Lee, I.-H., McWeeney, S. K., Nebeker, C., Nikolov, M., … Munoz-Torres, M. C. (2024). AI-readiness criteria for biomedical data. <em>bioRxiv</em>. https://doi.org/10.1101/2024.10.23.619844 <em>(Bản tiền ấn phẩm — preprint chưa bình duyệt đồng nghiệp).</em></li>
 <li><code>[@ref_073]</code> Alderman, J. E., Palmer, J., Laws, E., McCradden, M. D., Ordish, J., Ghassemi, M., Pfohl, S. R., Rostamzadeh, N., Cole-Lewis, H., Glocker, B., Calvert, M., Pollard, T. J., Gill, J., Gath, J., Adebajo, A., Beng, J., Leung, C. H., Kuku, S., Farmer, L.-A., … Liu, X. (2025). Tackling algorithmic bias and promoting transparency in health datasets: The STANDING Together consensus recommendations. <em>The Lancet Digital Health</em>, 7(1), e64–e88. https://doi.org/10.1016/S2589-7500(24)00224-3</li>
 <li><code>[@ref_074]</code> Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., &amp; Crawford, K. (2021). Datasheets for datasets. <em>Communications of the ACM</em>, 64(12), 86–92. https://doi.org/10.1145/3458723</li>
 <li><code>[@ref_079]</code> Ban Chấp hành Trung ương Đảng. (2024). <em>Nghị quyết số 57-NQ/TW ngày 22/12/2024 của Bộ Chính trị về đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia</em>.</li>
+<li><code>[@ref_080]</code> Ban Chấp hành Trung ương Đảng. (2025). <em>Nghị quyết số 72-NQ/TW về một số giải pháp đột phá, tăng cường bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân</em>.</li>
 <li><code>[@ref_081]</code> Thủ tướng Chính phủ. (2024). <em>Quyết định số 1308/QĐ-TTg phê duyệt Chiến lược dữ liệu quốc gia giai đoạn 2026–2030, tầm nhìn đến năm 2045</em>.</li>
 <li><code>[@ref_082]</code> Bộ Y tế. (2024). <em>Quyết định số 3218/QĐ-BYT ban hành Quy chế quản lý, vận hành, sử dụng, khai thác, chia sẻ dữ liệu và bảo đảm an ninh mạng Cổng dữ liệu sức khỏe của Bộ Y tế</em>.</li>
 <li><code>[@ref_126]</code> Sandve, G. K., Nekrutenko, A., Taylor, J., &amp; Hovig, E. (2013). Ten simple rules for reproducible computational research. <em>PLOS Computational Biology</em>, 9(10), e1003285. https://doi.org/10.1371/journal.pcbi.1003285</li>
@@ -1278,6 +1315,9 @@ if __name__ == "__main__":
 <div id="ref-ref_073" class="csl-entry" role="listitem">
 <span class="nocase">Alderman, J. E., J. Palmer, E. Laws, và c.s.</span> 2025. <span>“Tackling algorithmic bias and promoting transparency in health datasets: The STANDING Together consensus recommendations”</span>. <em>The Lancet Digital Health</em> 7: e64–88. <a href="https://doi.org/10.1016/s2589-7500(24)00224-3">https://doi.org/10.1016/s2589-7500(24)00224-3</a>.
 </div>
+<div id="ref-ref_119" class="csl-entry" role="listitem">
+Buuren, S. van. 2018. <em>Flexible Imputation of Missing Data</em>. 2nd a.b. Chapman; Hall/CRC. <a href="https://doi.org/10.1201/9780429492259">https://doi.org/10.1201/9780429492259</a>.
+</div>
 <div id="ref-ref_072" class="csl-entry" role="listitem">
 <span class="nocase">Clark, T., J. H. Caufield, J. A. Parker, và c.s.</span> 2024. <span>“AI-readiness criteria for biomedical data”</span>. <em>bioRxiv</em>, advance online publication. <a href="https://doi.org/10.1101/2024.10.23.619844">https://doi.org/10.1101/2024.10.23.619844</a>.
 </div>
@@ -1288,7 +1328,7 @@ Dwork, C., và A. Roth. 2014. <span>“The algorithmic foundations of differenti
 El Emam, K. 2013. <em>Guide to the De-Identification of Personal Health Information</em>. Auerbach Publications (CRC Press). <a href="https://doi.org/10.1201/b14764">https://doi.org/10.1201/b14764</a>.
 </div>
 <div id="ref-ref_003" class="csl-entry" role="listitem">
-European Commission. n.d. <em>Horizon Europe data management plan</em>. <a href="https://ec.europa.eu/research/participants/documents/downloadPublic?documentIds=080166e519589e89&amp;appId=PPGMS">https://ec.europa.eu/research/participants/documents/downloadPublic?documentIds=080166e519589e89&amp;appId=PPGMS</a>.
+European Commission. 2022. <em>EU Grants: Data management plan (HE)</em>. <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/reference-documents;programCode=HORIZON">https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/reference-documents;programCode=HORIZON</a>.
 </div>
 <div id="ref-ref_113" class="csl-entry" role="listitem">
 European Parliament and Council of the European Union. 2016. <em>Regulation (EU) 2016/679 (General Data Protection Regulation)</em>. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a>.
@@ -1322,6 +1362,9 @@ Thủ tướng Chính phủ. 2026. <em>Quyết định 1308/QĐ-TTg phê duyệt
 </div>
 <div id="ref-ref_115" class="csl-entry" role="listitem">
 United States Department of Health and Human Services. n.d. <em>45 CFR 164.514 — Other requirements relating to uses and disclosures of protected health information</em>. <a href="https://www.ecfr.gov/current/title-45/section-164.514">https://www.ecfr.gov/current/title-45/section-164.514</a>.
+</div>
+<div id="ref-ref_131" class="csl-entry" role="listitem">
+White, Ian R., Patrick Royston, và Angela M. Wood. 2011. <span>“Multiple imputation using chained equations: Issues and guidance for practice”</span>. <em>Statistics in Medicine</em> 30 (4): 377–99. <a href="https://doi.org/10.1002/sim.4067">https://doi.org/10.1002/sim.4067</a>.
 </div>
 <div id="ref-ref_012" class="csl-entry" role="listitem">
 <span class="nocase">Wilkinson, M. D., M. Dumontier, I. J. Aalbersberg, và c.s.</span> 2016. <span>“The FAIR Guiding Principles for scientific data management and stewardship”</span>. <em>Scientific Data</em> 3: 160018. <a href="https://doi.org/10.1038/sdata.2016.18">https://doi.org/10.1038/sdata.2016.18</a>.

@@ -380,7 +380,7 @@ window.Quarto = {
 
 
 <blockquote class="blockquote">
-<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-12-14 Manifest: preview-2026-12-14-ddbc291bb7a2</p>
+<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-12-24 Manifest: preview-2026-12-24-c9445cacf6c6</p>
 </blockquote>
 <section id="chương-4.-chất-lượng-dữ-liệu-và-xử-lý-dữ-liệu-khuyết" class="level1">
 <h1>Chương 4. Chất lượng dữ liệu và xử lý dữ liệu khuyết</h1>
@@ -417,7 +417,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><strong>Xử lý &amp; Suy luận thống kê</strong></td>
-<td>Triển khai thuật toán <strong>MICE</strong> (<span class="math inline">\(m \ge 5\)</span>) tách biệt tập huấn luyện – kiểm thử để ngăn chặn rò rỉ dữ liệu (<em>data leakage</em>) và tính toán phương sai gộp theo <strong>Rubin’s Rules</strong>.</td>
+<td>Triển khai thuật toán <strong>MICE</strong> (chọn <span class="math inline">\(m\)</span> theo tỷ lệ khuyết, mục 4.1.5; Lab 4 dùng <span class="math inline">\(m = 20\)</span>) tách biệt tập huấn luyện – kiểm thử để ngăn chặn rò rỉ dữ liệu (<em>data leakage</em>) và tính toán phương sai gộp theo <strong>Rubin’s Rules</strong>.</td>
 <td>Diễn giải độ bất định (<em>pooled standard error</em>) sau đa quy gán, thiết kế phân tích độ nhạy (<em>Sensitivity Analysis</em>) cho kịch bản MNAR và báo cáo minh bạch theo chuẩn STROBE/TRIPOD.</td>
 </tr>
 </tbody>
@@ -446,7 +446,7 @@ window.Quarto = {
         direction TB
         RUBIN["Phân loại cơ chế Rubin (1976)&lt;br/&gt;MCAR | MAR | MNAR"]
         MCAR_ACT["MCAR: Complete-Case chấp nhận được&lt;br/&gt;(Giảm cỡ mẫu, không chệch)"]
-        MAR_ACT["MAR: Ưu tiên MICE (m = 5–10)&lt;br/&gt;Imputation → Analysis → Rubin's Rules"]
+        MAR_ACT["MAR: Ưu tiên MICE (m theo % ca không đầy đủ)&lt;br/&gt;Imputation → Analysis → Rubin's Rules"]
         MNAR_ACT["MNAR: Phân tích độ nhạy&lt;br/&gt;(Pattern-Mixture / Worst-Case)"]
         RUBIN --&gt; MCAR_ACT
         RUBIN --&gt; MAR_ACT
@@ -521,7 +521,7 @@ window.Quarto = {
 </section>
 <section id="khung-đánh-giá-chất-lượng-dữ-liệu-hài-hòa-3-trục-của-kahn-et-al.-2016" class="level3">
 <h3 class="anchored" data-anchor-id="khung-đánh-giá-chất-lượng-dữ-liệu-hài-hòa-3-trục-của-kahn-et-al.-2016">4.1.2. Khung đánh giá chất lượng dữ liệu hài hòa 3 trục của Kahn et al.&nbsp;(2016)</h3>
-<p>Nhằm thống nhất thuật ngữ đánh giá chất lượng dữ liệu giữa các mạng lưới nghiên cứu đa trung tâm (như OHDSI, PCORnet, Sentinel), Kahn và cộng sự (2016) đề xuất khung phân loại hài hòa gồm <strong>3 trục chính</strong> (<em>Plausibility</em>, <em>Conformance</em>, <em>Completeness</em>), phân tách thành hai góc độ kiểm định: <strong>Xác minh (<em>Verification</em>)</strong> (đối chiếu nội tại với đặc tả kỹ thuật của hệ thống) và <strong>Thẩm định (<em>Validation</em>)</strong> (đối chiếu với tri thức lâm sàng và chuẩn mực bên ngoài) [<span class="citation" data-cites="ref_030">Kahn và c.s. (<a href="#ref-ref_030" role="doc-biblioref">2016</a>)</span>]. [CẦN KIỂM CHỨNG]</p>
+<p>Nhằm thống nhất thuật ngữ đánh giá chất lượng dữ liệu giữa các mạng lưới nghiên cứu đa trung tâm (như OHDSI, PCORnet, Sentinel), Kahn và cộng sự (2016) đề xuất khung phân loại hài hòa gồm <strong>3 trục chính</strong> (<em>Plausibility</em>, <em>Conformance</em>, <em>Completeness</em>), phân tách thành hai góc độ kiểm định: <strong>Xác minh (<em>Verification</em>)</strong> (đối chiếu nội tại với đặc tả kỹ thuật của hệ thống) và <strong>Thẩm định (<em>Validation</em>)</strong> (đối chiếu với tri thức lâm sàng và chuẩn mực bên ngoài) [<span class="citation" data-cites="ref_030">Kahn và c.s. (<a href="#ref-ref_030" role="doc-biblioref">2016</a>)</span>]. Ba trục này là <em>Conformance</em>, <em>Completeness</em>, <em>Plausibility</em>, mỗi trục được xét trong hai ngữ cảnh <em>Verification</em> (đối chiếu kỳ vọng nội tại/hệ thống) và <em>Validation</em> (đối chiếu chuẩn tham chiếu bên ngoài).</p>
 <p><em>(Lưu ý đối chiếu: Hai trục <strong>Plausibility</strong> và <strong>Completeness</strong> của Kahn et al.&nbsp;tương ứng trực tiếp với hai chiều cùng tên của Weiskopf &amp; Weng, trong khi <strong>Correctness</strong> và <strong>Concordance</strong> được tích hợp vào các quy tắc thẩm định ngoài của Plausibility và Conformance).</em></p>
 <section id="tính-hợp-lý-sinh-học-và-lâm-sàng-plausibility" class="level4">
 <h4 class="anchored" data-anchor-id="tính-hợp-lý-sinh-học-và-lâm-sàng-plausibility">4.1.2.1. Tính hợp lý sinh học và lâm sàng (<em>Plausibility</em>)</h4>
@@ -643,7 +643,7 @@ window.Quarto = {
     Q2 --&gt;|"CÓ"| MAR["Cơ chế MAR&lt;br/&gt;(Missing At Random)"]
     
     MCAR --&gt; ACT_MCAR["Chiến lược MCAR:&lt;br/&gt;Complete-Case Analysis không gây chệch&lt;br/&gt;(Nhưng làm giảm cỡ mẫu &amp; công suất)"]
-    MAR --&gt; ACT_MAR["Chiến lược MAR:&lt;br/&gt;Ưu tiên Đa quy gán MICE (m = 5–10)&lt;br/&gt;Tránh Listwise Deletion &amp; Mean Imputation"]
+    MAR --&gt; ACT_MAR["Chiến lược MAR:&lt;br/&gt;Ưu tiên Đa quy gán MICE (m theo % ca không đầy đủ)&lt;br/&gt;Tránh Listwise Deletion &amp; Mean Imputation"]
     MNAR --&gt; ACT_MNAR["Chiến lược MNAR:&lt;br/&gt;Không có phép gán đơn thuần nào loại bỏ hết chệch&lt;br/&gt;Được khuyến cáo thực hiện Phân tích độ nhạy (Sensitivity Analysis)"]
 
     classDef archStyle fill:#E0F2FE,stroke:#0277BD,stroke-width:2px,color:#0D1117;
@@ -691,7 +691,7 @@ P(R \mid Y_{\text{obs}}, Y_{\text{mis}}, \psi) \neq P(R \mid Y_{\text{obs}}, \ps
 \]</span></p>
 <ul>
 <li><p><strong>Ví dụ lâm sàng:</strong> Bệnh nhân có cơn đau dữ dội hoặc triệu chứng mày đay bùng phát nặng thường nghỉ việc, nằm viện cấp cứu hoặc bỏ lịch tái khám định kỳ, dẫn đến việc chính các giá trị điểm đau/điểm ngứa cao nhất lại bị khuyết nhiều nhất.</p></li>
-<li><p><strong>Hệ quả thống kê:</strong> Không một thuật toán điền khuyết tiêu chuẩn nào có thể tự động loại bỏ hoàn toàn thiên lệch của cơ chế MNAR chỉ từ dữ liệu quan sát được. Nhà nghiên cứu được khuyến cáo thực hiện <strong>Phân tích độ nhạy (<em>Sensitivity Analysis</em>)</strong> (như mô hình hỗn hợp mẫu hình <em>Pattern-Mixture Models</em> hoặc phân tích điểm tới hạn <em>Tipping-Point Analysis</em>) để đánh giá mức độ bền vững của kết luận nghiên cứu dưới các giả định kịch bản xấu nhất [<span class="citation" data-cites="ref_118">Little và Rubin (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>]. [CẦN KIỂM CHỨNG: nguồn khuyến cáo (NRC 2010 hoặc ICH E9(R1)) chưa đối chiếu]</p></li>
+<li><p><strong>Hệ quả thống kê:</strong> Không một thuật toán điền khuyết tiêu chuẩn nào có thể tự động loại bỏ hoàn toàn thiên lệch của cơ chế MNAR chỉ từ dữ liệu quan sát được. Nhà nghiên cứu được khuyến cáo thực hiện <strong>Phân tích độ nhạy (<em>Sensitivity Analysis</em>)</strong> (như mô hình hỗn hợp mẫu hình <em>Pattern-Mixture Models</em> hoặc phân tích điểm tới hạn <em>Tipping-Point Analysis</em>) để đánh giá mức độ bền vững của kết luận nghiên cứu dưới các giả định kịch bản xấu nhất [<span class="citation" data-cites="ref_118">Little và Rubin (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>]. Khuyến nghị này khớp với khung <em>estimand</em> của ICH E9(R1) (2019), mục A.5.2: suy luận cho một estimand phải bền vững trước các giả định của mô hình chính, được đánh giá bằng phân tích độ nhạy nhắm cùng estimand đó, kể cả phân tích điểm tới hạn (<em>tipping-point</em>) để xem mức lệch giả định nào làm thay đổi diễn giải kết quả.</p></li>
 </ul>
 </section>
 </section>
@@ -699,9 +699,9 @@ P(R \mid Y_{\text{obs}}, Y_{\text{mis}}, \psi) \neq P(R \mid Y_{\text{obs}}, \ps
 <h3 class="anchored" data-anchor-id="nguyên-lý-đa-quy-gán-theo-chuỗi-phương-trình-mice-và-quy-tắc-gộp-rubin">4.1.5. Nguyên lý Đa quy gán theo chuỗi phương trình (MICE) và quy tắc gộp Rubin</h3>
 <p><strong>Đa quy gán theo chuỗi phương trình (<em>Multiple Imputation by Chained Equations — MICE</em>)</strong>, còn gọi là phương pháp đặc tả điều kiện đầy đủ (<em>Fully Conditional Specification — FCS</em>), là kỹ thuật chuẩn mực để xử lý dữ liệu khuyết đa biến dưới giả định MAR [<span class="citation" data-cites="ref_032">Sterne và c.s. (<a href="#ref-ref_032" role="doc-biblioref">2009</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>]. Thay vì điền một giá trị đơn lẻ duy nhất (vốn bỏ qua sai số ước lượng của chính giá trị bị khuyết), MICE vận hành qua <strong>3 pha tuần tự</strong>:</p>
 <ol type="1">
-<li><p><strong>Pha 1 — Quy gán bội (<em>Imputation Phase</em>):</strong> Khởi tạo <span class="math inline">\(m\)</span> bộ dữ liệu hoàn chỉnh độc lập <span class="math inline">\(\mathbf{D}^{(1)}, \mathbf{D}^{(2)}, \ldots, \mathbf{D}^{(m)}\)</span> (thông thường <span class="math inline">\(m = 5\text{–}10\)</span>, hoặc tăng lên <span class="math inline">\(m = 20\text{–}50\)</span> khi tỷ lệ khuyết lớn) [<span class="citation" data-cites="ref_032">Sterne và c.s. (<a href="#ref-ref_032" role="doc-biblioref">2009</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>]. Trong mỗi bộ dữ liệu <span class="math inline">\(\mathbf{D}^{(i)}\)</span>, thuật toán thực hiện lấy mẫu Gibbs lặp lại qua từng biến có dữ liệu khuyết <span class="math inline">\(Y_j\)</span>: xây dựng mô hình hồi quy dự đoán <span class="math inline">\(Y_j\)</span> dựa trên tất cả các biến còn lại <span class="math inline">\(Y_{-j}\)</span> và rút ngẫu nhiên một giá trị từ phân phối hậu nghiệm dự đoán (<em>posterior predictive distribution</em>) để điền vào các ô khuyết. Quá trình lặp qua toàn bộ các biến được duy trì qua nhiều chu kỳ (thường 10–20 vòng lặp) cho tới khi phân phối hội tụ. [CẦN KIỂM CHỨNG: nguồn cho giá trị m và số vòng lặp (van Buuren 2018; White và cộng sự 2011)]</p></li>
+<li><p><strong>Pha 1 — Quy gán bội (<em>Imputation Phase</em>):</strong> Khởi tạo <span class="math inline">\(m\)</span> bộ dữ liệu hoàn chỉnh độc lập <span class="math inline">\(\mathbf{D}^{(1)}, \mathbf{D}^{(2)}, \ldots, \mathbf{D}^{(m)}\)</span> [<span class="citation" data-cites="ref_032">Sterne và c.s. (<a href="#ref-ref_032" role="doc-biblioref">2009</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>; <span class="citation" data-cites="ref_131">White và c.s. (<a href="#ref-ref_131" role="doc-biblioref">2011</a>)</span>]. Chọn <span class="math inline">\(m\)</span> theo lượng thông tin khuyết, không cố định <span class="math inline">\(m = 5\)</span> cho mọi bài toán: quy tắc thực hành của White, Royston &amp; Wood (2011) là lấy <span class="math inline">\(m\)</span> xấp xỉ phần trăm ca không đầy đủ (<em>incomplete cases</em>) khi tỷ lệ thông tin khuyết không vượt quá khoảng 0,5 (ví dụ khoảng 30% ca không đầy đủ thì <span class="math inline">\(m \approx 30\)</span>); van Buuren (2018, mục 2.8) tổng kết bằng chứng cho thấy <span class="math inline">\(m\)</span> trong khoảng 20–100 thường có lợi cho độ ổn định Monte Carlo của ước lượng, khoảng tin cậy và giá trị <span class="math inline">\(p\)</span>, thay cho thói quen cũ <span class="math inline">\(m = 3\text{–}5\)</span> [<span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>; <span class="citation" data-cites="ref_131">White và c.s. (<a href="#ref-ref_131" role="doc-biblioref">2011</a>)</span>]. Vì vậy <span class="math inline">\(m = 5\)</span> chỉ phù hợp khi khuyết thấp; khi biến chính khuyết khoảng một phần tư số bản ghi như IgE trong Lab 4 (26,4%, bản ghi không đầy đủ 37,0%), chương dùng <span class="math inline">\(m = 20\)</span> làm mức tối thiểu cho bài thực hành và yêu cầu báo cáo tỷ lệ thông tin khuyết cùng sai số Monte Carlo để quyết định tăng <span class="math inline">\(m\)</span> (thường 50 trở lên) trong nghiên cứu thật. Trong mỗi bộ dữ liệu <span class="math inline">\(\mathbf{D}^{(i)}\)</span>, thuật toán thực hiện lấy mẫu Gibbs lặp lại qua từng biến có dữ liệu khuyết <span class="math inline">\(Y_j\)</span>: xây dựng mô hình hồi quy dự đoán <span class="math inline">\(Y_j\)</span> dựa trên tất cả các biến còn lại <span class="math inline">\(Y_{-j}\)</span> và rút ngẫu nhiên một giá trị từ phân phối hậu nghiệm dự đoán (<em>posterior predictive distribution</em>) để điền vào các ô khuyết. Với biến lệch phải mạnh như IgE, mô hình quy gán phải tôn trọng phân phối: biến đổi log trước khi quy gán rồi biến đổi ngược, hoặc dùng khớp trung bình dự đoán (<em>Predictive Mean Matching — PMM</em>) để giá trị quy gán lấy từ giá trị quan sát thật [<span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>; <span class="citation" data-cites="ref_131">White và c.s. (<a href="#ref-ref_131" role="doc-biblioref">2011</a>)</span>]. Số vòng lặp trong chuỗi (Lab 4 dùng tối đa 15; 10–20 vòng là điểm khởi đầu thực hành) phải được kiểm tra bằng chẩn đoán hội tụ, ví dụ đồ thị vết (<em>trace plot</em>) của trung bình/độ lệch chuẩn các giá trị quy gán qua các vòng lặp, không mặc định coi là đã hội tụ chỉ vì đạt số vòng tối đa [<span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>].</p></li>
 <li><p><strong>Pha 2 — Phân tích độc lập (<em>Analysis Phase</em>):</strong> Chạy mô hình thống kê mục tiêu (ví dụ hồi quy tuyến tính hoặc hồi quy logistic) riêng rẽ trên từng tập dữ liệu hoàn chỉnh <span class="math inline">\(\mathbf{D}^{(i)}\)</span> (<span class="math inline">\(i = 1, \ldots, m\)</span>) để thu được <span class="math inline">\(m\)</span> cặp ước lượng tham số <span class="math inline">\(\hat{\theta}_i\)</span> và phương sai nội tại <span class="math inline">\(\hat{V}_i\)</span> [<span class="citation" data-cites="ref_031">Rubin (<a href="#ref-ref_031" role="doc-biblioref">1976</a>)</span>; <span class="citation" data-cites="ref_118">Little và Rubin (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>].</p></li>
-<li><p><strong>Pha 3 — Gộp kết quả theo Quy tắc Rubin (<em>Pooling Phase — Rubin’s Rules</em>):</strong> Tổng hợp <span class="math inline">\(m\)</span> kết quả thành một suy luận thống kê duy nhất phản ánh đầy đủ cả biến thiên lấy mẫu lẫn độ bất định do dữ liệu khuyết [<span class="citation" data-cites="ref_118">Little và Rubin (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>]: [CẦN KIỂM CHỨNG: thêm khóa Rubin 1987 vào thư mục tham khảo]</p>
+<li><p><strong>Pha 3 — Gộp kết quả theo Quy tắc Rubin (<em>Pooling Phase — Rubin’s Rules</em>):</strong> Tổng hợp <span class="math inline">\(m\)</span> kết quả thành một suy luận thống kê duy nhất phản ánh đầy đủ cả biến thiên lấy mẫu lẫn độ bất định do dữ liệu khuyết theo quy tắc gộp của Rubin (1987, <em>Multiple Imputation for Nonresponse in Surveys</em>) [<span class="citation" data-cites="ref_133">Rubin (<a href="#ref-ref_133" role="doc-biblioref">1987</a>)</span>; <span class="citation" data-cites="ref_118">Little và Rubin (<a href="#ref-ref_118" role="doc-biblioref">2019</a>)</span>; <span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>]:</p>
 <ul>
 <li><p><strong>Ước lượng tham số gộp (</strong><span class="math inline">\(\bar{\theta}\)</span><strong>):</strong></p>
 <p><span class="math display">\[
@@ -719,6 +719,13 @@ B = \frac{1}{m-1}\sum_{i=1}^{m}(\hat{\theta}_i - \bar{\theta})^2
 <p><span class="math display">\[
 T = \bar{U} + \left(1 + \frac{1}{m}\right)B, \qquad \text{SE}_{\text{pooled}} = \sqrt{T}
 \]</span></p></li>
+<li><p><strong>Tỷ lệ thông tin khuyết, bậc tự do Barnard–Rubin và khoảng tin cậy:</strong> Đặt <span class="math inline">\(\gamma = (1 + 1/m)B/T\)</span> là tỷ lệ thông tin khuyết ước lượng. Bậc tự do Rubin <span class="math inline">\(\nu_m = (m-1)/\gamma^2\)</span> có thể vượt quá bậc tự do của dữ liệu đầy đủ <span class="math inline">\(\nu_{\text{com}}\)</span> khi mẫu nhỏ, nên khoảng tin cậy dùng bậc tự do điều chỉnh Barnard–Rubin [<span class="citation" data-cites="ref_132">Barnard và Rubin (<a href="#ref-ref_132" role="doc-biblioref">1999</a>)</span>]:</p>
+<p><span class="math display">\[
+\nu_{\text{obs}} = \nu_{\text{com}}(1-\gamma)\frac{\nu_{\text{com}}+1}{\nu_{\text{com}}+3}, \qquad
+\nu_{\text{BR}} = \left(\frac{1}{\nu_m} + \frac{1}{\nu_{\text{obs}}}\right)^{-1}, \qquad
+\text{CI}_{95\%} = \bar{\theta} \pm t_{0{,}975,\,\nu_{\text{BR}}}\sqrt{T}
+\]</span></p>
+<p>Báo cáo kèm <span class="math inline">\(\gamma\)</span> và sai số Monte Carlo xấp xỉ <span class="math inline">\(\sqrt{B/m}\)</span> của <span class="math inline">\(\bar{\theta}\)</span>: nếu sai số Monte Carlo còn lớn so với <span class="math inline">\(\text{SE}_{\text{pooled}}\)</span>, tăng <span class="math inline">\(m\)</span> thay vì diễn giải chênh lệch nhỏ giữa các lần chạy [<span class="citation" data-cites="ref_119">Buuren (<a href="#ref-ref_119" role="doc-biblioref">2018</a>)</span>; <span class="citation" data-cites="ref_131">White và c.s. (<a href="#ref-ref_131" role="doc-biblioref">2011</a>)</span>].</p></li>
 </ul></li>
 </ol>
 </section>
@@ -757,8 +764,8 @@ T = \bar{U} + \left(1 + \frac{1}{m}\right)B, \qquad \text{SE}_{\text{pooled}} = 
 <td>Khung đánh giá chất lượng dữ liệu hài hòa 3 trục (<em>Plausibility, Conformance, Completeness</em>) và phân tách <em>Verification</em> vs.&nbsp;<em>Validation</em>.</td>
 <td><code>[@ref_030]</code></td>
 <td>Bài báo (<em>eGEMs</em>)</td>
-<td><code>BIB_PENDING</code> (chưa đối chiếu)</td>
-<td>Giữ cờ kiểm toán metadata <code>ref_030</code> trong <code>citation-audit.csv</code>.</td>
+<td>Đã đối chiếu bài gốc 23/12/2026; bib <code>VERIFIED_UNAUDITED</code> (siêu dữ liệu khớp Crossref 12/12/2026; chưa đối chiếu nội dung theo trang)</td>
+<td>Kahn et al.&nbsp;(2016), <em>eGEMs</em> 4(1):1244, DOI 10.13063/2327-9214.1244; đủ 20 tác giả, tập 4, số 1, trang 18 theo Crossref.</td>
 </tr>
 <tr class="odd">
 <td>Kiến trúc công cụ mã nguồn mở OHDSI Data Quality Dashboard (DQD) tự động kiểm định chất lượng kho OMOP CDM.</td>
@@ -780,6 +787,13 @@ T = \bar{U} + \left(1 + \frac{1}{m}\right)B, \qquad \text{SE}_{\text{pooled}} = 
 <td>Bài báo (<em>BMJ</em>) &amp; Sách chuyên khảo</td>
 <td><code>VERIFIED_UNAUDITED</code> (siêu dữ liệu khớp; chưa đối chiếu nội dung theo trang)</td>
 <td>Giáo trình chuẩn mở của van Buuren (ấn bản 2, 2018).</td>
+</tr>
+<tr class="even">
+<td>Chọn số lần quy gán <span class="math inline">\(m\)</span> theo tỷ lệ khuyết, quy tắc gộp Rubin và bậc tự do Barnard–Rubin cho khoảng tin cậy.</td>
+<td><code>[@ref_131]</code>, <code>[@ref_133]</code>, <code>[@ref_132]</code></td>
+<td>Bài báo (<em>Statistics in Medicine</em>, <em>Biometrika</em>) &amp; Sách chuyên khảo</td>
+<td><code>VERIFIED_UNAUDITED</code> (siêu dữ liệu khớp PubMed/Wiley 23/12/2026; chưa đối chiếu toàn văn)</td>
+<td>Lab 4 dùng <span class="math inline">\(m = 20\)</span> và báo cáo <span class="math inline">\(\gamma\)</span>, sai số Monte Carlo, CI Barnard–Rubin.</td>
 </tr>
 </tbody>
 </table>
@@ -851,7 +865,7 @@ T = \bar{U} + \left(1 + \frac{1}{m}\right)B, \qquad \text{SE}_{\text{pooled}} = 
 <li><strong>Chiến lược xử lý phân tầng:</strong>
 <ol type="1">
 <li>Đối với <code>Q-01</code> và <code>Q-02</code>: Chuyển toàn bộ giá trị vi phạm ngưỡng sinh lý thành <code>NaN</code> để đưa vào quy trình quy gán thống kê, tuyệt đối không giữ nguyên giá trị phi lý trong mô hình hồi quy.</li>
-<li>Đối với <code>Q-04</code> (cơ chế MAR): Áp dụng đa quy gán <strong>MICE</strong> (<span class="math inline">\(m = 5\)</span>) sử dụng đầy đủ các biến dự báo lâm sàng liên quan.</li>
+<li>Đối với <code>Q-04</code> (cơ chế MAR, IgE khuyết 31,0% trong số minh họa này): Áp dụng đa quy gán <strong>MICE</strong> với <span class="math inline">\(m\)</span> chọn theo quy tắc mục 4.1.5 (nghiên cứu thật cần <span class="math inline">\(m\)</span> ít nhất xấp xỉ tỷ lệ bản ghi không đầy đủ, không dùng mặc định <span class="math inline">\(m = 5\)</span>), biến đổi log IgE hoặc dùng PMM, và sử dụng đầy đủ các biến dự báo lâm sàng liên quan.</li>
 <li>Đối với <code>Q-03</code> (nghi ngờ MNAR): Sử dụng MICE làm phân tích cơ sở tạm thời nhưng <strong>được khuyến cáo bổ sung Phân tích độ nhạy (<em>Sensitivity Analysis</em>)</strong> theo kịch bản <em>Pattern-Mixture</em> (cộng thêm một độ lệch <span class="math inline">\(\delta &gt; 0\)</span> cho nhóm khuyết điểm <code>UAS7</code>) để kiểm chứng tính bền vững của kết luận điều trị <span class="citation" data-cites="ref_118 ref_119">(<a href="#ref-ref_118" role="doc-biblioref">Little và Rubin 2019</a>; <a href="#ref-ref_119" role="doc-biblioref">Buuren 2018</a>)</span>.</li>
 </ol></li>
 </ul>
@@ -867,7 +881,7 @@ T = \bar{U} + \left(1 + \frac{1}{m}\right)B, \qquad \text{SE}_{\text{pooled}} = 
 <ol type="1">
 <li><strong>Lỗi 1 — Lạm dụng xóa danh sách (<em>Complete-Case Analysis / Listwise Deletion</em>):</strong> Nhóm nghiên cứu loại bỏ toàn bộ các bệnh nhân thiếu chỉ số xét nghiệm, làm cỡ mẫu giảm từ <span class="math inline">\(N = 1.000\)</span> (số minh họa) xuống còn <span class="math inline">\(N = 680\)</span> (số minh họa). Do các bệnh nhân bệnh nặng được chỉ định xét nghiệm đầy đủ hơn nhóm bệnh nhẹ (cơ chế MAR), tập mẫu còn lại bị lệch nghiêm trọng về phía nhóm bệnh nặng, làm sai lệch tỷ số chênh (<em>Odds Ratio</em>) và mất <span class="math inline">\(32\%\)</span> công suất thống kê <span class="citation" data-cites="ref_032 ref_123">(<a href="#ref-ref_032" role="doc-biblioref">Sterne và c.s. 2009</a>; <a href="#ref-ref_123" role="doc-biblioref">MIT Critical Data 2016</a>)</span>.</li>
 <li><strong>Lỗi 2 — Rò rỉ dữ liệu (<em>Data Leakage</em>) khi quy gán trước khi phân chia Train/Test:</strong> Kỹ sư dữ liệu chạy thuật toán <code>IterativeImputer</code> (MICE) trên toàn bộ <span class="math inline">\(1.000\)</span> bản ghi (số minh họa) bao gồm cả biến kết cục <code>response_status</code> rồi mới chia tập huấn luyện (<span class="math inline">\(80\%\)</span>) và tập kiểm thử (<span class="math inline">\(20\%\)</span>). Khi đó, thông tin phân phối của tập kiểm thử và nhãn kết cục đã thấm ngược vào các giá trị được điền khuyết của tập huấn luyện, khiến chỉ số AUC trên tập kiểm thử bị thổi phồng giả tạo nhưng sụp đổ khi áp dụng trên bệnh nhân mới <span class="citation" data-cites="ref_119">(<a href="#ref-ref_119" role="doc-biblioref">Buuren 2018</a>)</span>.</li>
-<li><strong>Giải pháp chuẩn mực:</strong> Đối với bài toán suy luận thống kê dịch tễ, thực hiện MICE (<span class="math inline">\(m = 5\text{–}10\)</span>) trên các biến dự báo và gộp ước lượng theo <strong>Rubin’s Rules</strong> <span class="citation" data-cites="ref_032">(<a href="#ref-ref_032" role="doc-biblioref">Sterne và c.s. 2009</a>)</span>. Trong Lab 4, biến <code>uas7</code> (biến phụ thuộc của mô hình hồi quy) được đưa vào ma trận quy gán cùng các biến còn lại. [CẦN KIỂM CHỨNG: cách xử lý biến kết cục khi quy gán cho suy luận và cho dự báo; cần reviewer thống kê] Đối với bài toán học máy dự báo, bắt buộc phải <strong>chia tách tập Train/Test trước</strong>, sau đó chỉ khớp (<code>fit</code>) bộ quy gán MICE trên tập Train (tuyệt đối loại trừ biến kết cục khỏi ma trận biến đầu vào của bộ quy gán) rồi áp dụng (<code>transform</code>) lên tập Test.</li>
+<li><strong>Giải pháp chuẩn mực — phân biệt suy luận và dự báo:</strong> Đối với bài toán <strong>suy luận thống kê dịch tễ</strong>, mô hình quy gán phải chứa biến kết cục cùng mọi biến trong mô hình phân tích và biến phụ trợ liên quan, nếu không quan hệ kết cục–biến dự báo bị làm yếu đi; Lab 4 vì vậy đưa <code>uas7</code> vào ma trận quy gán, chọn <span class="math inline">\(m\)</span> theo mục 4.1.5 và gộp ước lượng theo <strong>Rubin’s Rules</strong> kèm CI Barnard–Rubin <span class="citation" data-cites="ref_032 ref_131 ref_132">(<a href="#ref-ref_032" role="doc-biblioref">Sterne và c.s. 2009</a>; <a href="#ref-ref_131" role="doc-biblioref">White và c.s. 2011</a>; <a href="#ref-ref_132" role="doc-biblioref">Barnard và Rubin 1999</a>)</span>. Đối với bài toán <strong>học máy dự báo</strong>, quy tắc ngược lại ở khâu triển khai: chia tách tập Train/Test trước, chỉ khớp (<code>fit</code>) bộ quy gán trên tập Train, loại trừ biến kết cục khỏi đầu vào quy gán (vì khi dự báo cho bệnh nhân mới kết cục chưa biết), rồi áp dụng (<code>transform</code>) lên tập Test. <code>[CẦN REVIEWER THỐNG KÊ]</code> xác nhận cách xử lý biến kết cục và các lựa chọn mô hình quy gán của Lab 4 trước phát hành. Trộn hai quy tắc này — loại kết cục khi suy luận, hoặc dùng kết cục khi dự báo — đều gây sai lệch.</li>
 </ol>
 </section>
 <section id="liên-kết-thực-tiễn-kiểm-soát-chất-lượng-và-xử-lý-dữ-liệu-khuyết-thang-đo-tự-báo-cáo" class="level3">
@@ -887,11 +901,11 @@ T = \bar{U} + \left(1 + \frac{1}{m}\right)B, \qquad \text{SE}_{\text{pooled}} = 
 <ol type="1">
 <li>Triển khai các quy tắc kiểm tra tính hợp lý sinh học (<em>Atemporal Plausibility</em>) theo khung <strong>Kahn et al.&nbsp;(2016)</strong> bằng Python để phát hiện các bản ghi lỗi tuổi (<span class="math inline">\(&lt; 0\)</span> hoặc <span class="math inline">\(&gt; 130\)</span>) và huyết áp tâm thu (<span class="math inline">\(&lt; 60\)</span> hoặc <span class="math inline">\(&gt; 250\text{ mmHg}\)</span>), sau đó chuyển đổi các giá trị vi phạm thành <code>NaN</code>.</li>
 <li>Thống kê báo cáo tỷ lệ dữ liệu khuyết (<em>Completeness Check</em>) cho từng biến số.</li>
-<li>So sánh thực nghiệm ba phương pháp xử lý dữ liệu khuyết: <strong>Listwise Deletion</strong>, <strong>Mean Imputation</strong> và <strong>MICE đúng chuẩn (<span class="math inline">\(m = 5\)</span>)</strong> kết hợp công thức gộp phương sai <strong>Rubin’s Rules</strong>.</li>
+<li>So sánh thực nghiệm ba phương pháp xử lý dữ liệu khuyết: <strong>Listwise Deletion</strong>, <strong>Mean Imputation</strong> và <strong>MICE (<span class="math inline">\(m = 20\)</span>, biến đổi log IgE)</strong> kết hợp gộp phương sai <strong>Rubin’s Rules</strong>, bậc tự do Barnard–Rubin và chẩn đoán tỷ lệ thông tin khuyết/sai số Monte Carlo. IgE khuyết 26,4% và 37,0% bản ghi không đầy đủ nên <span class="math inline">\(m = 5\)</span> là quá ít; <span class="math inline">\(m = 20\)</span> là mức tối thiểu cho bài thực hành, nghiên cứu thật tăng <span class="math inline">\(m\)</span> khi sai số Monte Carlo còn lớn (mục 4.1.5).</li>
 </ol></li>
-<li><strong>Cài đặt môi trường tính toán:</strong> Yêu cầu Python <span class="math inline">\(\ge 3.10\)</span>, <code>scikit-learn</code> <span class="math inline">\(\ge 1.3\)</span> và <code>statsmodels</code> <span class="math inline">\(\ge 0.14\)</span> (xem chi tiết cấu hình tại Phụ lục <code>docs/appendices/quality-ai-lab-notes.md</code>):</li>
+<li><strong>Cài đặt môi trường tính toán:</strong> Yêu cầu Python <span class="math inline">\(\ge 3.10\)</span>, <code>scikit-learn</code> <span class="math inline">\(\ge 1.3\)</span>, <code>statsmodels</code> <span class="math inline">\(\ge 0.14\)</span> và <code>scipy</code> (xem chi tiết cấu hình tại Phụ lục <code>docs/appendices/quality-ai-lab-notes.md</code>):</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install numpy pandas scikit-learn statsmodels</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install numpy pandas scikit-learn statsmodels scipy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="mã-nguồn-python-thực-thi-kiểm-định-kahn-plausibility-listwise-deletion-mean-imputation-và-mice" class="level3">
 <h3 class="anchored" data-anchor-id="mã-nguồn-python-thực-thi-kiểm-định-kahn-plausibility-listwise-deletion-mean-imputation-và-mice">4.3.2. Mã nguồn Python thực thi kiểm định Kahn Plausibility, Listwise Deletion, Mean Imputation và MICE</h3>
@@ -905,6 +919,7 @@ import warnings
 import numpy as np
 import pandas as pd
 from sklearn.experimental import enable_iterative_imputer  # noqa: F401
+from scipy import stats
 from sklearn.impute import IterativeImputer, SimpleImputer
 import statsmodels.formula.api as smf
 
@@ -964,9 +979,11 @@ missing_pct = (missing_count / len(df) * 100).round(2)
 report_df = pd.DataFrame({"So_ban_ghi_khuyet": missing_count, "Ty_le_khuyet (%)": missing_pct})
 print(report_df[report_df["So_ban_ghi_khuyet"] &gt; 0])
 
-# Chỉ chọn các biến dự báo/đo lường vào ma trận quy gán (không đưa nhãn kết cục nếu chia Train/Test)
+# Ma trận quy gán cho suy luận: gồm biến kết cục uas7 cùng biến dự báo
+# (bài toán dự báo Train/Test thì loại kết cục, xem mục 4.2.2)
 cols_to_impute = ["age", "sys_bp", "uas7", "ige_level"]
 df_num = df[cols_to_impute].copy()
+print(f"Tỷ lệ bản ghi không đầy đủ: {df_num.isnull().any(axis=1).mean() * 100:.1f}%")
 
 # -------------------------------------------------------------------------
 # 3. PHƯƠNG PHÁP 1: XÓA DANH SÁCH (LISTWISE DELETION / COMPLETE-CASE)
@@ -986,22 +1003,34 @@ sd_mi = df_mean_imp["uas7"].std(ddof=1)
 se_mi = sd_mi / np.sqrt(len(df_mean_imp))
 
 # -------------------------------------------------------------------------
-# 5. PHƯƠNG PHÁP 3: ĐA QUY GÁN MICE (m = 5) &amp; GỘP THEO RUBIN'S RULES
+# 5. PHƯƠNG PHÁP 3: ĐA QUY GÁN MICE (m = 20) &amp; GỘP THEO RUBIN'S RULES
+#    IgE lệch phải mạnh: quy gán trên thang log1p rồi biến đổi ngược
+#    (tương đương PMM ở yêu cầu tôn trọng phân phối; xem mục 4.1.5)
+#    m = 20: IgE khuyet 26,4%, ban ghi khong day du 37,0%; quy tac White et al. (2011) m ~ % ca khong day du
 # -------------------------------------------------------------------------
-M = 5
+M = 20
+df_imp_input = df_num.copy()
+df_imp_input["ige_level"] = np.log1p(df_imp_input["ige_level"])
+
 betas = []
 variances = []
 mice_uas7_means = []
+n_iters = []
+df_complete = None
 
 for i in range(M):
     imp = IterativeImputer(max_iter=15, sample_posterior=True, random_state=100 + i)
-    df_imp = pd.DataFrame(imp.fit_transform(df_num), columns=cols_to_impute)
+    df_imp = pd.DataFrame(imp.fit_transform(df_imp_input), columns=cols_to_impute)
+    n_iters.append(imp.n_iter_)
+    df_imp["ige_level"] = np.expm1(df_imp["ige_level"]).clip(lower=0)
+    df_imp["uas7"] = df_imp["uas7"].clip(0, 42)
     mice_uas7_means.append(df_imp["uas7"].mean())
 
     # Ước lượng mô hình hồi quy tuyến tính đa biến trên từng tập dữ liệu hoàn chỉnh
     model = smf.ols("uas7 ~ ige_level + age", data=df_imp).fit()
     betas.append(model.params.values)
     variances.append((model.bse.values) ** 2)
+    df_complete = model.df_resid
 
 betas_arr = np.array(betas)
 vars_arr = np.array(variances)
@@ -1013,19 +1042,34 @@ B = betas_arr.var(axis=0, ddof=1)         # Phương sai giữa các lần quy g
 T = U_bar + (1.0 + 1.0 / M) * B           # Tổng phương sai toàn phần
 SE_pooled = np.sqrt(T)                    # Sai số chuẩn gộp (Pooled SE)
 
-print("\n--- 3. KẾT QUẢ HỒI QUY ĐA BIẾN GỘP THEO RUBIN'S RULES (MICE, m = 5) ---")
+# Tỷ lệ thông tin khuyết, bậc tự do Barnard-Rubin (1999) và CI 95%
+gamma = (1.0 + 1.0 / M) * B / T
+nu_m = (M - 1) / gamma**2
+nu_obs = df_complete * (1.0 - gamma) * (df_complete + 1.0) / (df_complete + 3.0)
+nu_br = 1.0 / (1.0 / nu_m + 1.0 / nu_obs)
+t_crit = stats.t.ppf(0.975, nu_br)
+ci_low = Q_bar - t_crit * SE_pooled
+ci_high = Q_bar + t_crit * SE_pooled
+mc_error = np.sqrt(B / M)                 # Sai số Monte Carlo của Q_bar
+
+print(f"\nChẩn đoán MICE: số vòng lặp mỗi lần quy gán = {n_iters}")
+print("Nếu mọi lần đều chạm max_iter, tăng max_iter và kiểm tra vết hội tụ,")
+print("không mặc định coi là đã hội tụ.")
+print("\n--- 3. KẾT QUẢ HỒI QUY ĐA BIẾN GỘP THEO RUBIN'S RULES (MICE, m = 20) ---")
 param_names = model.params.index.tolist()
-print(f"{'Tham số mô hình':&lt;18} {'Beta_pooled':&gt;14} {'SE_pooled':&gt;14} {'Ty_trong_B (%)':&gt;16}")
-print("-" * 64)
-for name, q, se, b_var, t_var in zip(param_names, Q_bar, SE_pooled, B, T):
-    fmi = ((1.0 + 1.0 / M) * b_var / t_var) * 100  # Tỷ trọng phương sai do dữ liệu khuyết
-    print(f"{name:&lt;18} {q:&gt;14.4f} {se:&gt;14.4f} {fmi:&gt;15.2f}%")
+print(f"{'Tham số':&lt;14} {'Beta':&gt;10} {'SE':&gt;10} {'CI 95% (Barnard-Rubin)':&gt;28} {'FMI (%)':&gt;9} {'df_BR':&gt;8} {'MC err':&gt;10}")
+print("-" * 96)
+for name, q, se, lo, hi, g, nu, mc in zip(
+    param_names, Q_bar, SE_pooled, ci_low, ci_high, gamma, nu_br, mc_error
+):
+    print(f"{name:&lt;14} {q:&gt;10.4f} {se:&gt;10.4f} [{lo:&gt;11.4f}, {hi:&gt;11.4f}] {g * 100:&gt;8.2f}% {nu:&gt;8.1f} {mc:&gt;10.4f}")
+print("FMI cao hoặc MC err lớn so với SE: tăng m (nghiên cứu thật thường m &gt;= 50).")
 
 # -------------------------------------------------------------------------
 # 6. BẢNG SO SÁNH BA CHIẾN LƯỢC XỬ LÝ DỮ LIỆU KHUYẾT
 # -------------------------------------------------------------------------
 comparison = pd.DataFrame({
-    "Phương pháp": ["Listwise Deletion", "Mean Imputation", "MICE (m = 5)"],
+    "Phương pháp": ["Listwise Deletion", "Mean Imputation", "MICE (m = 20, log IgE)"],
     "Cỡ mẫu phân tích (N)": [len(df_listwise), len(df_mean_imp), len(df_num)],
     "Mean UAS7": [round(mean_lw, 2), round(mean_mi, 2), round(float(np.mean(mice_uas7_means)), 2)],
     "SD UAS7": [round(sd_lw, 2), round(sd_mi, 2), "Phản ánh qua B"],
@@ -1068,17 +1112,17 @@ print(comparison.to_string(index=False))</code></pre>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>3. Cơ chế lấy mẫu hậu nghiệm MICE</strong></td>
-<td style="text-align: left;">Kích hoạt <code>sample_posterior=True</code> (hoặc tương đương) qua <span class="math inline">\(m = 5\)</span> vòng lặp với các hạt giống ngẫu nhiên (<code>random_state</code>) độc lập, không chạy đơn gán 1 lần.</td>
+<td style="text-align: left;">Kích hoạt <code>sample_posterior=True</code> (hoặc tương đương) qua <span class="math inline">\(m = 20\)</span> lần quy gán với các hạt giống ngẫu nhiên (<code>random_state</code>) độc lập, quy gán IgE trên thang log (hoặc PMM), không chạy đơn gán 1 lần và không mặc định <span class="math inline">\(m = 5\)</span> khi khuyết 26,4%.</td>
 <td style="text-align: center;"><span class="math inline">\(\square\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>4. Tính toán đúng Rubin’s Rules</strong></td>
-<td style="text-align: left;">Tính toán đầy đủ bốn đại lượng <span class="math inline">\(\bar{\theta}\)</span>, <span class="math inline">\(\bar{U}\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(T\)</span> và suy ra sai số chuẩn gộp <span class="math inline">\(\text{SE}_{\text{pooled}} = \sqrt{T}\)</span>.</td>
+<td style="text-align: left;"><strong>4. Tính toán đúng Rubin’s Rules và CI Barnard–Rubin</strong></td>
+<td style="text-align: left;">Tính đầy đủ <span class="math inline">\(\bar{\theta}\)</span>, <span class="math inline">\(\bar{U}\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(T\)</span>, <span class="math inline">\(\text{SE}_{\text{pooled}} = \sqrt{T}\)</span>, tỷ lệ thông tin khuyết <span class="math inline">\(\gamma\)</span>, bậc tự do <span class="math inline">\(\nu_{\text{BR}}\)</span>, CI 95% và sai số Monte Carlo <span class="math inline">\(\sqrt{B/m}\)</span>; nêu rõ có cần tăng <span class="math inline">\(m\)</span> hay không.</td>
 <td style="text-align: center;"><span class="math inline">\(\square\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>5. Diễn giải so sánh 3 phương pháp</strong></td>
-<td style="text-align: left;">Giải thích được sự sụt giảm cỡ mẫu của <em>Listwise Deletion</em>, sự thu hẹp phương sai giả tạo của <em>Mean Imputation</em> và ý nghĩa của tỷ trọng biến thiên giữa các lần quy gán trong <em>MICE</em>.</td>
+<td style="text-align: left;">Giải thích được sự sụt giảm cỡ mẫu của <em>Listwise Deletion</em>, sự thu hẹp phương sai giả tạo của <em>Mean Imputation</em>, ý nghĩa của tỷ trọng biến thiên giữa các lần quy gán trong <em>MICE</em>, và vì sao biến kết cục được giữ trong ma trận quy gán cho suy luận nhưng bị loại khi dự báo Train/Test.</td>
 <td style="text-align: center;"><span class="math inline">\(\square\)</span></td>
 </tr>
 </tbody>
@@ -1182,6 +1226,18 @@ print(comparison.to_string(index=False))</code></pre>
 <td style="text-align: left;"><code>2026-11-26</code></td>
 <td style="text-align: left;">Bản sơ thảo 8 mục trình bày khung Kahn, Weiskopf &amp; Weng, OHDSI DQD, phân loại Rubin và Lab 4 Python MICE.</td>
 <td style="text-align: left;">TS. Hoàng Quang Huy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>2.2.0</code></td>
+<td style="text-align: left;"><code>2026-12-23</code></td>
+<td style="text-align: left;">Quyết định D3: Lab 4 nâng <span class="math inline">\(m = 5\)</span> lên <span class="math inline">\(m = 20\)</span> kèm quy tắc chọn <span class="math inline">\(m\)</span> theo tỷ lệ khuyết, biến đổi log IgE (PMM là lựa chọn tương đương), CI Barnard–Rubin, chẩn đoán FMI/sai số Monte Carlo/hội tụ, phân biệt biến kết cục cho suy luận và dự báo; bổ sung <code>[@ref_131]</code>, <code>[@ref_132]</code>, <code>[@ref_133]</code>; <code>[@ref_030]</code> hết cờ BIB_PENDING. Chờ reviewer thống kê xác nhận.</td>
+<td style="text-align: left;">Muse (chờ Ben duyệt)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>2.1.0</code></td>
+<td style="text-align: left;"><code>2026-12-23</code></td>
+<td style="text-align: left;">Gỡ cờ kiểm chứng: Kahn et al.&nbsp;(2016) đối chiếu bài gốc, ICH E9(R1) A.5.2 cho phân tích độ nhạy, quy tắc chọn m của White et al.&nbsp;(2011)/van Buuren (2018), Rubin (1987); Lab 4 nâng m=5 lên m=20; biến kết cục trong quy gán ghi [CẦN REVIEWER THỐNG KÊ].</td>
+<td style="text-align: left;">Muse (chờ Ben duyệt)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>2.0.0</code></td>
@@ -1289,7 +1345,7 @@ print(comparison.to_string(index=False))</code></pre>
 <ul>
 <li><code>[@ref_125]</code> Observational Health Data Sciences and Informatics (OHDSI). (2021). <em>The Book of OHDSI</em>. OHDSI. https://ohdsi.github.io/TheBookOfOhdsi/</li>
 <li><code>[@ref_028]</code> Weiskopf, N. G., &amp; Weng, C. (2013). Methods and dimensions of electronic health record data quality assessment: Enabling reuse for clinical research. <em>Journal of the American Medical Informatics Association</em>, 20(1), 144–151. https://doi.org/10.1136/amiajnl-2011-000681</li>
-<li><code>[@ref_030]</code> Kahn, M. G., Callahan, T. J., Barnard, J., Bauck, A. E., Brown, J., Davidson, B. N., Estiri, H., Goerg, C., Holve, E., Johnson, S. G., Liaw, S.-T., Hamilton-Lopez, M., Meeker, D., Ong, T. C., Ryan, P., Shang, N., Weiskopf, N. G., Weng, C., Zozus, M. N., &amp; Schilling, L. (2016). A harmonized data quality assessment terminology and framework for the secondary use of electronic health record data. <em>eGEMs (Generating Evidence &amp; Methods to Improve Patient Outcomes)</em>, 4(1), 1244. https://doi.org/10.13063/2327-9214.1244 <code>[CẦN KIỂM CHỨNG: ref_030 đang BIB_PENDING trong references.bib]</code></li>
+<li><code>[@ref_030]</code> Kahn, M. G., Callahan, T. J., Barnard, J., Bauck, A. E., Brown, J., Davidson, B. N., Estiri, H., Goerg, C., Holve, E., Johnson, S. G., Liaw, S.-T., Hamilton-Lopez, M., Meeker, D., Ong, T. C., Ryan, P., Shang, N., Weiskopf, N. G., Weng, C., Zozus, M. N., &amp; Schilling, L. (2016). A harmonized data quality assessment terminology and framework for the secondary use of electronic health record data. <em>eGEMs (Generating Evidence &amp; Methods to Improve Patient Outcomes)</em>, 4(1), 1244. https://doi.org/10.13063/2327-9214.1244</li>
 <li><code>[@ref_031]</code> Rubin, D. B. (1976). Inference and missing data. <em>Biometrika</em>, 63(3), 581–592. https://doi.org/10.1093/biomet/63.3.581</li>
 <li><code>[@ref_032]</code> Sterne, J. A. C., White, I. R., Carlin, J. B., Spratt, M., Royston, P., Kenward, M. G., Wood, A. M., &amp; Carpenter, J. R. (2009). Multiple imputation for missing data in epidemiological and clinical research: Potential and pitfalls. <em>BMJ</em>, 338, b2393. https://doi.org/10.1136/bmj.b2393</li>
 <li><code>[@ref_033]</code> Baker, M. (2016). 1,500 scientists lift the lid on reproducibility. <em>Nature</em>, 533(7604), 452–454. https://doi.org/10.1038/533452a</li>
@@ -1297,12 +1353,18 @@ print(comparison.to_string(index=False))</code></pre>
 <li><code>[@ref_118]</code> Little, R. J. A., &amp; Rubin, D. B. (2019). <em>Statistical Analysis with Missing Data</em> (3rd ed.). John Wiley &amp; Sons. https://doi.org/10.1002/9781119482260</li>
 <li><code>[@ref_119]</code> van Buuren, S. (2018). <em>Flexible Imputation of Missing Data</em> (2nd ed.). Chapman and Hall/CRC. https://stefvanbuuren.name/fimd/</li>
 <li><code>[@ref_123]</code> MIT Critical Data. (Ed.). (2016). <em>Secondary Analysis of Electronic Health Records</em>. Springer. https://doi.org/10.1007/978-3-319-43742-2</li>
+<li><code>[@ref_131]</code> White, I. R., Royston, P., &amp; Wood, A. M. (2011). Multiple imputation using chained equations: Issues and guidance for practice. <em>Statistics in Medicine</em>, 30(4), 377–399. https://doi.org/10.1002/sim.4067</li>
+<li><code>[@ref_132]</code> Barnard, J., &amp; Rubin, D. B. (1999). Small-sample degrees of freedom with multiple imputation. <em>Biometrika</em>, 86(4), 948–955. https://doi.org/10.1093/biomet/86.4.948</li>
+<li><code>[@ref_133]</code> Rubin, D. B. (1987). <em>Multiple Imputation for Nonresponse in Surveys</em>. John Wiley &amp; Sons. https://doi.org/10.1002/9780470316696</li>
 </ul>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-ref_033" class="csl-entry" role="listitem">
 Baker, M. 2016. <span>“1,500 scientists lift the lid on reproducibility”</span>. <em>Nature</em> 533: 452–54. <a href="https://doi.org/10.1038/533452a">https://doi.org/10.1038/533452a</a>.
+</div>
+<div id="ref-ref_132" class="csl-entry" role="listitem">
+Barnard, John, và Donald B. Rubin. 1999. <span>“Small-sample degrees of freedom with multiple imputation”</span>. <em>Biometrika</em> 86 (4): 948–55. <a href="https://doi.org/10.1093/biomet/86.4.948">https://doi.org/10.1093/biomet/86.4.948</a>.
 </div>
 <div id="ref-ref_119" class="csl-entry" role="listitem">
 Buuren, S. van. 2018. <em>Flexible Imputation of Missing Data</em>. 2nd a.b. Chapman; Hall/CRC. <a href="https://doi.org/10.1201/9780429492259">https://doi.org/10.1201/9780429492259</a>.
@@ -1325,11 +1387,17 @@ Observational Health Data Sciences and Informatics (OHDSI). 2021. <em>The Book o
 <div id="ref-ref_031" class="csl-entry" role="listitem">
 Rubin, D. B. 1976. <span>“Inference and missing data”</span>. <em>Biometrika</em> 63: 581–92. <a href="https://doi.org/10.1093/biomet/63.3.581">https://doi.org/10.1093/biomet/63.3.581</a>.
 </div>
+<div id="ref-ref_133" class="csl-entry" role="listitem">
+Rubin, Donald B. 1987. <em>Multiple Imputation for Nonresponse in Surveys</em>. John Wiley &amp; Sons. <a href="https://doi.org/10.1002/9780470316696">https://doi.org/10.1002/9780470316696</a>.
+</div>
 <div id="ref-ref_032" class="csl-entry" role="listitem">
 Sterne, J. A. C., I. R. White, J. B. Carlin, và c.s. 2009. <span>“Multiple imputation for missing data in epidemiological and clinical research: Potential and pitfalls”</span>. <em>BMJ</em> 338: b2393. <a href="https://doi.org/10.1136/bmj.b2393">https://doi.org/10.1136/bmj.b2393</a>.
 </div>
 <div id="ref-ref_028" class="csl-entry" role="listitem">
 Weiskopf, N. G., và C. Weng. 2013. <span>“Methods and dimensions of electronic health record data quality assessment: Enabling reuse for clinical research”</span>. <em>Journal of the American Medical Informatics Association</em> 20: 144–51. <a href="https://doi.org/10.1136/amiajnl-2011-000681">https://doi.org/10.1136/amiajnl-2011-000681</a>.
+</div>
+<div id="ref-ref_131" class="csl-entry" role="listitem">
+White, Ian R., Patrick Royston, và Angela M. Wood. 2011. <span>“Multiple imputation using chained equations: Issues and guidance for practice”</span>. <em>Statistics in Medicine</em> 30 (4): 377–99. <a href="https://doi.org/10.1002/sim.4067">https://doi.org/10.1002/sim.4067</a>.
 </div>
 </div>
 </section>

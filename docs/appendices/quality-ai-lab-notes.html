@@ -78,6 +78,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <meta name="robots" content="noindex, nofollow">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../styles.css">
 </head>
@@ -330,6 +359,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Môi trường (môi trường ảo tạm): Python 3.14.7, numpy 2.5.5, pandas 3.1.1, scikit-learn 1.9.1, statsmodels 0.15.0.</li>
 <li>Lần chạy đầu của người thực hiện thất bại vì thiếu <code>statsmodels</code> (cài thêm: <code>pip install numpy pandas scikit-learn statsmodels scipy</code>).</li>
 <li>Kết quả: script chạy hết, mã thoát 0; in báo cáo tỷ lệ khuyết, so sánh ba phương pháp (listwise, mean imputation, MICE m=5) và bảng hệ số gộp theo Rubin. Số liệu trong bảng chỉ là kết quả trên dữ liệu tổng hợp này, không phải số đo thật.</li>
+<li><strong>Cập nhật 23/12/2026:</strong> lần chạy trên là của bản Lab 4 cũ (<span class="math inline">\(m = 5\)</span>). Chuẩn hiện hành của Chương 4 (mục 4.1.5, Lab 4) là <span class="math inline">\(m = 20\)</span> tối thiểu cho thực hành, chọn <span class="math inline">\(m\)</span> theo phần trăm ca không đầy đủ (White, Royston &amp; Wood 2011; van Buuren 2018 <span class="math inline">\(m = 20\text{–}100\)</span>), quy gán IgE trên thang log1p (hoặc PMM), CI Barnard–Rubin và chẩn đoán FMI/sai số Monte Carlo. Ghi chú chạy thử này chưa được chạy lại với bản Lab mới; không dùng kết quả <span class="math inline">\(m = 5\)</span> ở trên làm bằng chứng cho bản hiện hành.</li>
 <li>Lưu ý Windows: console cp1252 gây <code>UnicodeEncodeError</code> khi in tiếng Việt; chạy với <code>PYTHONIOENCODING=utf-8</code> (hoặc <code>python -X utf8</code>).</li>
 <li>Trạng thái: <code>VERIFIED_UNAUDITED</code> (một lần chạy, chưa kiểm độc lập về phương pháp thống kê).</li>
 </ul>

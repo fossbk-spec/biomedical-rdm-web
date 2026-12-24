@@ -1,8 +1,8 @@
 {
   "mode": "preview",
-  "manifest_id": "preview-2026-12-14-ddbc291bb7a2",
+  "manifest_id": "preview-2026-12-24-c9445cacf6c6",
   "warnings": [],
-  "preview_status_sha256": "d7452dd7852801b6bee24e0e45664dd97442ef69147e199836d6133b3a5b0e93",
+  "preview_status_sha256": "3f5b0c24180d2ea2c9e1ee34e590dbb78d4ab8eb0f94e9c7936078ae607544ea",
   "files": [
     {
       "path": "docs/appendices/fhir-omop-lab-notes.md",
@@ -20,9 +20,9 @@
     },
     {
       "path": "docs/appendices/legal.md",
-      "source_sha256": "cc2168f725c987625a2d5f0e57b2105cceaf3a19978dd599f1278841f9706fec",
-      "output_sha256": "cc2168f725c987625a2d5f0e57b2105cceaf3a19978dd599f1278841f9706fec",
-      "bytes": 6606,
+      "source_sha256": "b013b2d96202ca9ccdd6fc4be1c2787ae7aea9b9b16a841ad79ecc9cbf0f448b",
+      "output_sha256": "b013b2d96202ca9ccdd6fc4be1c2787ae7aea9b9b16a841ad79ecc9cbf0f448b",
+      "bytes": 7877,
       "changed": false
     },
     {
@@ -34,9 +34,9 @@
     },
     {
       "path": "docs/appendices/quality-ai-lab-notes.md",
-      "source_sha256": "6adfe5dfed4e689090ce875a11772af2dad3d03756776d7b9c9e1a418fdb5ef2",
-      "output_sha256": "6adfe5dfed4e689090ce875a11772af2dad3d03756776d7b9c9e1a418fdb5ef2",
-      "bytes": 3823,
+      "source_sha256": "aa8e0af71e915455e1b7c936984b0abdbfc9fdfd8517d76089569895d314e8e7",
+      "output_sha256": "aa8e0af71e915455e1b7c936984b0abdbfc9fdfd8517d76089569895d314e8e7",
+      "bytes": 4408,
       "changed": false
     },
     {
@@ -62,73 +62,73 @@
     },
     {
       "path": "docs/chapters/ch01_overview_and_dmp.md",
-      "source_sha256": "ab4422508bce5c9c49b2589128d4fc47820a88494fce8afcacd3dfc1d0d843e2",
-      "output_sha256": "7e027ca3d194cc935fb1828b1f5f0c81abe16b42e2c9ce6db387b1b2fc441a67",
-      "bytes": 68716,
+      "source_sha256": "c3450b82fd0d41d4ec46090345a75f745a2aedc309b9d0a2af6f2e8cc0f72bb2",
+      "output_sha256": "ae494b6b2f68439beca2b80d5767df16376f36bc3af7c643328be2a9893a49a7",
+      "bytes": 72083,
       "changed": true
     },
     {
       "path": "docs/chapters/ch02_collection_and_redcap.md",
-      "source_sha256": "f69e82bef687b6422497def1b158fc385dd18672a2206aa5da418bdf36f9dd03",
-      "output_sha256": "beb05efb1cf0d1fe78f3781730ff8ed579f0f767c56a9876fb0da645feae0204",
-      "bytes": 70572,
+      "source_sha256": "0ea584e2e284765aff9e6baf1513a727b1573ce20d29617c32fcb802c66feb27",
+      "output_sha256": "b51bb6f4333e8b11d9f5940e3857bc440b2ec5edc7e12454cb2900c30e542bc8",
+      "bytes": 72769,
       "changed": true
     },
     {
       "path": "docs/chapters/ch03_standards_cdisc_fhir_omop.md",
-      "source_sha256": "1fb99048c0251519622753ae0d4deec7e3931fb0fc887ab6f094e23012951412",
-      "output_sha256": "175f0d5beb782053b8ae33a8318d4188fe04640cf6f5f24df1461e0c5957939e",
-      "bytes": 69723,
+      "source_sha256": "1110cef3c8e2ed90bf28a828d60252db204f5c4b9deeff373b59bf2ae85a93ba",
+      "output_sha256": "622676c64788fae0d84aa50b132855a639ac792802b940b001ff73ff7342ed72",
+      "bytes": 71277,
       "changed": true
     },
     {
       "path": "docs/chapters/ch04_quality_and_imputation.md",
-      "source_sha256": "eb652c87c663163d277be296f705572edbdd3809e22b451d699d1e82da2342d8",
-      "output_sha256": "ecce5d991a1cbef927fb7ed6bb5d8a58ad2ad233df4045534a21d9d865229ad3",
-      "bytes": 62656,
+      "source_sha256": "c976fb143c8437bf0fcb9af0f4d4abf63ec978b9b73f95c55840b24cc2d896cd",
+      "output_sha256": "41f8d903810f89673250bd365eba7dc6d20b88f99139be7752d462f6ba40da5b",
+      "bytes": 70620,
       "changed": true
     },
     {
       "path": "docs/chapters/ch05_privacy_and_deidentification.md",
-      "source_sha256": "72191dd7003a46cc10e8e58381f1a96d93c3f123b72ac86370cca1971c85d4c3",
-      "output_sha256": "e445fa5cf8f553dbf2d59825946319634f3f9e3baaa8815aad9e1b59945aede4",
-      "bytes": 61408,
+      "source_sha256": "30304fb75688a87fea5b98bf7e7c4ff8bf37199c3c4745869ca6c26ff5e03eb3",
+      "output_sha256": "375670c7da032359db368f609890a199b11f8ebf66e5c92e70c63998f9256fd1",
+      "bytes": 63406,
       "changed": true
     },
     {
       "path": "docs/chapters/ch06_fair_and_ai_ready.md",
-      "source_sha256": "f3fa3f564ce3f261f975c3c9151371fc164a45b603900f13d277e8520ff2d4f9",
-      "output_sha256": "c9c507bb87bdc48ab052804653c6529dd97eedd343b54f23770e74c921eabb8e",
-      "bytes": 67708,
+      "source_sha256": "7d9c519358e809d42fd44dcf3e02f61a5116d96c8c7bf2b3a94ed960c1a77f79",
+      "output_sha256": "5b226608f23fc8f853bec183ca7a903f42fe3fa3aa9dda6ee1dad7a42fa5ffac",
+      "bytes": 71406,
       "changed": true
     },
     {
       "path": "docs/chapters/ch07_reproducibility_and_software.md",
-      "source_sha256": "79432ae622402f3ec9ca9559f135a77dfd49934c20a1f6bde863e31b836c377c",
-      "output_sha256": "cc11adb331da07a8dafbe07988c2204b803a374ae83ea9c92a50c070d19d298e",
-      "bytes": 58606,
+      "source_sha256": "10e8eae910daeb273783bf43fbc5373f686e421f9f59a550eb3dd3299d147028",
+      "output_sha256": "0e7c12d24287a04d4ff03a110b03c2d1166d63a977c79c8d091e6b16f6806398",
+      "bytes": 63556,
       "changed": true
     },
     {
       "path": "docs/chapters/ch08_vietnam_governance_and_law.md",
-      "source_sha256": "83f06f21bb2049ac38a3692fb6e30664ab6a906afa85f43a9509aefb3c92789c",
-      "output_sha256": "19ea2ea84a8178ad18167fbe6e7ea2b969556cf5459048937d99ceaed4045e64",
-      "bytes": 61382,
+      "source_sha256": "ee8b497c1ba0555abca8fbc5ad31217b073b84a3c1d927b0f3dfd8d47e73509c",
+      "output_sha256": "9d9055c15be61ce29fff48bfdd605719e48f88ea7bb5e3613fed6626a61e0c51",
+      "bytes": 76101,
       "changed": true
     },
     {
       "path": "docs/chapters/ch09_integration_and_synthesis.md",
-      "source_sha256": "8fed452c85c4baa94e911e63a12606ae6a739c1bc6ed351d7af0f6894ab878c0",
-      "output_sha256": "c6084984bb2a8b217a63af134e3d79b3d1c610085aa7d42e0ef54e5a1654dd6d",
-      "bytes": 72498,
+      "source_sha256": "6c23e05514cc19bdc6040d8c86dd6eb5d040fbb091919acfe0f8850661f381e1",
+      "output_sha256": "0e702f68937757096642fd240d61669d5e5a78e625923dcc72a9b77e5a0eaaf5",
+      "bytes": 76826,
       "changed": true
     },
     {
       "path": "references/references.bib",
-      "source_sha256": "64e7fa9dca4e8e50266edcf0eae43e437428de5f2da0d3751d97ac22e21a5c91",
-      "output_sha256": "a7304865ee3a44eed15d3b9486a5b649eaa3d2b7cf11ab62713c45445e0bc36a",
-      "bytes": 43890,
-      "changed": true
+      "source_sha256": "2e1bf151c89c2ff86de6084e568170e4f059efb59c78a0af474fa1d02fa0782a",
+      "output_sha256": "2e1bf151c89c2ff86de6084e568170e4f059efb59c78a0af474fa1d02fa0782a",
+      "bytes": 49735,
+      "changed": false
     }
   ]
 }
