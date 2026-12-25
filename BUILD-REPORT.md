@@ -2,12 +2,13 @@
 
 - Source: `book`
 - Mode: `preview`
+- Source commit: `9575b87de4681a4ac897f861e1be48d7a2fd0c8d`
 - HTML pages: **19**
-- Manifest SHA-256: `6af1391a2b56532b486329cc73011bf36bf64f845d22b5080be7881c3cd96023`
+- Manifest SHA-256: `55a801f8806122dd61864de86bd25d52cbee3edf1c58f6080166ce9d01233eee`
 
 ## Cảnh báo
 - Không có
-- Quarto: [WARNING] Citeproc: citation graph not found
+- Không có
 
 ## Lỗi
 - Không có
@@ -19,9 +20,9 @@
 - `docs/chapters/ch04_quality_and_imputation.md`: bỏ dấu thoát quanh 28 trích dẫn, chuẩn hóa 2 khối Mermaid, đổi 1 block Python thành mã không thực thi, đổi 1 đường phân cách Markdown để Quarto đọc đúng, đổi đuôi .md -> .qmd
 - `docs/chapters/ch05_privacy_and_deidentification.md`: bỏ dấu thoát quanh 7 trích dẫn, chuẩn hóa 2 khối Mermaid, đổi 1 block Python thành mã không thực thi, đổi 1 đường phân cách Markdown để Quarto đọc đúng, đổi đuôi .md -> .qmd
 - `docs/chapters/ch06_fair_and_ai_ready.md`: chuẩn hóa 2 khối Mermaid, đổi 1 block Python thành mã không thực thi, đổi 1 đường phân cách Markdown để Quarto đọc đúng, đổi đuôi .md -> .qmd
-- `docs/chapters/ch07_reproducibility_and_software.md`: bỏ dấu thoát quanh 11 trích dẫn, chuẩn hóa 2 khối Mermaid, đổi 2 block Python thành mã không thực thi, đổi 3 đường phân cách Markdown để Quarto đọc đúng, đổi đuôi .md -> .qmd
+- `docs/chapters/ch07_reproducibility_and_software.md`: bỏ dấu thoát quanh 11 trích dẫn, chuẩn hóa 2 khối Mermaid, đổi 2 block Python thành mã không thực thi, đổi 1 đường phân cách Markdown để Quarto đọc đúng, giữ nguyên văn 1 ô mã trong khối mẫu, đổi đuôi .md -> .qmd
 - `docs/chapters/ch08_vietnam_governance_and_law.md`: bỏ dấu thoát quanh 15 trích dẫn, chuẩn hóa 2 khối Mermaid, đổi 1 đường phân cách Markdown để Quarto đọc đúng, đổi đuôi .md -> .qmd
-- `docs/chapters/ch09_integration_and_synthesis.md`: chuẩn hóa 2 khối Mermaid, đổi 1 block Python thành mã không thực thi, đổi 13 đường phân cách Markdown để Quarto đọc đúng, đổi đuôi .md -> .qmd
+- `docs/chapters/ch09_integration_and_synthesis.md`: thoát 1 từ @ không phải citekey, chuẩn hóa 2 khối Mermaid, đổi 1 block Python thành mã không thực thi, đổi 13 đường phân cách Markdown để Quarto đọc đúng, đổi đuôi .md -> .qmd
 - `PREVIEW-STATUS.md`: thêm front matter tối thiểu, bỏ H1 trùng title trong YAML, đổi đuôi .md -> .qmd
 - `docs/appendices/fhir-omop-lab-notes.md`: đổi đuôi .md -> .qmd
 - `docs/appendices/funder-templates.md`: đổi đuôi .md -> .qmd
@@ -81,7 +82,6 @@ Tệp được chọn: 18; đã đổi nội dung: 9
 [10/19] docs\chapters\ch08_vietnam_governance_and_law.qmd
 
 [11/19] docs\chapters\ch09_integration_and_synthesis.qmd
-[WARNING] Citeproc: citation graph not found
 
 [12/19] docs\appendices\fhir-omop-lab-notes.qmd
 

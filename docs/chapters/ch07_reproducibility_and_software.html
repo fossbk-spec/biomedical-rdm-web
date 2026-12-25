@@ -381,7 +381,7 @@ window.Quarto = {
 
 
 <blockquote class="blockquote">
-<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-12-24 Manifest: preview-2026-12-24-c9445cacf6c6</p>
+<p>Bản nháp để review, chưa kiểm chứng đầy đủ; khẳng định còn cờ [CẦN KIỂM CHỨNG] chưa được xác nhận; không dùng làm căn cứ pháp lý hay lâm sàng Ngày xuất: 2026-12-25 Manifest: preview-2026-12-25-c9445cacf6c6</p>
 </blockquote>
 <section id="chương-7.-tái-lập-tính-toán-và-phần-mềm-nghiên-cứu" class="level1">
 <h1>Chương 7. Tái lập tính toán và phần mềm nghiên cứu</h1>
@@ -924,19 +924,15 @@ def main() -&gt; None:
 if __name__ == "__main__":
     main()</code></pre>
 <p>Báo cáo động tối thiểu <code>reports/analysis_report.qmd</code> đọc trực tiếp bảng tóm tắt do đường ống sinh ra (chạy Quarto trên máy trạm; image Lab 7 không cài Quarto):</p>
-<pre class="text"><code>***
-title: "Lab 7 — Báo cáo phân tích tái lập"
-format: html
-***
-
-::: {#d981b7cb .cell}
-``` {.python .cell-code}
-import pandas as pd
-pd.read_csv("../data/processed/analysis_summary.csv")
-```
-:::
-
-</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode markdown text code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Lab 7 — Báo cáo phân tích tái lập"</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>pd.read_csv(<span class="st">"../data/processed/analysis_summary.csv"</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="quy-trình-xuất-bản-báo-cáo-tái-lập-tự-động-bằng-quarto-và-kiểm-thử-trên-môi-trường-sạch" class="level3">
